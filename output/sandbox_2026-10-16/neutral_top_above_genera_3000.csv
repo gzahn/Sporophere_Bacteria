@@ -1,0 +1,31 @@
+treatment,Phylum,Genus,n
+sterile,Pseudomonadota,NA,117
+sterile,Actinomycetota,Acidothermus,32
+sterile,Actinomycetota,NA,28
+sterile,Acidobacteriota,Candidatus Solibacter,24
+sterile,Actinomycetota,Acidiferrimicrobium,22
+sterile,Actinomycetota,Mycobacterium,18
+sterile,Acidobacteriota,Bryobacter,15
+sterile,Pseudomonadota,Roseiarcus,14
+sterile,Acidobacteriota,NA,13
+sterile,Planctomycetota,NA,13
+sterile,Verrucomicrobiota,Candidatus Xiphinematobacter,12
+sterile,Planctomycetota,Aquisphaera,11
+sterile,Pseudomonadota,Acidibacter,11
+sterile,Pseudomonadota,Bradyrhizobium,9
+sterile,Acidobacteriota,Granulicella,8
+unsterile,Pseudomonadota,NA,112
+unsterile,Actinomycetota,Acidothermus,41
+unsterile,Actinomycetota,NA,34
+unsterile,Acidobacteriota,Candidatus Solibacter,26
+unsterile,Actinomycetota,Acidiferrimicrobium,24
+unsterile,Pseudomonadota,Roseiarcus,22
+unsterile,Actinomycetota,Mycobacterium,21
+unsterile,Acidobacteriota,Bryobacter,20
+unsterile,Acidobacteriota,NA,17
+unsterile,Planctomycetota,Aquisphaera,16
+unsterile,Planctomycetota,NA,14
+unsterile,Actinomycetota,Conexibacter,11
+unsterile,Pseudomonadota,Acidibacter,11
+unsterile,Acidobacteriota,Occallatibacter,9
+unsterile,Pseudomonadota,Bradyrhizobium,9

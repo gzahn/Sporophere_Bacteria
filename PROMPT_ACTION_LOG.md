@@ -1,0 +1,303 @@
+# Prompt / Action Log
+
+## 2026-10-15
+
+**Prompt summary:** Review repo, draft manuscript (Sporosphere Manuscript.pdf), and ChatGPT review notes; assess project state, goals, and remaining work toward a publishable manuscript.
+
+**Actions taken:**
+- Read all R scripts (00-08, functions.R), report.Rmd, README, and saved outputs in `output/`.
+- Checked each ChatGPT-flagged issue against the code and data. Several confirmed, some incorrect, several new issues found.
+- Ran read-only diagnostic R scripts (in session scratchpad, not committed) against the saved phyloseq objects:
+  - Confirmed `envfit()` in `R/08_Beta_Diversity.R` is fit to `ord$values` (eigenvalue table) instead of `ord$vectors` (sample scores). Saved envfit results are invalid. Corrected sample-level envfit: epispore ornamentation r2 = 0.018, P = 0.51; endospore ornamentation r2 = 0.089, P = 0.047.
+  - Isolate-level PERMANOVA (n = 28): no spore trait significant in either compartment (Jaccard, Bray, robust Aitchison). AMF genus significant for surface-exclusive community on Jaccard (R2 = 0.35, P = 0.009) and Bray (R2 = 0.36, P = 0.004).
+  - Ornamentation is zero for 11 of 17 species; only 7 distinct values across 28 isolates.
+  - Ca. Glomeribacter: 9 ASVs, absent from negative controls, absent from all Gigaspora isolates; present in sterile spores of Ce. pellucida (2 reps), Sg. constrictum (2 reps), E. infrequens (1 rep); also in 2 NEON soils.
+  - No ASVs assigned to Moeniiplasma, but 65 Mycoplasmatales ASVs present (candidate MRE/Moeniiplasma, unexamined).
+
+**Files modified:** `PROMPT_ACTION_LOG.md` (created).
+
+**Notes:** Trait-based headline claims in the draft Results are not supported by current corrected analyses. See conversation for full issue list and proposed path forward.
+
+## 2026-10-15 (b)
+
+**Prompt summary:** Write up review findings as markdown for external review by ChatGPT.
+
+**Actions taken:** Drafted a self-contained findings summary (design, compartment logic, envfit bug and corrected stats, scorecard on prior ChatGPT notes, new issues, endosymbiont evidence, proposed paths, open questions).
+
+**Files modified:** `PROMPT_ACTION_LOG.md`. Write-up saved outside repo in session scratchpad (`sporosphere_review_for_chatgpt.md`).
+
+**Notes:** No analysis code changed.
+
+## 2026-10-15 (c)
+
+**Prompt summary:** Geoff questioned isolate-averaging as the pseudoreplication fix; prefers pool-level analysis with species-level trait assignment.
+
+**Actions taken:** Ran pool-level PERMANOVA (pseudo-F from Gower-centred matrix) under two nulls: free permutation of pools (current code) vs. permuting trait values among isolates so all pools of an isolate move together (scratchpad script, not committed). Ornamentation-alone R2 = 0.016-0.018 in all four compartment x distance combinations; free P = 0.025-0.15, isolate-block P = 0.35-0.77. Four-trait marginal model, surface-exclusive, Bray: ornamentation P = 0.033 and wall investment P = 0.005 under isolate-block null. All other trait terms P > 0.14.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+**Notes:** Isolate-block permutation keeps pool-level resolution while giving a valid null for isolate-level predictors. Candidate primary approach.
+
+## 2026-10-15 (d)
+
+**Prompt summary:** Sandbox test (no repo code changes) of lineage-controlled trait permutation tests.
+
+**Actions taken:** Scratchpad scripts `lineage_perm.R` and `sensitivity.R` (not committed). Pool-level PERMANOVA pseudo-F; trait vectors permuted among isolates (unrestricted, within family, within genus; lineage factor included as covariate when restricted); continuous and binary ornamentation; Bray and Jaccard; both compartments. Sensitivity: R. clarus ornamentation set to 0, and leave-one-ornamented-isolate-out.
+
+**Key results (surface-exclusive, Bray, 4-trait marginal):** ornamentation P = 0.033 unrestricted, 0.049-0.055 within family, 0.37 within genus (only 180 distinct null orderings; within-genus ornamentation variation exists only in Acaulospora and Dentiscutata). Wall investment P = 0.005 unrestricted, 0.023-0.025 within family, robust to every isolate drop. Binary ornamentation n.s. everywhere. All below-surface and all Jaccard tests n.s. Ornamentation effect depends on R. clarus (orn = 5): setting it to 0 gives P = 0.30 / 0.56; dropping it gives P = 0.12 / 0.49.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-15 (e)
+
+**Prompt summary:** Story note from Geoff for the manuscript.
+
+**Actions taken:** Recorded note: "The ornamentation effect is driven by the most ornamented spores." Supported by the drop-one-isolate sensitivity table (entry d) and the null binary ornamented/smooth test. R. clarus ornamentation (5 um) confirmed real by Geoff; collaborator has SEM images. No further sequencing is possible for this study.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-15 (f)
+
+**Prompt summary:** Sandbox tests of whether the ornamentation effect is driven by highly ornamented spores (3-class, high-vs-rest, rank codings).
+
+**Actions taken:** Scratchpad script `orn_threshold.R` (not committed). Same framework as entry d (pool-level PERMANOVA, 4-trait marginal model, isolate-block permutations unrestricted and within family, 1999 perms). Classes: none (0; 20 isolates), low (<=1 um; 4 isolates), high (>=2 um; 4 isolates, 4 species, 3 families). Repeated without R. clarus.
+
+**Key results (surface-exclusive, Bray):** high vs rest P = 0.011 (unrestricted) / 0.003 (within family); without R. clarus P = 0.019 / 0.042. 3-class: high vs none P = 0.009 / 0.002, low vs none P = 0.50 / 0.46. Rank-transformed ornamentation n.s. (P = 0.21 / 0.35). Wall investment significant in every model (P = 0.001-0.029). Jaccard and below-surface tests all n.s.
+
+**Notes:** The 2 um cutoff was chosen after seeing the drop-one results (it is the natural gap in observed values: 0, 0.75, 1 | 2, 2.5, 3.75, 5). It must be reported as post hoc.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-15 (g)
+
+**Prompt summary:** Review draft Results bullets for accuracy; suggest additional results.
+
+**Actions taken:** Scratchpad script `bullet_checks.R` (not committed).
+- Ornamentation alone, presence-absence: Sorensen/Jaccard free-perm P = 0.026-0.036, isolate-block P = 0.37-0.47 (both compartments). Presence-absence ornamentation claim not supported.
+- Host genus, pool level, isolate-block: surface-exclusive Bray R2 = 0.17, P = 0.004; surface Jaccard P = 0.13; below-surface P >= 0.36.
+- Derived compartments: every same-isolate ecto/endo pool pair has Jaccard = 1.000 (disjoint by construction).
+- RAW sterile vs unsterile pools (before subtraction), permutations within isolate: Bray R2 = 0.005, P = 0.77; Jaccard R2 = 0.005, P = 0.90. Dispersion identical (0.681 vs 0.681; P = 0.93).
+- Derived-object dispersion by location, blocked by isolate: reproduced Geoff's Jaccard F = 5.998, P = 0.0035; Bray F = 3.81, P = 0.016 (mean distance 0.693 vs 0.684).
+
+**Notes:** Compartment differences in composition and dispersion arise from the subtraction procedure, not from a detectable sterilization effect. A label-swap null for the compartment derivation is needed before compartment-level claims.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-15 (h)
+
+**Prompt summary:** Sandbox label-swap null for the compartment derivation, plus trait tests on raw (unsubtracted) pools.
+
+**Actions taken:** Scratchpad scripts `label_swap.R` and `raw_traits.R` (not committed). The R/07 derivation was reproduced on matrices and matched the saved objects exactly (ecto 74 pools/3510 ASVs; endo 75/5394). Sterile/unsterile labels were shuffled within isolate (999 relabelings), compartments rebuilt, and statistics recomputed (Bray, 4-trait marginal pseudo-F).
+
+**Key results:**
+- Label swap, surface-exclusive: high-ornamentation F obs 1.81 vs null median 1.37, P = 0.035; investment P = 0.050; continuous ornamentation P = 0.058; genus P = 0.058.
+- Label swap, below-surface: all trait F at or below null median (P = 0.54-0.83); genus P = 0.052.
+- Surface-minus-below-surface difference in high-ornamentation F: P = 0.024.
+- Derived-compartment dispersion F = 5.998 vs null median 5.987, P = 0.50, so the dispersion difference is produced entirely by the subtraction.
+- Raw pools, isolate-block perms: unsterile high-vs-rest P = 0.071 (within family 0.025), investment P = 0.033 (0.043); sterile pools all P >= 0.5; all pools combined n.s.
+
+**Notes:** The surface-specific trait signal is tied to the true unsterile labels and appears in raw unsterile pools without any subtraction. Compartment composition and dispersion differences are artifacts of the derivation.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-15 (i)
+
+**Prompt summary:** Test whether surface sterilization was less effective on heavily ornamented spores.
+
+**Actions taken:** Scratchpad script `sterilization_efficacy.R` (not committed). Isolate-level metrics were tested against ornamentation (>=2 um class, continuous) and wall investment, using permutation of isolate trait values (free and within family, 4999 perms).
+
+**Key results (high-ornamentation vs other isolates; all P >= 0.13):**
+- (A) Sterilization effect (between-treatment minus within-treatment dissimilarity): Bray 0.014 vs 0.033, Jaccard 0.008 vs 0.011. Small in all isolates; trend toward a smaller effect in ornamented spores, n.s.
+- (B) Share of unsterile ASVs/reads classed surface-exclusive: 0.67 vs 0.49 (ASVs), 0.73 vs 0.58 (reads). Direction opposite to the sterilization-failure prediction.
+- (C) Soil-taxon read share in sterile pools: 0.020 vs 0.057. Opposite to the failure prediction, though ornamented spores also carry fewer soil taxa when unsterile (0.018 vs 0.083).
+- (D) From entry h: no trait signal in raw sterile pools (P >= 0.5).
+
+**Notes:** No test supports differential sterilization failure; B and D point the opposite way. Power is low (4 heavily ornamented isolates). The trait signal in raw unsterile pools cannot be produced by sterilization failure.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-15 (j)
+
+**Prompt summary:** Store the agreed manuscript framing for later writing. Geoff added a citation that bacteria can live inside multilayer spore walls (https://link.springer.com/article/10.1007/s00374-026-01998-6).
+
+**Actions taken:** Saved the framing (operational fraction names, trait-result wording, sterilization-failure rebuttal and supplementary table plan, items to drop) to Claude project memory for use when drafting begins.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-15 (k)
+
+**Prompt summary:** Redo Fidelity host specificity, redo or drop random forest and core richness, revise the Glomeribacter host-range claims, and draft updated Results bullets with supporting stats.
+
+**Actions taken:** Scratchpad scripts `fidelity_host.R` and `rf_core_glom.R` (not committed). Checked github.com/gzahn/Fidelity README and the installed source: `groups` is intended to be the host; taxon_index = 1 - IndVal permutation P; community_index = abundance-weighted mean taxon_index.
+
+**Key results:**
+- Fidelity, combined run, host = AMF species (131 taxa after rare filter): community index endo 0.597 vs ecto 0.565; 14/28 isolates endo > ecto; paired Wilcoxon P = 0.61. Host = isolate: rare filter left 2 taxa (degenerate). Separate per-compartment runs gave endo > ecto (P = 0.003), but the rare filter kept 37 endo taxa vs 2058 ecto taxa, so the indices are not comparable. Taxon level: host-specific taxa (TI >= 0.95) were 3.5% of endo-dominant vs 2.3% of ecto-dominant taxa (Fisher OR = 1.52, P = 0.010), confounded by the derivation rule that assigns ASVs shared across treatments to endo.
+- Random forest, leave-one-species-out CV: derived compartments AUC = 0.76; raw sterile vs unsterile AUC = 0.39 (chance). The derived discrimination reflects the subtraction. Drop.
+- Core richness: 20/28 (surface) and 19/28 (internal) isolates have zero core ASVs and are dropped from the GLMs. Isolates with a single pool get prevalence threshold 0, so every ASV counts as core (71 and 69 ASVs). Drop.
+- Glomeribacter: one 4-ASV genotype (dominant ASV plus 3 rRNA-variant ASVs at ~1%) is shared by Ce. pellucida, De. heterogama, Sg. constrictum, E. infrequens and NEON soils SB185 (27% of reads) and SB188. The Sg. constrictum and E. infrequens positives sit within 1-10 tube positions of high-load known-host samples (SB165 De. heterogama 28%; SB34 Ce. pellucida 21%). Sg. constrictum pools are low depth (~6k reads). Cross-contamination cannot be excluded without the SeqCoast plate map. A. koskei SB226 carries a distinct genotype (21-22 nt different), 549 reads. Zero reads in all 4 negative controls; absent from all 6 Gigaspora isolates.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-15 (l)
+
+**Prompt summary:** Geoff corrected two points from entry (k). Glomeribacter at ~27% of reads in soil is plausible and commonly observed. The SeqCoast plate map shows the Glomeribacter-positive samples are not neighbours, so cross-contamination is ruled out.
+
+**Actions taken:** Withdrew the cross-contamination caveat. Restored the Glomeribacter host-range extension (Sg. constrictum, Glomeraceae; E. infrequens, Entrophosporaceae) as a supported result.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-15 (m)
+
+**Prompt summary:** Check the Glomeribacter host-range story against the literature, starting from the manuscript's citations.
+
+**Actions taken:** Europe PMC search of all 145 records mentioning Glomeribacter (abstracts screened for non-Gigasporaceae hosts), plus full text or abstracts of key papers. Lastovetsky 2024, the bioRxiv preprint and Agnolucci 2026 full texts could not be retrieved (rate limits and paywalls).
+
+**Key findings:**
+- The draft's link PMC3246228 is Ghignone et al. 2012 ISME J (genome paper), not a host survey. The host list (G. margarita, G. decipiens, S. persica, S. castanea, Scutellospora sp.) comes from Bianciotto et al. 1996, 2000 (AEM) and 2003 (IJSEM).
+- Lastovetsky et al. 2024 New Phytol (draft ref 20), abstract: "CaGg were not limited in distribution to the Gigasporaceae family of AMF, as previously thought." The specific non-Gigasporaceae hosts are unverified (full text inaccessible). The claim that we are the first to extend the range beyond Gigasporaceae is therefore pre-empted, at least in part.
+- Lastovetsky et al. 2018 ISME J: about 500 dune isolates; CaGg in 2% of spores, only in Gigasporaceae.
+- Desirò et al. 2014 ISME J: CaGg "limited in distribution to members of the Gigasporaceae".
+- Mondo et al. 2012 Evolution: codivergence over 400 My but with recombination and host switching.
+- Bianciotto et al. 2004 AEM: vertical transmission through vegetative spores.
+- Beaudet et al. 2018 DNA Res: spore transcripts with high similarity to G. gigasporarum in non-Gigasporaceae species (transcript homology, not 16S).
+- Grassi et al. 2026 Environ Microbiome: CaGg only in Racocetra persica, at 29.7% of reads.
+- Lahrach et al. 2024 Environ Microbiome: Glomeribacter correlated with Rhizophagus cerebriforme mycelia (in vitro).
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-15 (n)
+
+**Prompt summary:** Geoff supplied the Lastovetsky et al. 2018 ISME J PDF (the 2024 New Phytol paper is still needed).
+
+**Key findings:**
+- Their Fig. 2 includes CaGg 23S references from culture-collection isolates matching ours. Ce. pellucida MN408A was CaGg-positive there and in our data (MN408A-29), an independent cross-validation of our CaGg ASV. Ra. verrucosa HA150A and VA105B were positive there but negative in our data (HA150A-15, VA105B-16), consistent with loss of a nonessential symbiont across culture generations (Bianciotto 2004; Lumini 2007).
+- CaGg was found only in Gigasporaceae, but their non-Gigasporaceae sampling was small (about 27 Acaulospora spores and 1 Corymbiglomus spore in the systematic survey).
+- They detected CaGg with 23S primers, so our V3-V4 16S ASVs cannot be compared directly with their accessions; 16S references are needed (BEG34 genome, Bianciotto 2000/2003).
+- They also found non-CaGg Burkholderiaceae endobacteria inside surface-sterilized spores. Our exact-match species assignment and the shared ASV1 with MN408A address that alternative.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-15 (o)
+
+**Prompt summary:** Geoff supplied the Lastovetsky et al. 2024 New Phytol PDF.
+
+**Key findings:**
+- They report CaGg outside Gigasporaceae in field spores (Ireland; surface-decontaminated; 16S V4 amplicons) of VTU Diversispora (Diversisporaceae), VTU Paraglomus (Paraglomeraceae) and VTU Ambispora (Ambisporaceae), calling it "the first report of CaGg outside Gigasporaceae". VTUs Glomus, Funneliformis and Acaulospora were sampled but are not listed as CaGg-positive. Entrophosporaceae was not sampled.
+- Our Sg. constrictum (Glomeraceae) and E. infrequens (Entrophosporaceae) detections are therefore first records for those families (to our knowledge), and the first in culture-collection isolates outside Gigasporaceae.
+- Their CaGg relative abundance was 0-27% (mean 9%), matching ours (5-31%). One CaGg genotype per spore, so our constant-ratio 4-ASV profile should be presented as intragenomic rRNA copy variation (to verify). CaGg occurred only in CaMg-positive spores. Their endobacteria definition explicitly includes bacteria "embedded in the spore wall".
+- Our V3-V4 amplicon contains their V4 region, so their SRA data (PRJNA986508) could be checked for our ASV1 sequence.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-15 (p)
+
+**Prompt summary:** Sandbox checks: (1) does our CaGg genotype occur in Lastovetsky et al. 2024 spores (SRA PRJNA986508)? (2) Does Glomeribacter co-occur with Mycoplasmatales (candidate CaMg) in our data?
+
+**Actions taken:** Downloaded forward reads for all 84 runs from ENA (scratchpad `sra_lastovetsky/`, not in repo). Scripts `match_v4.py`, `kmer_v4.py`, `cagg_variants.py` in scratchpad `scripts/`. Our Glomeribacter ASVs were trimmed to V4 (after 515F). ASVs 1-4, 6 and 7 are identical in V4; the 17-bp length difference lies in V3.
+
+**Key results:**
+- No exact or near-exact (<=3 mismatches over 150 bp) match to our ASV1 in any run.
+- Their named CaGg-positive spore T2_100_13 carries a CaGg variant at 26.9% of reads (consistent with their reported 27% maximum). It is 97.0% identical to our ASV1 over 200 bp of V4 (6 differences): a related but distinct genotype. T1_100_9 carries a similar variant (96.5%).
+- Many spores have abundant reads ~88-94% identical to our ASVs (closest to our A. koskei ASV8). These are too divergent to call CaGg without a reference phylogeny.
+- Co-occurrence: 8 of 9 Glomeribacter-positive spore pools also contain Mycoplasmatales (exception: A. morrowiae, 13 Glomeribacter reads). Fisher OR = 17, P = 0.001 (136 pools >= 1000 reads). Both Glomeribacter-positive NEON soils also contain Mycoplasmatales. Mycoplasmatales occur in 48/136 pools and 20/28 isolates.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-15 (q)
+
+**Prompt summary:** Save all session code into the repository; produce a final Results bullet list with statistical support.
+
+**Actions taken:** Copied all sandbox scripts from the session scratchpad into a new folder `R/sandbox_2026-10-15/`, with paths rewritten to be repo-relative. Recreated the one-off command-line analyses as scripts: `glom_v4_extract.R`, `glom_detail.R`, `glom_mycoplasma_cooccurrence.R`, `fidelity_taxon_fisher.R`, `compare_variants.py`, `download_lastovetsky_sra.sh`. Added `README.md` indexing each script to the results it supports. Copied the Lastovetsky 2024 SRA forward reads (144 MB) to `data/raw/lastovetsky2024_sra/` (gitignored). Numbered scripts in `R/` were not modified.
+
+**Files modified:** new folder `R/sandbox_2026-10-15/` (25 files plus README); `data/raw/lastovetsky2024_sra/` (gitignored); `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-15 (r)
+
+**Prompt summary:** Provide the final Results bullet list as paste-ready markdown.
+
+**Actions taken:** Saved the list to `R/sandbox_2026-10-15/results_bullets_2026-10-15.md` and gave the markdown in chat.
+
+**Files modified:** `R/sandbox_2026-10-15/results_bullets_2026-10-15.md` (new); `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-15 (s)
+
+**Prompt summary:** Draft a complete PNAS-style Results section with full test statistics, building on the Introduction and the day's results.
+
+**Actions taken:** Wrote `R/sandbox_2026-10-15/final_stats.R`, which recomputes every reported test with pseudo-F, degrees of freedom, partial R2 and isolate-block permutation P (1999 permutations), plus raw-pool PERMANOVA/betadisper and descriptives. Drafted the Results section from that output (saved as `R/sandbox_2026-10-15/results_section_draft_2026-10-15.md`).
+
+**Files modified:** `R/sandbox_2026-10-15/final_stats.R` (new), `R/sandbox_2026-10-15/results_section_draft_2026-10-15.md` (new), `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-15 (t)
+
+**Prompt summary:** Critique the draft Results section as a PNAS contribution: section headings, story structure, fit with the Introduction.
+
+**Actions taken:** Reviewed `results_section_draft_2026-10-15.md` against the manuscript Introduction and the day's analysis outputs. Identified factual errors in the draft (Glomeribacter pool count, a drop-one claim for an analysis not run, omission of A. koskei, FDR wording) and proposed a reorganization. No files changed besides this log.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-16 (a)
+
+**Prompt summary:** Resume the repository rebuild (choices: pool-level isolate-block permutation as primary; keep R/ numbering; archive scriptless outputs).
+
+**Actions taken:**
+- Created branch `rebuild`. Committed a baseline (Geoff's R/08 envfit fix, metadata isolate-name corrections, AGENTS.md, sandbox code).
+- Archived `output/Final_*` and `output/Corrected_*` (no generating script; built from uncorrected soil names, 24/28 isolates matched; free-permutation trait tests) to `output/archive_2026-10-15/` (gitignored).
+- AGENTS.md: inference section now records pool-level isolate-block permutation as primary (Geoff's decision).
+- R/05 now re-attaches sample data from the metadata CSV, so 26/28 isolates match soil (NC302C-12 and VA103A-24 have no soil sample after QC). OTU table unchanged.
+- New R/07_Define_Compartments.R uses the locked definitions via the shared `derive_compartments()` in functions.R. Episporic: 74 pools, 3,398 ASVs (596 leaked soil-taxon assignments, 14% of reads, removed). Endosporic: essentially unchanged.
+- New scripts: R/08_Host_and_Compartment_Structure.R, R/09_Trait_Tests.R, R/10_Compartment_Validation.R, R/11_Endobacteria.R, R/11b_download_lastovetsky_sra.sh, R/11c_compare_cagg_v4.py. Outputs in `output/stats/`. Old 07/08 moved to `R/archive/`.
+- Exploratory: R/sandbox_2026-10-16/substrate_vs_spore_filtering.R.
+
+**Key results after the correction:**
+- Unchanged: isolate R2 = 0.31 (raw pools); sterile ≈ unsterile (R2 = 0.005, P = 0.78); unsterile pools more soil-like (6.4% vs 3.0% ASV overlap, V = 243, P = 0.0015); compartments equally host-specific (P = 0.70); no endosporic trait effects; all Glomeribacter and CaMg results.
+- Changed: episporic host genus F(9,64) = 1.17, P = 0.18 (was 0.005). Episporic heavy ornamentation P = 0.21 unrestricted, 0.015 within family. Wall investment P = 0.11. Label swap: heavy ornamentation P = 0.23, investment P = 0.16. With phylogenetic axes: P = 0.096. Isolate level: P = 0.078.
+- Raw unsterile pools (no subtraction) keep a modest signal (heavy ornamentation within family P = 0.026; investment P = 0.024). Substrate-derived fraction: no trait effect (P = 0.27), strongly tracks matched soil (R2 = 0.14, P = 0.001). Ornamented spores carry less soil-taxon read share (5.1% vs 9.7%, P = 0.095). Bulk soils do not differ by spore traits (P = 0.12, n = 26).
+- corncob (genus level): no genus differs between compartments at FDR 0.05; the Bradyrhizobium result is gone.
+- Yesterday's Results draft and bullets are marked SUPERSEDED.
+
+**Files modified:** see commit on branch `rebuild`.
+
+## 2026-10-16 (b)
+
+**Prompt summary:** Geoff had not asked for the rebuild (entry a). He asked to park the `rebuild` branch and discuss the results.
+
+**Actions taken:** Switched back to `main`. Restored this morning's working tree: Geoff's uncommitted R/08 and metadata edits, the original AGENTS.md, the sandbox_2026-10-15 files without the SUPERSEDED headers, and the `Final_*`/`Corrected_*` outputs back in `output/`. Branch `rebuild` (commits c725359, c60e4c5, e0c839a) is kept unchanged for reference.
+
+**Files modified:** working tree restored to its pre-rebuild state; `PROMPT_ACTION_LOG.md` (this entry).
+
+## 2026-10-16 (c)
+
+**Prompt summary:** Sandbox analyses: Sloan neutral model with soil as source (repeated rarefaction at 1000/3000/5000), then an assembly-driver partition per compartment (identity vs phylogeny vs traits) with compartment contrasts. Discussion decisions recorded: soils kept as they are; 100-read ASV filter kept; labels accurate; the two isolates without soil profiles are kept with no soil exclusion; SRA `sra_run` mapping to be fixed later by Geoff.
+
+**Actions taken:** New sandbox scripts on `main` (untracked) in `R/sandbox_2026-10-16/`: `neutral_model.R`, `not_in_soil_checks.R`, `matched_soil_rank.R`, `assembly_drivers.R`. Outputs in `output/sandbox_2026-10-16/`. Compartments rebuilt in memory with the locked definitions; no saved objects or existing files modified.
+
+**Key results:**
+- Neutral model (soil source): no fit (R2 -0.19 to -0.55); sterile and unsterile pools indistinguishable; no robust trait signal. About 42% of spore reads (4,414 ASVs) come from taxa not detected in any soil; these taxa are widespread across isolates. Pools are no more similar to their own pot soil than to others (median rank 13.5/26). Nine soils detect <= 45 taxa.
+- Assembly partition (adjusted R2, Bray): total identity 6.5% episporic vs 21.1% endosporic (raw: 14.5% unsterilized vs 21.0% sterilized). Isolate-within-species is the largest component (2.9% vs 13.0%). Traits about 1% and phylogeny 0.5-1.7%, both n.s. in every set (species-block permutation, P >= 0.19).
+- Compartment contrast (label-swap null, 999): isolate-within-species stronger beneath the surface. Episporic - endosporic -0.101 vs null median -0.055, P = 0.030 (Jaccard P = 0.008). Raw unsterilized - sterilized -0.073 vs null -0.002, P = 0.012 (Jaccard P = 0.014). Total identity P = 0.06-0.07. No trait or phylogeny contrast.
+
+**Files modified:** new sandbox files only; `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-16 (d)
+
+**Prompt summary:** Rerun the trait part of the assembly framework with heavy ornamentation (>= 2 um) and isolates as independent trait units (Geoff's choices).
+
+**Actions taken:** New sandbox script `R/sandbox_2026-10-16/assembly_heavy_ornamentation.R`; outputs `output/sandbox_2026-10-16/assembly_heavy_orn_tests.csv` and `assembly_heavy_orn_contrast.csv`. Heavy ornamentation tested given volume, shape, investment and phylogeny PC1-3, with traits shuffled among isolates (unrestricted and within family). The compartment contrast of its unique fraction was tested against the 999 label-swap null.
+
+**Key results (Bray):**
+- Raw unsterilized pools: F(1,67) = 1.99, partial R2 = 0.026, adjusted unique 1.4%, P = 0.023 (within family P = 0.057; Jaccard P = 0.043).
+- Episporic: F(1,66) = 1.25, P = 0.13 (within family F(1,62) = 1.29, P = 0.016).
+- Raw sterilized and endosporic: null (P >= 0.68).
+- Contrast raw unsterilized - sterilized: +0.0108 vs null median -0.0003 [-0.009, 0.009], P = 0.012 two-sided (Jaccard P = 0.09). Episporic - endosporic contrast: P = 0.21.
+
+**Files modified:** new sandbox script and outputs; `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-16 (e)
+
+**Prompt summary:** Update Geoff's Results list under the current framework (locked compartments; heavy ornamentation; traits shuffled among isolates; phylogeny in trait models), running sandbox analyses as needed.
+
+**Actions taken:** New sandbox script `R/sandbox_2026-10-16/results_list_trait_checks.R`. It runs ornamentation codings, wall investment, volume and shape for all four sets (episporic, endosporic, raw unsterilized, raw sterilized; Bray, plus Jaccard for presence-absence) and drop-one for heavy ornamentation and investment. Outputs `output/sandbox_2026-10-16/results_list_trait_checks.csv` and `results_list_drop_one.csv`. Wrote the updated list to `output/sandbox_2026-10-16/results_list_updated_2026-10-16.md`. Non-trait numbers come from parked branch outputs (read via `git show`) and earlier sandbox scripts.
+
+**Key outcomes:** Genus, derived label-swap, dispersion, presence-absence and Bradyrhizobium bullets dropped. Host identity reframed (isolate identity stronger beneath the surface; phylogeny undetectable). Trait results re-anchored on raw unsterilized pools: heavy ornamentation P = 0.02-0.03, wall investment P = 0.023, both robust to drop-one there; raw unsterilized vs sterilized contrast P = 0.012. Low vs smooth ornamentation approaches significance beneath the surface (P = 0.055-0.084). Endobacteria bullets unchanged.
+
+**Files modified:** new sandbox script, outputs and markdown list; `PROMPT_ACTION_LOG.md`.

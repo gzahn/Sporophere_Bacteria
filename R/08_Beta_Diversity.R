@@ -18,6 +18,9 @@ library(glmmTMB)
 source("./R/functions.R")
 set.seed(666)
 
+
+
+
 ## get AMF phylogeny from TraitAM repository
 if (!file.exists("./data/FinalTree_Oct2023.tre")) {
   download.file(
@@ -31,6 +34,18 @@ if (!file.exists("./data/FinalTree_Oct2023.tre")) {
 full <- readRDS("./data/physeq_objects/endo_ecto_microbiomes_ps.RDS")
 endo <- readRDS("./data/physeq_objects/endo_microbiome_ps.RDS")
 ecto <- readRDS("./data/physeq_objects/ecto_microbiome_ps.RDS")
+
+# quick export of all taxa to readable file for symclatron test
+x <- paste(full@tax_table[,6],full@tax_table[,7])
+data.frame(asv_name=taxa_names(full),sci_name=x) %>% write_csv("./output/taxa_names.csv")
+
+# quick look at Glomeribacter gigasporarum
+n <- paste(unname(full@tax_table[,6]),unname(full@tax_table[,7]),sep=" ")
+which(n == "Glomeribacter gigasporarum")
+unname(full@tax_table[grep("Glomeribacter",unname(full@tax_table[,6])),])
+cg <- full %>% phyloseq::subset_taxa(Genus == "Candidatus Glomeribacter")
+cg %>% subset_samples(sample_sums(cg) > 0) %>% sample_data()
+
 
 # extract phylogenetic tree from TraitAM file
 x <- readLines("./data/FinalTree_Oct2023.tre")
@@ -196,12 +211,13 @@ ggsave("./output/figs/PCoA_plot_epispore.png", dpi = 600, height = 8, width = 8)
 
 
 env_data <- as(ecto@sam_data, 'data.frame') %>%
-  dplyr::filter(sample_id %in% row.names(ord2$vectors)[1:nrow(ord2$values)]) %>%
+  dplyr::filter(sample_id %in% row.names(ord2$vectors)) %>%
+  dplyr::arrange(match(sample_id, row.names(ord2$vectors))) %>%
   select(starts_with("trait_"))
 
 
 # fit trait data to PCoA
-env <- envfit(ord2$values, env_data, permutations = 999, na.rm = FALSE)
+env <- envfit(ord2$vectors[, 1:2, drop = FALSE], env_data, permutations = 999, na.rm = FALSE)
 
 
 # export to file
@@ -211,9 +227,10 @@ env
 sink(NULL)
 
 env2_data <- as(endo@sam_data, 'data.frame') %>%
-  dplyr::filter(sample_id %in% row.names(ord$vectors)[1:nrow(ord$values)]) %>%
+  dplyr::filter(sample_id %in% row.names(ord$vectors)) %>%
+  dplyr::arrange(match(sample_id, row.names(ord$vectors))) %>%
   select(starts_with("trait_"))
-env2 <- envfit(ord$values, env2_data, permutations = 999, na.rm = FALSE)
+env2 <- envfit(ord$vectors[, 1:2, drop = FALSE], env2_data, permutations = 999, na.rm = FALSE)
 # export to file
 sink("./output/envfit_results_table.txt", append = TRUE)
 print("Endosporic")
@@ -602,6 +619,54 @@ ggsave(
   width = 10
 )
 
+# beta dispersion by compartment ####
+# Use the unpartitioned object so the comparison is between the observed
+# ectosporic and endosporic communities, rather than communities made
+# disjoint by the ASV subtraction above.
+dist_compartment <-
+  full %>%
+    microbiome::transform('pa') %>%
+    otu_table() %>%
+    as('matrix') |>
+    vegan::vegdist(method = 'jaccard', binary = TRUE)
+
+betadisp_compartment <- vegan::betadisper(
+  dist_compartment,
+  full@sam_data$location
+)
+
+betadisp_compartment_control <- permute::how(
+  nperm = 999,
+  blocks = full@sam_data$isolate
+)
+
+betadisp_compartment_test <- vegan::permutest(
+  betadisp_compartment,
+  permutations = betadisp_compartment_control,
+  pairwise = TRUE
+)
+
+write_csv(
+  tibble::rownames_to_column(
+    as.data.frame(betadisp_compartment_test$tab),
+    var = "term"
+  ),
+  "./output/betadisp_test_by_compartment.csv"
+)
+
+data.frame(
+  compartment = betadisp_compartment$group,
+  distance = betadisp_compartment$distances
+) |>
+  dplyr::group_by(compartment) |>
+  dplyr::summarise(
+    mean_distance = mean(distance),
+    sd_distance = sd(distance),
+    n = dplyr::n(),
+    .groups = "drop"
+  ) |>
+  write_csv("./output/betadisp_by_compartment.csv")
+
 
 # Overlap test ####
 # effect of ornamentation on epi/endo community overlap (genus level)
@@ -828,6 +893,7 @@ full %>%
       angle = 90
     )
   )
+
 ggsave("./output/figs/important_taxa_relabund_by_location-family.png")
 
 full %>%

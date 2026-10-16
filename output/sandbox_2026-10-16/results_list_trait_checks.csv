@@ -1,0 +1,81 @@
+df_term,df_resid,F,partial_R2,P,n_pools,set,distance,test,strata
+1,66,1.2307941267938012,0.016609739975386728,0.13,74,episporic,bray,ornamentation continuous,none
+1,62,1.3135720085753988,0.017509902065089376,0.016,74,episporic,bray,ornamentation continuous,family
+1,66,1.2455398088698653,0.016805049191017322,0.1105,74,episporic,bray,heavy (>= 2 um) vs rest,none
+1,62,1.2939101670724853,0.017253167829548166,0.015,74,episporic,bray,heavy (>= 2 um) vs rest,family
+1,65,1.2744852911193456,0.01714448255435132,0.092,74,episporic,bray,three-class: heavy vs smooth,none
+1,61,1.270207496552217,0.016892366678443165,0.028,74,episporic,bray,three-class: heavy vs smooth,family
+1,65,1.1967330454027512,0.016098552852738972,0.215,74,episporic,bray,three-class: low vs smooth,none
+1,61,1.1642334307871673,0.015483027824619862,0.469,74,episporic,bray,three-class: low vs smooth,family
+1,66,1.1753731558969465,0.015874912483363045,0.2865,74,episporic,bray,rank ornamentation,none
+1,62,1.2871349373766154,0.01716466340163915,0.0575,74,episporic,bray,rank ornamentation,family
+1,66,1.1639455597497037,0.0157232430058769,0.3125,74,episporic,bray,any ornamentation vs smooth,none
+1,62,1.2685222737321078,0.016921429704996764,0.101,74,episporic,bray,any ornamentation vs smooth,family
+1,66,1.2520046914460072,0.01689227456023679,0.095,74,episporic,bray,wall investment (with heavy orn),none
+1,62,1.2350738233848457,0.016468636308000155,0.188,74,episporic,bray,wall investment (with heavy orn),family
+1,66,1.1817650829940365,0.015944589013145223,0.263,74,episporic,bray,volume (with heavy orn),none
+1,62,1.2235442639075549,0.01631489965013578,0.2895,74,episporic,bray,volume (with heavy orn),family
+1,66,1.2147639791027092,0.01638981610938607,0.1725,74,episporic,bray,shape (with heavy orn),none
+1,62,1.2810057358620834,0.017081098451716736,0.1625,74,episporic,bray,shape (with heavy orn),family
+1,67,1.1105359496708667,0.014677110890707347,0.8915,75,endosporic,bray,ornamentation continuous,none
+1,63,1.2377349109293387,0.015712025805128725,0.7185,75,endosporic,bray,ornamentation continuous,family
+1,67,1.2599372780992726,0.01661518924256076,0.702,75,endosporic,bray,heavy (>= 2 um) vs rest,none
+1,63,1.1810380393636963,0.015005549742089766,0.826,75,endosporic,bray,heavy (>= 2 um) vs rest,family
+1,66,1.5057939007931092,0.01955971324829722,0.39,75,endosporic,bray,three-class: heavy vs smooth,none
+1,62,1.2601578639462325,0.015873111585573144,0.72,75,endosporic,bray,three-class: heavy vs smooth,family
+1,66,2.0196227985609325,0.026234163114068145,0.055,75,endosporic,bray,three-class: low vs smooth,none
+1,62,1.5464741904217945,0.01947958909838728,0.3245,75,endosporic,bray,three-class: low vs smooth,family
+1,67,1.145786792843093,0.015135161278985447,0.8615,75,endosporic,bray,rank ornamentation,none
+1,63,1.234667331380523,0.015673833889080706,0.749,75,endosporic,bray,rank ornamentation,family
+1,67,1.1984309936250046,0.01581833979016369,0.7745,75,endosporic,bray,any ornamentation vs smooth,none
+1,63,1.2573277907185119,0.015955874651587806,0.7055,75,endosporic,bray,any ornamentation vs smooth,family
+1,67,1.423524150341044,0.018772460788645993,0.479,75,endosporic,bray,wall investment (with heavy orn),none
+1,63,1.298598680683652,0.01649920362303418,0.659,75,endosporic,bray,wall investment (with heavy orn),family
+1,67,1.2201125987151653,0.016090008667310633,0.7435,75,endosporic,bray,volume (with heavy orn),none
+1,63,1.2554420096730161,0.015950881255786805,0.737,75,endosporic,bray,volume (with heavy orn),family
+1,67,1.1912437758042702,0.015709306417911278,0.782,75,endosporic,bray,shape (with heavy orn),none
+1,63,1.247282060153405,0.01584720590890684,0.7245,75,endosporic,bray,shape (with heavy orn),family
+1,67,1.6703971845166217,0.021712173057935963,0.1045,75,raw_unsterilized,bray,ornamentation continuous,none
+1,63,1.618338387815592,0.02047904332575821,0.073,75,raw_unsterilized,bray,ornamentation continuous,family
+1,67,1.9884065013790702,0.025726586290067847,0.034,75,raw_unsterilized,bray,heavy (>= 2 um) vs rest,none
+1,63,1.6950889531692195,0.021424825549803822,0.064,75,raw_unsterilized,bray,heavy (>= 2 um) vs rest,family
+1,66,2.1114481830944674,0.027052020405804976,0.012,75,raw_unsterilized,bray,three-class: heavy vs smooth,none
+1,62,1.7167384380174386,0.02146645428278955,0.0595,75,raw_unsterilized,bray,three-class: heavy vs smooth,family
+1,66,1.6600808582890627,0.02126907096905666,0.11,75,raw_unsterilized,bray,three-class: low vs smooth,none
+1,62,1.6808960279498515,0.021018273336838693,0.125,75,raw_unsterilized,bray,three-class: low vs smooth,family
+1,67,1.5928182339028332,0.020727201705915233,0.146,75,raw_unsterilized,bray,rank ornamentation,none
+1,63,1.6700295739688336,0.021116270542498383,0.091,75,raw_unsterilized,bray,rank ornamentation,family
+1,67,1.5759366924296188,0.020512572109278218,0.1565,75,raw_unsterilized,bray,any ornamentation vs smooth,none
+1,63,1.6747617641845418,0.021174556100780173,0.099,75,raw_unsterilized,bray,any ornamentation vs smooth,family
+1,67,2.060514958275628,0.026659546646668128,0.023,75,raw_unsterilized,bray,wall investment (with heavy orn),none
+1,63,1.931747830752998,0.02441604035157869,0.035,75,raw_unsterilized,bray,wall investment (with heavy orn),family
+1,67,1.4642634832612373,0.01894507024966422,0.233,75,raw_unsterilized,bray,volume (with heavy orn),none
+1,63,1.5856367761570613,0.02004142098324853,0.2,75,raw_unsterilized,bray,volume (with heavy orn),family
+1,67,1.3638804992221407,0.017646285771165882,0.359,75,raw_unsterilized,bray,shape (with heavy orn),none
+1,63,1.5343028436190136,0.01939259335248803,0.2465,75,raw_unsterilized,bray,shape (with heavy orn),family
+1,67,1.0812684383439988,0.014270705749847078,0.876,75,raw_sterilized,bray,ornamentation continuous,none
+1,63,1.299791424945375,0.016545215882919236,0.5775,75,raw_sterilized,bray,ornamentation continuous,family
+1,67,1.214183446729956,0.015993708878308515,0.7195,75,raw_sterilized,bray,heavy (>= 2 um) vs rest,none
+1,63,1.2258103609859996,0.015621474712108868,0.7085,75,raw_sterilized,bray,heavy (>= 2 um) vs rest,family
+1,66,1.4207361497426758,0.018439234157714875,0.4655,75,raw_sterilized,bray,three-class: heavy vs smooth,none
+1,62,1.2869217507931445,0.016231102613945173,0.6695,75,raw_sterilized,bray,three-class: heavy vs smooth,family
+1,66,2.0002067460648663,0.025959978959647887,0.084,75,raw_sterilized,bray,three-class: low vs smooth,none
+1,62,1.6565957381783087,0.020893558912672642,0.2485,75,raw_sterilized,bray,three-class: low vs smooth,family
+1,67,1.183205025773447,0.01559272995376976,0.7405,75,raw_sterilized,bray,rank ornamentation,none
+1,63,1.3207262784852016,0.016806226580585584,0.5985,75,raw_sterilized,bray,rank ornamentation,family
+1,67,1.248792488692573,0.016441251382007232,0.678,75,raw_sterilized,bray,any ornamentation vs smooth,none
+1,63,1.3576872511466864,0.01726663250916617,0.5565,75,raw_sterilized,bray,any ornamentation vs smooth,family
+1,67,1.4157078911038345,0.018648269277611623,0.4845,75,raw_sterilized,bray,wall investment (with heavy orn),none
+1,63,1.3047233128872537,0.016627125114338896,0.629,75,raw_sterilized,bray,wall investment (with heavy orn),family
+1,67,1.2775257055381295,0.016828078387957843,0.627,75,raw_sterilized,bray,volume (with heavy orn),none
+1,63,1.3104565825812773,0.016700188722212832,0.6505,75,raw_sterilized,bray,volume (with heavy orn),family
+1,67,1.2264327296339363,0.016155061320776692,0.7155,75,raw_sterilized,bray,shape (with heavy orn),none
+1,63,1.2405977065649454,0.015809921597836698,0.705,75,raw_sterilized,bray,shape (with heavy orn),family
+1,66,1.2470554041184787,0.01675834705947196,0.173,74,episporic,jaccard,heavy (>= 2 um) vs rest,none
+1,62,1.2178084811242302,0.01617503856115717,0.2245,74,episporic,jaccard,heavy (>= 2 um) vs rest,family
+1,66,1.2811643440055605,0.017216714386673784,0.0925,74,episporic,jaccard,wall investment (with heavy orn),none
+1,62,1.2936686772254746,0.017182620308380525,0.1045,74,episporic,jaccard,wall investment (with heavy orn),family
+1,67,1.745034436628843,0.022867526116170524,0.0435,75,raw_unsterilized,jaccard,heavy (>= 2 um) vs rest,none
+1,63,1.4475458140491688,0.018650270188023153,0.143,75,raw_unsterilized,jaccard,heavy (>= 2 um) vs rest,family
+1,67,1.6398267113178013,0.021488848219807125,0.071,75,raw_unsterilized,jaccard,wall investment (with heavy orn),none
+1,63,1.6191735184035776,0.02086153219223296,0.0825,75,raw_unsterilized,jaccard,wall investment (with heavy orn),family

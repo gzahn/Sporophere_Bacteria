@@ -1,0 +1,7 @@
+depth,treatment,above_A,above_B,above_both
+1000,sterile,225,105,57
+1000,unsterile,234,128,57
+3000,sterile,533,164,105
+3000,unsterile,545,213,100
+5000,sterile,749,207,143
+5000,unsterile,719,274,128
