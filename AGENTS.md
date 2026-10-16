@@ -1,22 +1,24 @@
 # Sporophere_Bacteria agent notes
 
+Project-specific instructions. The lab-wide baseline (coding and writing style, logging) is in `/home/geoff/Desktop/AGENTS.md` and applies here too.
+
 ## Project
 
-This repository contains a 16S V3–V4 survey of bacteria associated with AMF spores. The study includes 28 INVAM isolates, 17 AMF species, 10 genera, and 5 families. Each isolate was sampled using surface-sterilized and unsterilized spore pools. Trait variables are derived from TraitAM and are species-level summary values applied to isolates.
+A 16S V3–V4 survey of bacteria associated with AMF spores: 28 INVAM isolates (17 species, 10 genera, 5 families), each sampled as three surface-sterilized and three unsterilized spore pools, plus one bulk-substrate sample per isolate and 44 NEON soils. Trait values come from TraitAM species-level summaries applied to isolates. Manuscript framing (Geoff, 2026-10-16): **how host identity, host phylogeny and spore traits shape bacterial assembly differently in the episporic and endosporic compartments.** Co-dispersal and the "ornamented spores hold episporic bacteria" mechanism are Discussion material, not the central claim.
 
-## Trait/community inference framework
+Branches: `main` holds the review-period state. `publication` (2026-10-16) is the clean rebuild described here; `rebuild` is a parked intermediate and should not be developed further.
 
-The bacterial community was measured independently for each spore pool. Pool-level analyses therefore use independently processed community profiles. Trait values, however, come from TraitAM species-level summaries and are constant across replicate pools from the same AMF isolate.
+## Inference framework (decisions by Geoff, 2026-10-16)
 
-The shared interpretation is:
-
-> We analyzed bacterial communities at the individual spore-pool level because each pool was processed independently and generated an independent bacterial community profile. Trait values were assigned from TraitAM species-level summaries and therefore were constant across replicate pools from the same AMF isolate. Consequently, pool-level trait tests evaluate associations between community variation among pools and the trait value of the source isolate.
-
-For manuscript reporting, retain the isolate-level analysis as the primary inferential result. Pool-level trait analyses may be reported as permissive, complementary, or hypothesis-generating analyses, with the repeated species-level trait assignment stated explicitly. Do not describe pool-level results as 75 independent measurements of ornamentation or other traits.
+- **Unit and null.** Analyses run at the spore-pool level. Predictors that are isolate-level values (TraitAM traits, AMF phylogeny axes, host labels) are tested with **isolate-block permutation**: values are shuffled among isolates so all pools of an isolate move together (`isolate_block_permanova()` in `R/functions.R`). **Isolates of the same species are treated as independent replicates of a trait value.** Do not raise species-level pseudoreplication as an objection or switch to species-level shuffling.
+- **Trait model.** Each trait is tested given the other traits and AMF phylogeny (PCoA axes 1–3 of cophenetic distance among the 17 species, held fixed as covariates). Tests are run unrestricted and within AMF family (family in the model).
+- **Ornamentation** is framed as **heavy (≥ 2 µm) vs rest**, the natural gap in observed values (0, 0.75, 1 | 2, 2.5, 3.75, 5 µm). Other codings (continuous height, three-class, rank, any-vs-smooth) are reported for completeness, not as the headline.
+- **Compartment contrasts** (does a driver act differently in the two layers?) use a **label-swap null**: sterilized/unsterilized labels shuffled within isolate, compartments rebuilt with the locked rules, the fraction difference recomputed (999 relabelings). The raw unsterilized-vs-sterilized version (no subtraction) is the assumption-light check.
+- **Distances.** Bray-Curtis on relative abundance is primary; Jaccard (presence-absence) is the sensitivity analysis. Report the metric with every result.
+- **Permutations.** 9,999 for primary tests, 1,999 for leave-one-out sensitivity, 999 label-swap relabelings; `set.seed(666)` in every script.
+- Free permutation of pools is never used for trait or host tests.
 
 ## Locked compartment definitions
-
-These definitions are the current project standard and must not be changed without explicit discussion.
 
 For each isolate:
 
@@ -25,32 +27,52 @@ endosporic <- sterile_taxa minus matched_soil_taxa
 episporic  <- (unsterile_taxa minus matched_soil_taxa) minus endosporic
 ```
 
-In prose:
+- **Endosporic community:** all bacterial ASVs detected in at least one surface-sterilized spore pool for an isolate, excluding ASVs detected in that isolate's matched background soil.
+- **Episporic community:** all bacterial ASVs detected in unsterilized spore pools for an isolate, excluding ASVs detected in that isolate's matched background soil or in the isolate's endosporic community.
 
-- **Endosporic community:** all bacterial ASVs detected in at least one surface-sterilized spore pool for an isolate, excluding ASVs detected in that isolate’s matched background soil.
-- **Episporic community:** all bacterial ASVs detected in unsterilized spore pools for an isolate, excluding ASVs detected in that isolate’s matched background soil or in the isolate’s endosporic community.
+ASVs detected in both sterile and unsterile pools are retained in the endosporic community and excluded from the episporic community. These are operational sequencing categories, not proof of localization; the endosporic fraction includes bacteria embedded in spore walls as well as cytoplasmic bacteria.
 
-ASVs detected in both sterile and unsterile pools are retained in the endosporic community and excluded from the episporic community. The terms are operational sequencing categories, not definitive proof of intracellular versus external localization.
+Implementation decisions (Geoff, 2026-10-16): soil taxon = **more than one read** in the matched bulk soil; detected in a spore pool = **at least one read**; the **< 100-read ASV filter** is applied within each compartment after assignment; **VA103A-24 and NC302C-12** (bulk-soil libraries failed: 7 and 23 reads) are kept with no soil exclusion. Soil filtering is applied to both compartments before the episporic subtraction. Implemented once, in `derive_compartments()` (`R/functions.R`), used by `R/07` and by the label-swap null in `R/09`.
 
-Background-soil taxa are defined using the matched isolate’s bulk-soil sample and the existing project threshold of more than one read. Soil filtering must be applied symmetrically before the episporic subtraction.
+The bulk soils are used as they are. They do not resemble their own spores (see `08_own_soil_rank_summary.csv`), and the 100-read filter is kept; neither is to be revisited.
 
-## Isolate-name matching
+## Scripts (run from the repository root, in order)
 
-The metadata corrections below are required for soil/spore matching:
+| Script | Role | Re-runnable? |
+|---|---|---|
+| `00`–`04` | Upstream pipeline: SRA download, primer trimming, DADA2, taxonomy, physeq build | No: raw reads, cutadapt output, ASV tables and the SILVA database are not on disk. Their product, `data/physeq_objects/16S_V3V4_physeq_object_species.RDS`, is the input to everything below. |
+| `05_Clean_Physeq.R` | Re-attaches sample data from `data/metadata/sporosphere_metadata.csv` (so metadata corrections propagate), removes non-target taxa and low-yield samples, splits spore / bulk-soil / NEON objects | Yes |
+| `06_Add_Phylogeny.R` | Bacterial ASV tree | No (needs an external MAFFT file); its output is not used downstream |
+| `06b_AMF_Phylogeny.R` | Prunes the TraitAM AMF phylogeny to the 17 study species | Yes |
+| `07_Define_Compartments.R` | Locked compartments | Yes |
+| `08_Host_and_Compartment_Structure.R` | Descriptives; raw sterilized vs unsterilized; substrate overlap and resemblance; Fidelity host specificity | Yes |
+| `09_Assembly_Drivers.R` | Partition of composition into identity / phylogeny / traits per set; label-swap compartment contrasts | Yes (~15 min) |
+| `10_Trait_Tests.R` | Trait tests (all codings), drop-one sensitivity, sterilization-efficacy tests | Yes (~20 min) |
+| `11_Endobacteria.R`, `11b`, `11c` | CaGg occurrence and genotypes, CaMg co-occurrence, genus-level corncob; comparison with Lastovetsky et al. 2024 reads (11b downloads 144 MB to `data/raw/lastovetsky2024_sra/`, gitignored) | Yes |
+| `12_Neutral_Model.R` | Sloan model with bulk soil as source, repeated rarefaction | Yes |
+| `13_Figures.R` | Figures, one self-contained block each | Yes, after 08–12 |
 
-- `WV220-22` is corrected to `WV270-22`.
-- `HA150-15` is corrected to `HA150A-15`.
+`R/functions.R` holds the shared code (compartment derivation, isolate-block PERMANOVA, partition helpers, metadata helper, figure theme). `R/archive/` holds pre-rebuild scripts and the 2026-10-15/16 sandbox analyses for the record; do not run them.
 
-These corrections are in `data/metadata/sporosphere_metadata.csv`. Saved phyloseq objects created before the correction may need to be rebuilt.
+## Data and output locations
 
-## Important data locations
+- Inputs (do not modify): `data/physeq_objects/16S_V3V4_physeq_object_{genus,species}.RDS`, `data/metadata/sporosphere_metadata.csv`, `data/FinalTree_Oct2023.tre`, `output/QC_Stats.RDS`, `output/lost_samples_metadata.RDS`.
+- Rebuilt objects: `data/physeq/` (`spore_pools.RDS`, `bulk_soil.RDS`, `neon_soil.RDS`, `compartments/{episporic,endosporic,combined}.RDS`), `data/phylogeny/AMF_study_species_tree.{rds,nwk}`.
+- Statistics: `output/stats/NN_*.csv` (NN = producing script). Figures: `output/figs/`.
+- Archived pre-rebuild material: `data/archive/`, `output/archive_pre-rebuild/`.
+- Files that exist on `main` are never overwritten in place; new outputs go to new paths.
 
-- Raw cleaned spore object: `data/physeq_objects/clean_physeq_object.RDS`
-- Matched bulk-soil object: `data/physeq_objects/clean_invam_bulk_soil_physeq_object.RDS`
-- Source metadata: `data/metadata/sporosphere_metadata.csv`
-- Compartment construction script: `R/07_Core_Sporosphere_Microbiome.R`
-- Beta-diversity and PERMANOVA script: `R/08_Beta_Diversity.R`
+## Known issues
 
-When testing community composition, report the distance metric explicitly. Current sensitivity analyses include binary Sørensen, binary Jaccard, Bray–Curtis on relative abundances, and robust Aitchison distance.
+- The `sra_run` column of the metadata is scrambled relative to the SRA side (sample read counts do not match the listed runs). Geoff will fix it; local files and the ASV table are correct. Do not use `R/00_Setup.R` to re-download data until it is fixed.
+- The parked `rebuild` branch regenerated objects in place; the `publication` branch supersedes it.
 
-Do not overwrite saved phyloseq objects or manuscript outputs during exploratory work without explicit authorization. Use clearly named sandbox or `output/` files and document the compartment definition used.
+## Figures
+
+ggplot2, `theme_pub()` (theme_bw; 14 pt bold axis titles; 12 pt bold axis text), the earthtone palette `pal$pal.earthtones` where it fits (`scale_color_earth()`, `scale_fill_earth()`). Each figure is one self-contained block in `R/13_Figures.R` (data prep, plot object, `ggsave`) so any figure can be edited alone.
+
+## Working rules for agents
+
+- Confirm before multi-step or file-changing work, even after a plan has been discussed. "Let's discuss" means no changes.
+- Exploratory work goes in a dated `R/sandbox_YYYY-MM-DD/` folder with outputs under `output/sandbox_YYYY-MM-DD/`; it never overwrites saved objects or stats.
+- Log every agentic action in `PROMPT_ACTION_LOG.md`.

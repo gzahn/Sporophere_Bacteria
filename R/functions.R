@@ -714,3 +714,212 @@ googlemap_json_to_string <-
     style_string <- gsub("[|]", "%7C", style_string)
     return(style_string)
   }
+
+# community_dist() ####
+# Distance matrix for a phyloseq object. "bray" uses relative abundances;
+# "jaccard" and "sorensen" use presence-absence.
+community_dist <- function(physeq, method = c("bray", "jaccard", "sorensen")) {
+  method <- match.arg(method)
+  m <- as(otu_table(physeq), "matrix")
+  if (taxa_are_rows(physeq)) m <- t(m)
+  if (method == "bray") {
+    vegan::vegdist(m / rowSums(m), "bray")
+  } else {
+    vegan::vegdist((m > 0) * 1, ifelse(method == "jaccard", "jaccard", "bray"), binary = TRUE)
+  }
+}
+
+# isolate_block_permanova() ####
+# Pool-level PERMANOVA with isolate-block permutation (the project's primary inference; AGENTS.md).
+# Predictors are isolate-level values (TraitAM traits, AMF phylogeny axes, host labels) repeated
+# across replicate pools. The null shuffles predictor values among ISOLATES, so all pools of an
+# isolate move together. Isolates of the same species are treated as independent replicates of a
+# trait value (project decision, 2026-10-16).
+# - dist:    distance object for the pools (rows in the order of `meta`)
+# - meta:    pool metadata with an `isolate` column
+# - term:    predictor(s) tested together (marginal test given everything else in the model)
+# - covars:  predictors kept in the model AND shuffled together with `term` (e.g. the other traits,
+#            so trait covariance is preserved under the null)
+# - fixed:   predictors kept in the model but NOT shuffled (e.g. phylogeny axes as a covariate)
+# - strata:  NULL, or a column (e.g. "family") within which isolates are shuffled; the strata factor
+#            is also added to the model, so the test is within-group
+# Numeric predictors are standardized; character/factor predictors are dummy-coded.
+# Returns a one-row data.frame: pseudo-F, df, partial R2 (SS_term / SS_total) and permutation P.
+isolate_block_permanova <- function(dist, meta, term, covars = character(0), fixed = character(0),
+                                    strata = NULL, isolate_col = "isolate", nperm = 9999, seed = 666) {
+  set.seed(seed)
+  n <- nrow(meta)
+  g <- gower_center(dist)
+  ssfit <- function(X) sum(diag(qr.fitted(qr(X), g$G)))
+  meta[[isolate_col]] <- as.character(meta[[isolate_col]])
+  shuffle_vars <- c(term, covars)
+  iso <- meta[!duplicated(meta[[isolate_col]]), c(isolate_col, shuffle_vars, strata), drop = FALSE]
+  L <- if (is.null(strata)) matrix(nrow = n, ncol = 0) else
+    model.matrix(~ factor(as.character(meta[[strata]])))[, -1, drop = FALSE]
+  Fx <- if (length(fixed)) do.call(cbind, lapply(fixed, function(v) code_predictor(meta[[v]]))) else matrix(nrow = n, ncol = 0)
+  stat <- function(iso_perm) {
+    m <- iso_perm[match(meta[[isolate_col]], iso_perm[[isolate_col]]), , drop = FALSE]
+    Tm <- do.call(cbind, lapply(term, function(v) code_predictor(m[[v]])))
+    Zm <- if (length(covars)) do.call(cbind, lapply(covars, function(v) code_predictor(m[[v]]))) else matrix(nrow = n, ncol = 0)
+    full <- cbind(1, L, Fx, Zm, Tm)
+    red <- cbind(1, L, Fx, Zm)
+    ff <- ssfit(full); fr <- ssfit(red)
+    dfT <- qr(full)$rank - qr(red)$rank
+    dfR <- n - qr(full)$rank
+    c(F = ((ff - fr) / dfT) / ((g$SST - ff) / dfR), R2 = (ff - fr) / g$SST, dfT = dfT, dfR = dfR)
+  }
+  s0 <- stat(iso)
+  grp <- if (is.null(strata)) rep(1, nrow(iso)) else as.character(iso[[strata]])
+  null_F <- replicate(nperm, {
+    idx <- seq_len(nrow(iso))
+    for (gk in unique(grp)) {
+      w <- which(grp == gk)
+      if (length(w) > 1) idx[w] <- w[sample.int(length(w))]
+    }
+    p <- iso
+    p[, shuffle_vars] <- iso[idx, shuffle_vars]
+    stat(p)[["F"]]
+  })
+  data.frame(term = paste(term, collapse = "+"), covariates = paste(covars, collapse = "+"),
+             fixed = paste(fixed, collapse = "+"), strata = ifelse(is.null(strata), "none", strata),
+             df_term = s0[["dfT"]], df_resid = s0[["dfR"]], F = s0[["F"]], partial_R2 = s0[["R2"]],
+             P = (sum(null_F >= s0[["F"]] - 1e-12) + 1) / (nperm + 1), n_pools = n, nperm = nperm)
+}
+
+# code_predictor() ####
+# standardize a numeric predictor (constant -> zeros); dummy-code a character/factor predictor
+code_predictor <- function(x) {
+  if (is.character(x) || is.factor(x)) return(model.matrix(~ factor(as.character(x)))[, -1, drop = FALSE])
+  x <- as.numeric(x)
+  if (sd(x) > 0) scale(x) else matrix(0, length(x), 1)
+}
+
+# gower_center() ####
+# Gower-centred inner-product matrix of a distance object (McArdle & Anderson 2001)
+gower_center <- function(dist) {
+  D2 <- as.matrix(dist)^2
+  n <- nrow(D2)
+  C <- diag(n) - 1 / n
+  G <- -0.5 * C %*% D2 %*% C
+  list(G = G, SST = sum(diag(G)), n = n)
+}
+
+# adjusted_r2() ####
+# adjusted R2 of a (distance-based) model: X is the predictor matrix (no intercept), g from gower_center()
+adjusted_r2 <- function(X, g) {
+  Z <- cbind(1, X)
+  q <- qr(Z)
+  ss <- sum(diag(qr.fitted(q, g$G)))
+  p <- q$rank - 1
+  1 - (1 - ss / g$SST) * (g$n - 1) / (g$n - p - 1)
+}
+
+# derive_compartments() ####
+# Locked compartment definitions (AGENTS.md), applied within each isolate:
+#   endosporic <- sterile_taxa minus soil_taxa
+#   episporic  <- (unsterile_taxa minus soil_taxa) minus endosporic
+# - otu:        pools x ASVs count matrix
+# - isolate:    isolate label per pool
+# - treatment:  "sterile"/"unsterile" per pool (shuffled for the label-swap null)
+# - soil_taxa:  named list (by isolate) of ASVs with > 1 read in the matched bulk soil
+# - min_reads:  ASVs with fewer total reads in a compartment are dropped
+# Returns list(endo, ecto) count matrices (empty pools removed) and the ASV classification.
+derive_compartments <- function(otu, isolate, treatment, soil_taxa, min_reads = 100, classify = TRUE) {
+  endo <- ecto <- matrix(0, nrow(otu), ncol(otu), dimnames = dimnames(otu))
+  cls <- list()
+  for (i in unique(isolate)) {
+    r <- which(isolate == i)
+    st <- colSums(otu[r[treatment[r] == "sterile"], , drop = FALSE]) > 0
+    un <- colSums(otu[r[treatment[r] == "unsterile"], , drop = FALSE]) > 0
+    soil <- colnames(otu) %in% soil_taxa[[i]]
+    is_endo <- st & !soil
+    is_ecto <- un & !soil & !is_endo
+    rs <- r[treatment[r] == "sterile"]; ru <- r[treatment[r] == "unsterile"]
+    endo[rs, is_endo] <- otu[rs, is_endo]
+    ecto[ru, is_ecto] <- otu[ru, is_ecto]
+    if (classify) {
+      present <- st | un
+      cls[[i]] <- data.frame(isolate = i, asv = colnames(otu)[present], soil_taxon = soil[present],
+                             in_sterile = st[present], in_unsterile = un[present],
+                             compartment = ifelse(soil[present], "soil", ifelse(st[present], "endosporic", "episporic")))
+    }
+  }
+  tidy <- function(m, rows) {
+    m <- m[rows, , drop = FALSE]
+    m <- m[rowSums(m) > 0, , drop = FALSE]
+    m <- m[, colSums(m) >= min_reads, drop = FALSE]
+    m[rowSums(m) > 0, , drop = FALSE]
+  }
+  list(endo = tidy(endo, treatment == "sterile"), ecto = tidy(ecto, treatment == "unsterile"),
+       classification = if (classify) do.call(rbind, cls) else NULL)
+}
+
+# soil_taxa_by_isolate() ####
+# ASVs with > 1 read in each isolate's matched bulk-soil sample(s); empty for isolates without soil
+soil_taxa_by_isolate <- function(invam, isolates) {
+  soil_otu <- as(otu_table(invam), "matrix")
+  if (taxa_are_rows(invam)) soil_otu <- t(soil_otu)
+  soil_iso <- as.character(invam@sam_data$isolate)
+  sapply(unique(isolates), function(i) {
+    if (!any(soil_iso == i)) return(character(0))
+    s <- colSums(soil_otu[soil_iso == i, , drop = FALSE])
+    names(s)[s > 1]
+  }, simplify = FALSE)
+}
+
+# plotting ####
+# theme_pub(): project figure theme (theme_bw; 14 pt bold axis titles; 12 pt bold axis text)
+theme_pub <- function(base_size = 12) {
+  ggplot2::theme_bw(base_size = base_size) +
+    ggplot2::theme(
+      axis.title = ggplot2::element_text(face = "bold", size = 14),
+      axis.text = ggplot2::element_text(face = "bold", size = 12),
+      legend.title = ggplot2::element_text(face = "bold", size = 12),
+      legend.text = ggplot2::element_text(size = 11),
+      strip.background = ggplot2::element_blank(),
+      strip.text = ggplot2::element_text(face = "bold", size = 12)
+    )
+}
+# scale helpers for the earthtone palette (pal$pal.earthtones, defined at the top of this file)
+scale_color_earth <- function(...) ggplot2::scale_color_manual(values = pal$pal.earthtones, ...)
+scale_fill_earth <- function(...) ggplot2::scale_fill_manual(values = pal$pal.earthtones, ...)
+
+# otu_matrix() ####
+# pools x taxa count matrix from a phyloseq object
+otu_matrix <- function(physeq) {
+  m <- as(otu_table(physeq), "matrix")
+  if (taxa_are_rows(physeq)) m <- t(m)
+  m
+}
+
+# pool_metadata() ####
+# Sample data as a data.frame with the columns the analyses use: isolate (character), g_spp (AMF
+# species label), genus_species (matches AMF tree tips), ornamentation codings, and (if a tree is
+# given) AMF phylogeny PCoA axes 1-3 of cophenetic distances among the study species.
+# Ornamentation codings: orn (height, um); orn_high (>= 2 um, the natural gap in observed values:
+# 0, 0.75, 1 | 2, 2.5, 3.75, 5); orn_low (> 0 and <= 1 um); orn_any (> 0); orn_rank (rank among isolates).
+pool_metadata <- function(physeq, tree = NULL, k = 3) {
+  m <- microbiome::meta(physeq)
+  m$isolate <- as.character(m$isolate)
+  m$g_spp <- as.character(m$g_spp)
+  m$family <- as.character(m$family)
+  m$genus_species <- paste(m$genus, m$species, sep = "_")
+  m$orn <- m$trait_orn_height_mean
+  m$orn_high <- as.numeric(m$orn >= 2)
+  m$orn_low <- as.numeric(m$orn > 0 & m$orn <= 1)
+  m$orn_any <- as.numeric(m$orn > 0)
+  r <- unique(m[, c("isolate", "orn")]); r$orn_rank <- rank(r$orn)
+  m$orn_rank <- r$orn_rank[match(m$isolate, r$isolate)]
+  if (!is.null(tree)) {
+    pc <- ape::pcoa(stats::cophenetic(tree))
+    ax <- as.data.frame(pc$vectors[, 1:k]); names(ax) <- paste0("phylo_PC", seq_len(k))
+    ax$genus_species <- rownames(ax)
+    m <- dplyr::left_join(m, ax, by = "genus_species")
+    stopifnot(!anyNA(m$phylo_PC1))
+    attr(m, "phylo_var_explained") <- sum(pc$values$Rel_corr_eig[seq_len(k)])
+  }
+  m
+}
+trait_cols <- c("trait_orn_height_mean", "trait_vol_mean", "trait_shape_median", "trait_investment_mean")
+other_trait_cols <- c("trait_vol_mean", "trait_shape_median", "trait_investment_mean")
+phylo_cols <- paste0("phylo_PC", 1:3)

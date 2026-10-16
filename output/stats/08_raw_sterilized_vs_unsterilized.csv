@@ -1,0 +1,7 @@
+distance,test,df_term,df_resid,F,R2,P,note
+bray,treatment (permutations within isolate),1,121,0.8981556926405172,0.005114601256241754,0.7872,
+bray,dispersion by treatment,1,148,0.0038428927829643267,NA,0.9295,"mean distance to centroid: sterilized 0.681, unsterilized 0.681"
+bray,isolate (free permutation),27,122,1.9908487766462837,0.30584366903448484,1e-4,
+jaccard,treatment (permutations within isolate),1,121,0.8811578310863438,0.005202005750310632,0.9178,
+jaccard,dispersion by treatment,1,148,0.006182125277598777,NA,0.9109,"mean distance to centroid: sterilized 0.684, unsterilized 0.684"
+jaccard,isolate (free permutation),27,122,1.761231742167033,0.2804620676069309,1e-4,

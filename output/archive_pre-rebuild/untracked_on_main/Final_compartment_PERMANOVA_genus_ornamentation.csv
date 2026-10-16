@@ -1,0 +1,17 @@
+"compartment","metric","term","R2","F","P","n","n_taxa"
+"Sterilization_resistant","sorensen","genus",0.36477320857322,1.16990944608216,0.0748,28,5311
+"Sterilization_resistant","sorensen","trait_orn_height_mean",0.0418519164196342,1.20805629593075,0.1979,28,5311
+"Sterilization_resistant","jaccard","genus",0.359924633611444,1.14137422694028,0.065,28,5311
+"Sterilization_resistant","jaccard","trait_orn_height_mean",0.0429883693772141,1.22690227494901,0.1266,28,5311
+"Sterilization_resistant","bray","genus",0.34607132954651,1.05925963227575,0.1625,28,5311
+"Sterilization_resistant","bray","trait_orn_height_mean",0.0369496801381431,1.01786455937889,0.4276,28,5311
+"Sterilization_resistant","robust_aitchison","genus",0.411298448428674,1.36206490934158,0.2276,28,5311
+"Sterilization_resistant","robust_aitchison","trait_orn_height_mean",0.0321287778083266,0.957585249833701,0.3674,28,5311
+"Surface_associated","sorensen","genus",0.358243553255898,1.1270987772874,0.0241,28,3379
+"Surface_associated","sorensen","trait_orn_height_mean",0.0359481544233635,1.01789434800053,0.424,28,3379
+"Surface_associated","jaccard","genus",0.349036320238575,1.07853077952328,0.0203,28,3379
+"Surface_associated","jaccard","trait_orn_height_mean",0.0366479332416279,1.01918710299243,0.3838,28,3379
+"Surface_associated","bray","genus",0.334271344189534,1.01012751850437,0.2866,28,3379
+"Surface_associated","bray","trait_orn_height_mean",0.036926780454603,1.00429432494916,0.4557,28,3379
+"Surface_associated","robust_aitchison","genus",0.335689290688351,0.960524792750144,0.5146,28,3379
+"Surface_associated","robust_aitchison","trait_orn_height_mean",0.0294503145896213,0.758409109020283,0.4555,28,3379

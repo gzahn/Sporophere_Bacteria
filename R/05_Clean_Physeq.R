@@ -12,13 +12,24 @@ source("./R/functions.R")
 ## load data ####
 ps <- readRDS("./data/physeq_objects/16S_V3V4_physeq_object_species.RDS")
 
+## refresh sample data from the metadata sheet ####
+# The physeq object stores a copy of the metadata from when 04 was run. Re-attaching
+# it here means corrections to sporosphere_metadata.csv (e.g., the 2026-10-16 fix of
+# bulk-soil isolate names WV220-22 -> WV270-22 and HA150-15 -> HA150A-15) always
+# propagate, without needing to rebuild the ASV table.
+meta <- read_csv("./data/metadata/sporosphere_metadata.csv", show_col_types = FALSE) %>%
+  as.data.frame()
+row.names(meta) <- meta$sample_id
+stopifnot(all(sample_names(ps) %in% row.names(meta)))
+sample_data(ps) <- sample_data(meta[sample_names(ps), ])
+
 ## sanity checks
 ps
 ps@tax_table[,7] %>% unname %>% unique
 sample_names(ps)
 ps@tax_table[1,] %>% unname
 taxa_sums(ps) %>% summary 
-sample_sums(ps) %>% plot
+summary(sample_sums(ps))
 
 ## remove ambiguous taxa ####
 # remove taxa with missing phylum
@@ -106,6 +117,8 @@ ps <-
   subset_taxa(taxa_sums(ps) > 0)
 
 # EXPORT ####
-saveRDS(ps,"./data/physeq_objects/clean_physeq_object.RDS")
-saveRDS(invam,"./data/physeq_objects/clean_invam_bulk_soil_physeq_object.RDS")
-saveRDS(neon,"./data/physeq_objects/clean_neon_soil_physeq_object.RDS")
+# Rebuilt objects live in data/physeq/ (pre-rebuild objects are archived in data/archive/)
+dir.create("./data/physeq", showWarnings = FALSE)
+saveRDS(ps, "./data/physeq/spore_pools.RDS")
+saveRDS(invam, "./data/physeq/bulk_soil.RDS")
+saveRDS(neon, "./data/physeq/neon_soil.RDS")

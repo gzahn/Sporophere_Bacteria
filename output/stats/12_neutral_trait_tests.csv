@@ -1,0 +1,13 @@
+depth,treatment,term,covariates,fixed,strata,df_term,df_resid,F,partial_R2,P,n_pools,nperm,mean_share_heavily_ornamented,mean_share_other
+1000,sterile,orn_high,trait_vol_mean+trait_shape_median+trait_investment_mean,phylo_PC1+phylo_PC2+phylo_PC3,none,1,55,0.3904332054968106,0.0065800645156114225,0.6873,63,9999,0.33374,0.3116349090909091
+1000,sterile,orn_high,trait_vol_mean+trait_shape_median+trait_investment_mean,phylo_PC1+phylo_PC2+phylo_PC3,family,1,51,0.26511336598229684,0.0031174370281038437,0.7298,63,9999,0.33374,0.3116349090909091
+1000,unsterile,orn_high,trait_vol_mean+trait_shape_median+trait_investment_mean,phylo_PC1+phylo_PC2+phylo_PC3,none,1,61,2.629220146439889,0.03686523482032969,0.1894,69,9999,0.2288457142857143,0.29074
+1000,unsterile,orn_high,trait_vol_mean+trait_shape_median+trait_investment_mean,phylo_PC1+phylo_PC2+phylo_PC3,family,1,57,1.0195986624375626,0.013270851714325956,0.2562,69,9999,0.2288457142857143,0.29074
+3000,sterile,orn_high,trait_vol_mean+trait_shape_median+trait_investment_mean,phylo_PC1+phylo_PC2+phylo_PC3,none,1,51,0.2578300707047147,0.00479170714615937,0.7465,59,9999,0.346625,0.3646418300653595
+3000,sterile,orn_high,trait_vol_mean+trait_shape_median+trait_investment_mean,phylo_PC1+phylo_PC2+phylo_PC3,family,1,47,0.5002225040499372,0.006424787307562379,0.6513,59,9999,0.346625,0.3646418300653595
+3000,unsterile,orn_high,trait_vol_mean+trait_shape_median+trait_investment_mean,phylo_PC1+phylo_PC2+phylo_PC3,none,1,52,1.6829992519484598,0.028138065371805233,0.3118,60,9999,0.26556266666666667,0.3554089696969697
+3000,unsterile,orn_high,trait_vol_mean+trait_shape_median+trait_investment_mean,phylo_PC1+phylo_PC2+phylo_PC3,family,1,48,0.3671661270267128,0.00584307864657694,0.4967,60,9999,0.26556266666666667,0.3554089696969697
+5000,sterile,orn_high,trait_vol_mean+trait_shape_median+trait_investment_mean,phylo_PC1+phylo_PC2+phylo_PC3,none,1,49,0.5235715479599788,0.009893292239079154,0.6332,57,9999,0.3740034285714286,0.37975776
+5000,sterile,orn_high,trait_vol_mean+trait_shape_median+trait_investment_mean,phylo_PC1+phylo_PC2+phylo_PC3,family,1,45,1.9079420487969387,0.025918714589880876,0.3304,57,9999,0.3740034285714286,0.37975776
+5000,unsterile,orn_high,trait_vol_mean+trait_shape_median+trait_investment_mean,phylo_PC1+phylo_PC2+phylo_PC3,none,1,49,1.1639551992009007,0.020754182940608854,0.3809,57,9999,0.28311359999999997,0.3752786153846154
+5000,unsterile,orn_high,trait_vol_mean+trait_shape_median+trait_investment_mean,phylo_PC1+phylo_PC2+phylo_PC3,family,1,45,0.6281686014971651,0.010553786293316674,0.3818,57,9999,0.28311359999999997,0.3752786153846154

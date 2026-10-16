@@ -1,0 +1,2 @@
+pools_at_least_1000_reads,cagg_positive,cagg_positive_with_mycoplasmatales,mycoplasmatales_positive_pools,mycoplasmatales_positive_isolates,isolates,mycoplasmatales_asvs_all_samples,mycoplasmatales_asvs_spore_pools,odds_ratio,ci_low,ci_high,P
+136,9,8,48,20,28,79,65,17.055193819113196,2.1662191299018296,777.4779736416672,0.001042244641420789
