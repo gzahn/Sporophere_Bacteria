@@ -325,3 +325,16 @@
 **Actions taken:** Reviewed the draft Methods against the `publication` branch and supplied replacement text for the analysis sections (in conversation). Added a note to the AGENTS.md script table that R/08's Fidelity output is computed for the record only and not reported.
 
 **Files modified:** `AGENTS.md`, `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-20 (b)
+
+**Prompt summary:** Align the code and Methods with the results being reported. Add trait-phylogeny correlations to the pipeline; cut corncob entirely; neutral model to the Supplement; drop the bacterial ASV tree from the Methods; add ordination, CaGg genotyping, Mycoplasmatales identification and a Data Availability statement to the Methods.
+
+**Actions taken:**
+- R/09: added Pearson trait-phylogeny correlations across the 17 species (`09_trait_phylogeny_correlations.csv`) and the phylogeny-axes variance (`09_phylogeny_axes_variance.csv`, 84.1%). Reran 09: existing tables byte-identical. Only volume is correlated with an axis (PC2, r = -0.55, P = 0.022); ornamentation, heavy ornamentation, shape and investment |r| <= 0.34, P >= 0.18.
+- R/11: removed the corncob section and its output (`11_differential_abundance_genus.csv`); *Gigaspora* pool count now uses QC-passed pools (34, was 35). Reran 11: other outputs byte-identical.
+- Audit: every other result in the 2026-10-16 list is produced by 08-13 on this branch.
+- AGENTS.md script table updated for these decisions.
+- Revised Methods and Data Availability text supplied in conversation.
+
+**Files modified:** `R/09_Assembly_Drivers.R`, `R/11_Endobacteria.R`, `AGENTS.md`, `output/stats/09_trait_phylogeny_correlations.csv` (new), `output/stats/09_phylogeny_axes_variance.csv` (new), `output/stats/11_cagg_summary.csv`, removed `output/stats/11_differential_abundance_genus.csv`, `PROMPT_ACTION_LOG.md`.

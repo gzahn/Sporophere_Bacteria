@@ -23,6 +23,8 @@
 # Compartment contrast: for each fraction, episporic - endosporic (and raw unsterilized - sterilized)
 #   against a label-swap null: sterilized/unsterilized labels shuffled within isolate, compartments
 #   rebuilt with the locked rules, fractions recomputed (999 relabelings; two-sided P).
+# Trait-phylogeny correlations: Pearson correlations between each TraitAM trait and AMF phylogeny
+#   PCoA axes 1-3 across the 17 species (one value per species), with cor.test P values.
 
 ## packages ####
 library(tidyverse)
@@ -52,6 +54,16 @@ raw_sets <- function(trt) {
   list(raw_unsterilized = u[rowSums(u) > 0, colSums(u) > 0], raw_sterilized = s[rowSums(s) > 0, colSums(s) > 0])
 }
 sets <- c(lapply(comp, otu_matrix), raw_sets(meta$treatment))
+
+# TRAIT-PHYLOGENY CORRELATIONS ####
+# Are spore traits proxies for AMF ancestry? One row per species (traits are species-level values).
+species_traits <- meta %>% distinct(g_spp, .keep_all = TRUE) %>% select(g_spp, all_of(trait_cols), orn_high, all_of(phylo_cols))
+trait_phylo_cor <- expand_grid(trait = c(trait_cols, "orn_high"), axis = phylo_cols) %>%
+  mutate(test = map2(trait, axis, ~ cor.test(species_traits[[.x]], species_traits[[.y]], method = "pearson")),
+         r = map_dbl(test, "estimate"), P = map_dbl(test, "p.value"), n_species = nrow(species_traits)) %>%
+  select(-test)
+write_csv(trait_phylo_cor, "./output/stats/09_trait_phylogeny_correlations.csv")
+write_csv(tibble(phylo_axes_variance_explained = attr(meta, "phylo_var_explained")), "./output/stats/09_phylogeny_axes_variance.csv")
 
 # PARTITION ####
 design <- function(m) {

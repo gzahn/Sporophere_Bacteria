@@ -42,14 +42,14 @@ The bulk soils are used as they are. They do not resemble their own spores (see 
 |---|---|---|
 | `00`–`04` | Upstream pipeline: SRA download, primer trimming, DADA2, taxonomy, physeq build | No: raw reads, cutadapt output, ASV tables and the SILVA database are not on disk. Their product, `data/physeq_objects/16S_V3V4_physeq_object_species.RDS`, is the input to everything below. |
 | `05_Clean_Physeq.R` | Re-attaches sample data from `data/metadata/sporosphere_metadata.csv` (so metadata corrections propagate), removes non-target taxa and low-yield samples, splits spore / bulk-soil / NEON objects | Yes |
-| `06_Add_Phylogeny.R` | Bacterial ASV tree | No (needs an external MAFFT file); its output is not used downstream |
+| `06_Add_Phylogeny.R` | Bacterial ASV tree | No (needs an external MAFFT file); not used downstream and not described in the paper |
 | `06b_AMF_Phylogeny.R` | Prunes the TraitAM AMF phylogeny to the 17 study species | Yes |
 | `07_Define_Compartments.R` | Locked compartments | Yes |
 | `08_Host_and_Compartment_Structure.R` | Descriptives; raw sterilized vs unsterilized; substrate overlap and resemblance; Fidelity host specificity (computed for the record only; not reported in the paper, decision 2026-10-20) | Yes |
-| `09_Assembly_Drivers.R` | Partition of composition into identity / phylogeny / traits per set; label-swap compartment contrasts | Yes (~15 min) |
+| `09_Assembly_Drivers.R` | Trait-phylogeny correlations across species; partition of composition into identity / phylogeny / traits per set; label-swap compartment contrasts | Yes (~15 min) |
 | `10_Trait_Tests.R` | Trait tests (all codings), drop-one sensitivity, sterilization-efficacy tests | Yes (~20 min) |
-| `11_Endobacteria.R`, `11b`, `11c` | CaGg occurrence and genotypes, CaMg co-occurrence, genus-level corncob; comparison with Lastovetsky et al. 2024 reads (11b downloads 144 MB to `data/raw/lastovetsky2024_sra/`, gitignored) | Yes |
-| `12_Neutral_Model.R` | Sloan model with bulk soil as source, repeated rarefaction | Yes |
+| `11_Endobacteria.R`, `11b`, `11c` | CaGg occurrence and genotypes, CaMg co-occurrence; comparison with Lastovetsky et al. 2024 reads (11b downloads 144 MB to `data/raw/lastovetsky2024_sra/`, gitignored). Differential abundance (corncob) was removed from the analysis and the paper (decision 2026-10-20). | Yes |
+| `12_Neutral_Model.R` | Sloan model with bulk soil as source, repeated rarefaction (reported in the Supplement only, decision 2026-10-20) | Yes |
 | `13_Figures.R` | Figures, one self-contained block each | Yes, after 08–12 |
 
 `R/functions.R` holds the shared code (compartment derivation, isolate-block PERMANOVA, partition helpers, metadata helper, figure theme). `R/archive/` holds pre-rebuild scripts and the 2026-10-15/16 sandbox analyses for the record; do not run them.

@@ -3,15 +3,12 @@
 #   - Ca. Glomeribacter gigasporarum (CaGg): occurrence by pool, host and treatment, including
 #     NEON soils and negative controls; per-ASV genotypes; V4 region for comparison with V4 datasets
 #   - co-occurrence of CaGg with Mycoplasmatales (candidate Ca. Moeniiplasma, CaMg)
-#   - differential abundance between compartments (corncob, bacterial genus level, controlling for
-#     AMF genus); reported even when null
 # The comparison with Lastovetsky et al. 2024 reads uses R/11b_download_lastovetsky_sra.sh and
 # R/11c_compare_cagg_v4.py (see the end of this script).
 
 ## packages ####
 library(tidyverse)
 library(phyloseq)
-library(corncob)
 
 ## functions ####
 source("./R/functions.R")
@@ -23,8 +20,9 @@ raw <- readRDS("./data/physeq_objects/16S_V3V4_physeq_object_species.RDS")
 meta_csv <- read_csv("./data/metadata/sporosphere_metadata.csv", show_col_types = FALSE) %>% as.data.frame()
 row.names(meta_csv) <- meta_csv$sample_id
 sample_data(raw) <- sample_data(meta_csv[sample_names(raw), ])
-combined <- readRDS("./data/physeq/compartments/combined.RDS")
-clean_pools <- nsamples(readRDS("./data/physeq/spore_pools.RDS"))
+clean <- readRDS("./data/physeq/spore_pools.RDS")
+clean_pools <- nsamples(clean)
+clean_ids <- sample_names(clean)
 
 otu <- otu_matrix(raw)
 tax <- as.data.frame(as(tax_table(raw), "matrix"))
@@ -51,7 +49,7 @@ cagg_summary <- tibble(
   spore_pools_total = clean_pools,
   isolates_positive = n_distinct(meta$isolate[meta$cagg > 0 & meta$treatment %in% c("sterile", "unsterile")]),
   gigaspora_isolates = n_distinct(meta$isolate[meta$genus %in% "Gigaspora" & meta$treatment %in% c("sterile", "unsterile")]),
-  gigaspora_pools = sum(meta$genus %in% "Gigaspora" & meta$treatment %in% c("sterile", "unsterile") & meta$total > 0),
+  gigaspora_pools = sum(meta$genus %in% "Gigaspora" & meta$sample_id %in% clean_ids),   # pools passing QC
   gigaspora_pools_positive = sum(meta$cagg > 0 & meta$genus %in% "Gigaspora"),
   neon_samples_positive = sum(meta$cagg > 0 & meta$treatment == "NEON")
 )
@@ -89,35 +87,9 @@ cooccurrence <- tibble(
 )
 write_csv(cooccurrence, "./output/stats/11_cagg_mycoplasmatales_cooccurrence.csv")
 
-# DIFFERENTIAL ABUNDANCE BETWEEN COMPARTMENTS ####
-# Beta-binomial models at bacterial genus level (taxa present in >= 10% of pools), location as
-# the test variable with AMF genus as a covariate. ASV-level models fail with separation on these
-# compartments. Within an isolate an ASV sits in only one compartment by construction, so this asks
-# which compartment a genus is assigned to across isolates.
-combined_genus <- tax_glom(combined, "Genus")
-combined_genus <- filter_taxa(combined_genus, function(x) sum(x > 0) >= 0.1 * length(x), prune = TRUE)
-da <- differentialTest(
-  formula = ~ location + genus, phi.formula = ~ 1,
-  formula_null = ~ genus, phi.formula_null = ~ 1,
-  test = "Wald", boot = FALSE, data = combined_genus, fdr_cutoff = 0.05
-)
-sig <- da$significant_taxa
-da_sig <- if (length(sig) == 0) {
-  tibble(taxon = NA_character_, genus = "none significant at FDR 0.05", genera_tested = ntaxa(combined_genus))
-} else tibble(
-  taxon = sig,
-  genus = as.character(as(tax_table(combined_genus), "matrix")[sig, "Genus"]),
-  location_estimate = map_dbl(da$significant_models, ~ .x$coefficients["mu.locationEpisporic", 1]),
-  location_se = map_dbl(da$significant_models, ~ .x$coefficients["mu.locationEpisporic", 2]),
-  t = map_dbl(da$significant_models, ~ .x$coefficients["mu.locationEpisporic", 3]),
-  P = map_dbl(da$significant_models, ~ .x$coefficients["mu.locationEpisporic", 4]),
-  P_fdr = da$p_fdr[sig], genera_tested = ntaxa(combined_genus)
-)
-write_csv(da_sig, "./output/stats/11_differential_abundance_genus.csv")
-
 # COMPARISON WITH LASTOVETSKY ET AL. 2024 ####
 # From the repository root (needs the 144 MB of forward reads; see 11b):
 #   bash R/11b_download_lastovetsky_sra.sh
 #   python3 -I R/11c_compare_cagg_v4.py output/stats/11_cagg_v4.tsv data/raw/lastovetsky2024_sra \
 #     > output/stats/11_lastovetsky2024_comparison.txt
-list(summary = cagg_summary, occurrence = cagg_occurrence, cooccurrence = cooccurrence, differential = da_sig)
+list(summary = cagg_summary, occurrence = cagg_occurrence, cooccurrence = cooccurrence)
