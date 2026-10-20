@@ -317,3 +317,11 @@
 **Key results (Bray-Curtis unless noted):** isolate explains 31% of raw-pool variation (F(27,122) = 1.99, P = 0.0001); sterilized vs unsterilized R2 = 0.005, P = 0.79; adjusted-R2 identity 6.5% episporic vs 21.1% endosporic, isolate-within-species 2.9% vs 13.0% (contrast P = 0.024 derived, 0.006 raw); phylogeny and the four continuous traits n.s. in every set; heavy ornamentation in raw unsterilized pools F(1,67) = 1.99, partial R2 = 0.026, P = 0.025 (within family 0.070), wall investment F(1,67) = 2.06, P = 0.018 (0.036); episporic heavy ornamentation within family P = 0.018; sterilized and endosporic null; unsterilized - sterilized heavy-ornamentation contrast P = 0.014; soil overlap 6.4% vs 3.0% (V = 243, P = 0.0015); own-soil median rank 13.5/26; 42% of reads from taxa not in any soil; Fidelity P = 0.70; CaGg in Sg. constrictum and E. infrequens, CaMg co-occurrence OR = 17.1, P = 0.001; no genus differs between compartments at FDR 0.05; neutral model does not fit (R2 < 0).
 
 **Files modified:** see commits on branch `publication`. Nothing on `main` was overwritten.
+
+## 2026-10-20 (a)
+
+**Prompt summary:** Review of the draft Methods. Decision: cut Fidelity host specificity from the paper but keep it in the scripts; note this in AGENTS.md.
+
+**Actions taken:** Reviewed the draft Methods against the `publication` branch and supplied replacement text for the analysis sections (in conversation). Added a note to the AGENTS.md script table that R/08's Fidelity output is computed for the record only and not reported.
+
+**Files modified:** `AGENTS.md`, `PROMPT_ACTION_LOG.md`.

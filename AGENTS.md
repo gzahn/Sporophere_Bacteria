@@ -45,7 +45,7 @@ The bulk soils are used as they are. They do not resemble their own spores (see 
 | `06_Add_Phylogeny.R` | Bacterial ASV tree | No (needs an external MAFFT file); its output is not used downstream |
 | `06b_AMF_Phylogeny.R` | Prunes the TraitAM AMF phylogeny to the 17 study species | Yes |
 | `07_Define_Compartments.R` | Locked compartments | Yes |
-| `08_Host_and_Compartment_Structure.R` | Descriptives; raw sterilized vs unsterilized; substrate overlap and resemblance; Fidelity host specificity | Yes |
+| `08_Host_and_Compartment_Structure.R` | Descriptives; raw sterilized vs unsterilized; substrate overlap and resemblance; Fidelity host specificity (computed for the record only; not reported in the paper, decision 2026-10-20) | Yes |
 | `09_Assembly_Drivers.R` | Partition of composition into identity / phylogeny / traits per set; label-swap compartment contrasts | Yes (~15 min) |
 | `10_Trait_Tests.R` | Trait tests (all codings), drop-one sensitivity, sterilization-efficacy tests | Yes (~20 min) |
 | `11_Endobacteria.R`, `11b`, `11c` | CaGg occurrence and genotypes, CaMg co-occurrence, genus-level corncob; comparison with Lastovetsky et al. 2024 reads (11b downloads 144 MB to `data/raw/lastovetsky2024_sra/`, gitignored) | Yes |
