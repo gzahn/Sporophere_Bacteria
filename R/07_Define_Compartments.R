@@ -7,7 +7,7 @@
 # ASVs found in both sterile and unsterile pools stay endosporic. These are operational
 # sequencing categories; the endosporic fraction includes bacteria embedded in spore
 # walls as well as cytoplasmic bacteria.
-# Replaces R/archive/07_Core_Sporosphere_Microbiome_pre-rebuild.R, which applied the soil
+# Replaces the pre-rebuild R/07 (git tag pre-tidy-2026-11-03, R/archive/), which applied the soil
 # filter to sterile pools only (soil taxa found inside spores leaked into the episporic set).
 # Both compartments are the "endemic" communities: not detected in the isolate's matched bulk soil.
 #

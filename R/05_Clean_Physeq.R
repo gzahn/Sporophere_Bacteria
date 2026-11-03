@@ -117,7 +117,7 @@ ps <-
   subset_taxa(taxa_sums(ps) > 0)
 
 # EXPORT ####
-# Rebuilt objects live in data/physeq/ (pre-rebuild objects are archived in data/archive/)
+# Rebuilt objects live in data/physeq/ (pre-rebuild objects: git tag pre-tidy-2026-11-03, data/archive/)
 dir.create("./data/physeq", showWarnings = FALSE)
 saveRDS(ps, "./data/physeq/spore_pools.RDS")
 saveRDS(invam, "./data/physeq/bulk_soil.RDS")

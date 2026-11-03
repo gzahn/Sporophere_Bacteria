@@ -60,14 +60,14 @@ The bulk soils are used as they are. They do not resemble their own spores (see 
 | `13_Figures.R` | Figures, one self-contained block each; Figs 1–3 in weighted UniFrac (`_wunifrac`) and Bray-Curtis (`_bray`) versions | Yes, after 08–12 |
 | `14_Supplement_Soil_Rule.R` | Paired vs any-soil comparison across the four distances (`14_soil_rule_comparison.{csv,md}`); exploratory low-vs-smooth table | Yes, after the `--soil_rule=any` runs |
 
-`R/functions.R` holds the shared code (compartment derivation, isolate-block PERMANOVA, partition helpers, metadata helper, figure theme). `R/archive/` holds pre-rebuild scripts and the 2026-10-15/16 sandbox analyses for the record; do not run them.
+`R/functions.R` holds the shared code (compartment derivation, isolate-block PERMANOVA, partition helpers, metadata helper, figure theme). Pre-rebuild scripts, the 2026-10-15 to 2026-11-03 sandboxes and the old `report.Rmd` were removed from the branch in the 2026-11-03 tidy pass; they are preserved at the local git tag `pre-tidy-2026-11-03` (`git checkout pre-tidy-2026-11-03 -- <path>` to recover a file).
 
 ## Data and output locations
 
-- Inputs (do not modify): `data/physeq_objects/16S_V3V4_physeq_object_{genus,species}.RDS`, `data/metadata/sporosphere_metadata.csv`, `data/FinalTree_Oct2023.tre`, `data/phylogeny/bacterial_ASV_tree.{nwk,rds}` (exported 2026-11-03 from the archived R/06 object; exact round-trip checked), `output/QC_Stats.RDS`, `output/lost_samples_metadata.RDS`.
+- Inputs (do not modify): `data/physeq_objects/16S_V3V4_physeq_object_{genus,species}.RDS`, `data/metadata/sporosphere_metadata.csv`, `data/FinalTree_Oct2023.tre`, `data/phylogeny/bacterial_ASV_tree.{nwk,rds}` (exported 2026-11-03 from the R/06 physeq object, now only in tag `pre-tidy-2026-11-03`; exact round-trip checked), `output/QC_Stats.RDS`, `output/lost_samples_metadata.RDS`.
 - Rebuilt objects: `data/physeq/` (`spore_pools.RDS`, `bulk_soil.RDS`, `neon_soil.RDS`, `compartments/{episporic,endosporic,combined}.RDS`), `data/phylogeny/AMF_study_species_tree.{rds,nwk}`.
 - Statistics: `output/stats/NN_*.csv` (NN = producing script); tables carry a `distance` column. Supplementary any-soil runs: `data/physeq/compartments/supplement/any_soil/`, `output/stats/supplement/any_soil/`; R/14 outputs in `output/stats/supplement/`. Figures: `output/figs/`.
-- Archived pre-rebuild material: `data/archive/`, `output/archive_pre-rebuild/`.
+- Pre-rebuild material (formerly `data/archive/`, `output/archive_pre-rebuild/`, `R/archive/`): git tag `pre-tidy-2026-11-03`. `output/figs/spore_and_bacteria.png` is the README banner (an illustration, not a pipeline output). `data/AMF_study_species_tree.rds`, `output/figs/glomeribacter_sra_map.png` and the unsuffixed Fig1-3 PNGs are kept on purpose although no current script produces or reads them (Geoff, 2026-11-03).
 - Files that exist on `main` are never overwritten in place; new outputs go to new paths.
 
 ## Known issues
@@ -82,5 +82,5 @@ ggplot2, `theme_pub()` (theme_bw; 14 pt bold axis titles; 12 pt bold axis text),
 ## Working rules for agents
 
 - Confirm before multi-step or file-changing work, even after a plan has been discussed. "Let's discuss" means no changes.
-- Exploratory work goes in a dated `R/sandbox_YYYY-MM-DD/` folder with outputs under `output/sandbox_YYYY-MM-DD/`; it never overwrites saved objects or stats.
+- Exploratory work goes in a dated `R/sandbox_YYYY-MM-DD/` folder with outputs under `output/sandbox_YYYY-MM-DD/`; it never overwrites saved objects or stats. Sandboxes are cleared from the branch before publication (tag first, as on 2026-11-03).
 - Log every agentic action in `PROMPT_ACTION_LOG.md`.

@@ -394,3 +394,16 @@
 **Files modified:** `.gitignore`, `R/functions.R`, `R/07`-`R/10`, `R/13`, new `R/14_Supplement_Soil_Rule.R`, `run_pipeline.sh`, `README.md`, `AGENTS.md`, `data/phylogeny/bacterial_ASV_tree.*`, `output/stats/` (07-10 tables), `output/stats/supplement/`, `data/physeq/compartments/supplement/`, `output/figs/` (new `_wunifrac`/`_bray` Figs 1-3; Fig5), `R/sandbox_2026-11-03/`, `output/sandbox_2026-11-03/`, `PROMPT_ACTION_LOG.md`. Commits fcaffb1 to the documentation commit on `publication`.
 
 **Left for the tidy pass:** the old unsuffixed `Fig1_ordination_family_treatment.png`, `Fig2_variation_partition.png` and `Fig3_trait_effects_and_contrasts.png` (stale Bray-only versions, superseded by `_bray`) are still tracked; overlapping P labels on Fig 3A (sterilized pools); archive folders; `report.Rmd/html`; full README rewrite.
+
+## 2026-11-03 (b)
+
+**Prompt summary:** Tidy pass on `publication` before the eventual merge. Remove `report.Rmd`/`report.html`. Geoff's choices: tag, then remove archive and sandbox folders; keep AGENTS.md and this log; keep every orphaned file (unsuffixed Figs 1-3, `data/AMF_study_species_tree.rds`, `output/figs/glomeribacter_sra_map.png`). Figure styling left to Geoff.
+
+**Actions taken:**
+- Local annotated tag `pre-tidy-2026-11-03` on commit 3bb8b25 (not pushed).
+- Removed from the branch: `data/archive/`, `output/archive_pre-rebuild/`, `R/archive/`, `R/sandbox_2026-10-30/`, `R/sandbox_2026-11-02/`, `R/sandbox_2026-11-03/`, matching `output/sandbox_*` folders (including untracked bulk files), `report.Rmd`, `report.html`. 181 files.
+- `output/figs/spore_and_bacteria.png` (README banner) moved back from the archive to its path on `main` (byte-identical to main's copy), so the README image survives the merge.
+- References to removed folders in AGENTS.md, R/05 and R/07 comments now point to the tag. README rewritten for readers of the published repository: study design, community definitions (endemic endosporic/episporic, whole-spore), statistical framework, layout, reproduction, known `sra_run` issue, project records.
+- Smoke test after removal: R/05, R/06b, R/07 (both rules) and R/14 run cleanly with byte-identical outputs.
+
+**Files modified:** removals above; `README.md`, `AGENTS.md`, `R/05_Clean_Physeq.R`, `R/07_Define_Compartments.R`, `output/figs/spore_and_bacteria.png` (moved), `PROMPT_ACTION_LOG.md`.
