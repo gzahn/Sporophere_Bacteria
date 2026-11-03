@@ -436,3 +436,13 @@
 - Bradyrhizobium is the 5th most abundant genus in spore pools (3.1%).
 
 **Files modified:** `R/functions.R`, `R/09_Assembly_Drivers.R`, `R/13_Figures.R`, new `R/08b`, `R/08c`, `R/10b`, `R/15`, `R/16`; `run_pipeline.sh`, `AGENTS.md`, `README.md`; new `output/stats/08b_*`, `08c_*`, `10b_*`, `output/stats/coauthor/`, `output/figs/coauthor/`, `output/figs/FigS2_*`, `FigS3_*`; updated Fig 2 and Fig 3 PNGs; `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-03 (e)
+
+**Prompt summary:** List bacterial taxa enriched on spores vs background soils, overall and per AMF taxon (species, not isolate), for Lily (e.g. Effusibacillus: common on spores, nearly absent from soils).
+
+**Actions taken:** New section in `R/15_Genus_Tables.R` (co-author resource, not a paper analysis). Genus-label relative abundances; spore pools and soils with >= 1,000 reads; eps = 1e-4. General: paired by isolate (24 isolates), per-isolate log2(spore/soil), Hodges-Lehmann estimate + 95% CI, Wilcoxon P, BH FDR over 543 genera detected in >= 3 isolates. Because the paired test loses power for taxa carried by only some isolates, a descriptive "spore-only" flag (on spores of >= 3 isolates, in no soil) and list were added. By AMF species and AMF genus: descriptive mean RA, log2 ratio of means, prevalence; top-15 lists per group. Negative-control detection added per genus from the unfiltered object.
+
+**Key results:** 46 genera spore-enriched at FDR < 0.05, none soil-enriched; top: Mycoplasmataceae type III (log2 7.7 [4.4, 10.1]), Mycoplasmataceae (7.0), Fibrobacteraceae possible genus 04 (6.9), Lysobacteraceae (6.0), Chloroflexaceae FFCH7168, Aggregatilineales A4b, myxobacteria. 126 spore-only genera, including Effusibacillus (10 isolates, 0/24 soils; log2 3.5 [1.8, 5.6], FDR 0.06), Ca. Glomeribacter, Herpetosiphon (1 soil), Pasteuria. Negative controls: kit blank SB208 clean (342 reads); environmental controls SB243 (open tube overnight in spore lab, 15,231 reads) and SB244 (counter swab, 76,582 reads) contain spore-signature taxa and are closest to adjacent spore pools.
+
+**Files modified:** `R/15_Genus_Tables.R`, `AGENTS.md`, new `output/stats/coauthor/15_spore_vs_soil_enrichment_*.csv`, `15_spore_only_genera.csv`, `15_top_spore_enriched_by_amf_{species,genus}.csv`, `output/figs/coauthor/15_spore_vs_soil_enrichment_general.png`, `15_spore_enriched_by_amf_species_heatmap.png`, `PROMPT_ACTION_LOG.md`.

@@ -140,3 +140,165 @@ ggsave("./output/figs/coauthor/15_top50_genera_by_set.png", p_dot, width = 9, he
 cat("labels:", nrow(label_tax), "| top-50 share of spore-pool reads:",
     round(sum(top50$mean_ra_spore_pools), 3), "| top 50 with an assigned genus:", sum(top50$genus_assigned), "\n")
 print(top50 %>% select(rank, genus_label, Phylum, mean_ra_spore_pools) %>% mutate(mean_ra_spore_pools = round(mean_ra_spore_pools, 4)), n = 50)
+
+# SPORE VS SOIL ENRICHMENT (co-author resource; decision 2026-11-03) ####
+# Which bacterial genera are enriched on spores relative to the bulk substrate the spores grew in?
+# Relative abundances per sample at the genus-label level, using spore pools (both treatments) and
+# soils with >= 1,000 reads. eps = 1e-4 (0.01%) is added before log2 ratios so taxa absent from one
+# side get a finite, conservative ratio.
+#  - General: paired by isolate (isolates with a usable soil). For each isolate, log2((mean spore-pool
+#    RA + eps) / (soil RA + eps)); across isolates, Hodges-Lehmann estimate with 95% CI and Wilcoxon
+#    signed-rank P, BH-adjusted over the genera tested (detected in spores or soil of >= 3 isolates).
+#    "spore-enriched" = FDR < 0.05 and CI above 0; "soil-enriched" = FDR < 0.05 and CI below 0.
+#    The paired test loses power for taxa carried by only some isolates (zeros tie), so a separate
+#    descriptive flag marks "spore-only" genera: detected on spores of >= 3 isolates and in no soil
+#    (e.g. Effusibacillus, Ca. Glomeribacter); they are listed in 15_spore_only_genera.csv.
+#  - Contamination check: genera detected in the 4 sequencing negative controls (unfiltered object) are
+#    flagged with the number of controls and their share of control reads. Several spore-enriched
+#    genera are classic reagent/skin taxa; the flag lets readers weigh them.
+#  - By AMF species and AMF genus: descriptive only (one to four soils per group): mean RA on spores and
+#    in the group's soils, log2 ratio of the means, prevalence in spore pools and soils.
+# Not differential-abundance modelling (corncob was removed from the paper, 2026-10-20).
+min_depth <- 1000
+eps <- 1e-4
+lab_all <- sort(unique(tax$genus_label))
+genus_ra <- function(M) {
+  M <- M[rowSums(M) >= min_depth, , drop = FALSE]
+  G <- t(rowsum(t(M), tax$genus_label[match(colnames(M), tax$asv)]))
+  out <- matrix(0, nrow(G), length(lab_all), dimnames = list(rownames(G), lab_all))
+  out[, colnames(G)] <- G
+  out / rowSums(out)
+}
+R_sp <- genus_ra(otu)
+R_so <- genus_ra(mats$soil)
+sp_meta <- meta[match(rownames(R_sp), meta$sample_id), ]
+so_iso <- unname(soil_isolate[rownames(R_so)]); rownames(R_so) <- so_iso
+iso_n <- table(sp_meta$isolate)
+sp_iso <- rowsum(R_sp, sp_meta$isolate); sp_iso <- sp_iso / as.numeric(iso_n[rownames(sp_iso)])
+paired_iso <- intersect(rownames(sp_iso), so_iso)
+lr <- log2((sp_iso[paired_iso, ] + eps) / (R_so[paired_iso, ] + eps))
+detected_iso <- colSums(sp_iso[paired_iso, ] > 0 | R_so[paired_iso, ] > 0)
+tested <- names(detected_iso)[detected_iso >= 3]
+
+general <- map_dfr(tested, function(g) {
+  x <- lr[, g]
+  w <- suppressWarnings(wilcox.test(x, mu = 0, conf.int = TRUE, exact = FALSE))
+  tibble(genus_label = g, n_isolates = length(x), hl_log2_ratio = unname(w$estimate),
+         ci_low = w$conf.int[1], ci_high = w$conf.int[2], P = w$p.value,
+         isolates_spore_higher = sum(sp_iso[paired_iso, g] > R_so[paired_iso, g]),
+         isolates_detected_spores = sum(sp_iso[, g] > 0), soils_detected = sum(R_so[, g] > 0),
+         isolates_soil_higher = sum(sp_iso[paired_iso, g] < R_so[paired_iso, g]))
+}) %>%
+  mutate(FDR = p.adjust(P, "BH")) %>%
+  left_join(tibble(genus_label = colnames(R_sp),
+                   mean_ra_spore_pools = colMeans(R_sp),
+                   mean_ra_unsterilized = colMeans(R_sp[sp_meta$treatment == "unsterile", ]),
+                   mean_ra_sterilized = colMeans(R_sp[sp_meta$treatment == "sterile", ]),
+                   mean_ra_soil = colMeans(R_so),
+                   prevalence_spore_pools = colMeans(R_sp > 0),
+                   prevalence_soils = colMeans(R_so > 0)), by = "genus_label") %>%
+  left_join(label_tax, by = "genus_label") %>%
+  mutate(category = case_when(FDR < 0.05 & ci_low > 0 ~ "spore-enriched",
+                              FDR < 0.05 & ci_high < 0 ~ "soil-enriched",
+                              TRUE ~ "not distinguishable"),
+         spore_only = soils_detected == 0 & isolates_detected_spores >= 3) %>%
+  arrange(desc(hl_log2_ratio)) %>%
+  relocate(genus_label, category, hl_log2_ratio, ci_low, ci_high, FDR, P)
+## negative controls ####
+raw <- readRDS("./data/physeq_objects/16S_V3V4_physeq_object_species.RDS")
+meta_csv <- read_csv("./data/metadata/sporosphere_metadata.csv", show_col_types = FALSE) %>% as.data.frame()
+row.names(meta_csv) <- meta_csv$sample_id
+sample_data(raw) <- sample_data(meta_csv[sample_names(raw), ])
+ctl <- otu_matrix(raw)[raw@sam_data$treatment == "negative_ctl", , drop = FALSE]
+raw_tax <- as.data.frame(as(tax_table(raw), "matrix"))
+ctl_lab <- apply(raw_tax[colnames(ctl), ranks], 1, function(r) best_label(as.list(r)))
+ctl_g <- rowsum(t(ctl), ctl_lab)   # genus labels x controls
+ctl_summary <- tibble(genus_label = rownames(ctl_g), negative_controls_detected = rowSums(ctl_g > 0),
+                      share_of_control_reads = rowSums(ctl_g) / sum(ctl))
+general <- general %>% left_join(ctl_summary, by = "genus_label") %>%
+  mutate(negative_controls_detected = replace_na(negative_controls_detected, 0L),
+         share_of_control_reads = replace_na(share_of_control_reads, 0))
+write_csv(general, "./output/stats/coauthor/15_spore_vs_soil_enrichment_general.csv")
+write_csv(general %>% filter(spore_only) %>% arrange(desc(isolates_detected_spores), desc(mean_ra_spore_pools)),
+          "./output/stats/coauthor/15_spore_only_genera.csv")
+
+## by AMF species and AMF genus (descriptive) ####
+by_group <- function(col) {
+  groups <- sort(unique(sp_meta[[col]]))
+  map_dfr(groups, function(gr) {
+    pools <- sp_meta[[col]] == gr
+    isos <- unique(sp_meta$isolate[pools])
+    soils <- intersect(isos, so_iso)
+    sp_mean <- colMeans(R_sp[pools, , drop = FALSE]); sp_prev <- colMeans(R_sp[pools, , drop = FALSE] > 0)
+    so_mean <- if (length(soils)) colMeans(R_so[soils, , drop = FALSE]) else rep(NA_real_, length(lab_all))
+    so_prev <- if (length(soils)) colMeans(R_so[soils, , drop = FALSE] > 0) else rep(NA_real_, length(lab_all))
+    tibble(amf_group = gr, n_isolates = length(isos), n_spore_pools = sum(pools), n_soils = length(soils),
+           genus_label = lab_all, mean_ra_spores = sp_mean, mean_ra_soil = so_mean,
+           log2_ratio = log2((sp_mean + eps) / (so_mean + eps)),
+           prevalence_spore_pools = sp_prev, prevalence_soils = so_prev) %>%
+      filter(mean_ra_spores > 0 | (!is.na(mean_ra_soil) & mean_ra_soil > 0))
+  }) %>% left_join(label_tax %>% select(genus_label, Phylum, Class, Order, Family), by = "genus_label")
+}
+by_species <- by_group("g_spp") %>% rename(amf_species = amf_group)
+by_amf_genus <- by_group("genus") %>% rename(amf_genus = amf_group)
+write_csv(by_species, "./output/stats/coauthor/15_spore_vs_soil_enrichment_by_amf_species.csv")
+write_csv(by_amf_genus, "./output/stats/coauthor/15_spore_vs_soil_enrichment_by_amf_genus.csv")
+
+# top lists: per group, the 15 genera with the highest log2 ratio among those averaging >= 0.5% on spores
+top_by <- function(d, grp) d %>% filter(mean_ra_spores >= 0.005, !is.na(log2_ratio)) %>%
+  group_by(across(all_of(grp))) %>% slice_max(log2_ratio, n = 15, with_ties = FALSE) %>% ungroup()
+write_csv(top_by(by_species, "amf_species"), "./output/stats/coauthor/15_top_spore_enriched_by_amf_species.csv")
+write_csv(top_by(by_amf_genus, "amf_genus"), "./output/stats/coauthor/15_top_spore_enriched_by_amf_genus.csv")
+
+## plots ####
+# general: the 40 genera with the largest absolute effect among those distinguishable (FDR < 0.05)
+# and averaging >= 0.1% on spores or in soil
+gen_plot <- general %>% filter(category != "not distinguishable" | spore_only, pmax(mean_ra_spore_pools, mean_ra_soil) >= 0.001) %>%
+  slice_max(abs(hl_log2_ratio), n = 45, with_ties = FALSE) %>%
+  mutate(genus_label = fct_reorder(genus_label, hl_log2_ratio),
+         status = case_when(category == "spore-enriched" & spore_only ~ "spore-enriched, never in soil",
+                            category == "spore-enriched" ~ "spore-enriched (FDR < 0.05)",
+                            spore_only ~ "never in soil (FDR >= 0.05)", TRUE ~ category))
+p_enr <- ggplot(gen_plot, aes(x = hl_log2_ratio, y = genus_label, color = Phylum)) +
+  geom_vline(xintercept = 0, linetype = 2, color = "grey50") +
+  geom_errorbarh(aes(xmin = ci_low, xmax = ci_high), height = 0.3) +
+  geom_point(aes(size = 100 * prevalence_spore_pools, shape = status)) +
+  scale_size_area(max_size = 5, name = "Detected in\nspore pools (%)") +
+  scale_shape_manual(values = c("spore-enriched, never in soil" = 17, "spore-enriched (FDR < 0.05)" = 16,
+                                "never in soil (FDR >= 0.05)" = 2, "soil-enriched" = 15), name = NULL) +
+  labs(x = "log2(spore / soil relative abundance), Hodges-Lehmann estimate and 95% CI", y = NULL,
+       title = "Bacterial genera distinguishing spores from their bulk substrate",
+       caption = sprintf("Paired by isolate (%d isolates with soil >= %d reads); FDR < 0.05 or never detected in soil; mean relative abundance >= 0.1%% on spores or in soil.",
+                         length(paired_iso), min_depth)) +
+  theme_pub(base_size = 10) +
+  theme(axis.text.y = element_text(size = 8, face = "plain"))
+ggsave("./output/figs/coauthor/15_spore_vs_soil_enrichment_general.png", p_enr, width = 11, height = 10, dpi = 200)
+
+# by AMF species: log2 ratios for the 40 most spore-enriched genera overall
+top_enriched <- general %>% filter(category == "spore-enriched") %>% slice_max(hl_log2_ratio, n = 40, with_ties = FALSE) %>% pull(genus_label)
+sp_order <- meta %>% distinct(g_spp, family) %>% arrange(family, g_spp)
+hm2 <- by_species %>% filter(genus_label %in% top_enriched, n_soils > 0) %>%
+  mutate(genus_label = factor(genus_label, levels = rev(top_enriched)),
+         amf_species = factor(str_replace(amf_species, "_", ". "), levels = str_replace(sp_order$g_spp, "_", ". ")),
+         log2_ratio = ifelse(mean_ra_spores == 0, NA, log2_ratio))
+p_hm2 <- ggplot(hm2, aes(x = amf_species, y = genus_label, fill = log2_ratio)) +
+  geom_tile(color = "white", linewidth = 0.2) +
+  scale_fill_gradient2(low = pal$pal.earthtones[1], mid = "white", high = pal$pal.earthtones[3], midpoint = 0,
+                       na.value = "grey90", name = "log2(spore / soil)") +
+  labs(x = NULL, y = NULL, title = "Spore-enriched genera by AMF species",
+       caption = "Grey = not detected on that species' spores. Species without a usable soil profile omitted.") +
+  theme_pub(base_size = 10) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, face = "italic"), axis.text.y = element_text(size = 8, face = "plain"))
+ggsave("./output/figs/coauthor/15_spore_enriched_by_amf_species_heatmap.png", p_hm2, width = 11, height = 10, dpi = 200)
+
+cat("spore-only genera:", sum(general$spore_only), "| negative-control reads:", paste(rowSums(ctl), collapse = ", "), "\n")
+print(general %>% filter(category == "spore-enriched" | spore_only, negative_controls_detected > 0) %>%
+        transmute(genus_label, category, spore_only, controls = negative_controls_detected,
+                  ctl_share = round(share_of_control_reads, 4), spore_pct = round(100 * mean_ra_spore_pools, 3)) %>%
+        arrange(desc(ctl_share)), n = 30, width = Inf)
+cat("isolates paired:", length(paired_iso), "| genera tested:", length(tested), "|",
+    paste(names(table(general$category)), table(general$category), collapse = "; "), "\n")
+print(general %>% filter(category == "spore-enriched") %>%
+        transmute(genus_label, log2 = sprintf("%.1f [%.1f, %.1f]", hl_log2_ratio, ci_low, ci_high), FDR = signif(FDR, 2),
+                  spore_ra = round(100 * mean_ra_spore_pools, 2), soil_ra = round(100 * mean_ra_soil, 3),
+                  prev_spore = round(prevalence_spore_pools, 2), prev_soil = round(prevalence_soils, 2)), n = 40, width = Inf)
