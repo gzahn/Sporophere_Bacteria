@@ -57,3 +57,8 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+
+# sandbox bulk outputs (regenerable from the sandbox scripts; small tables are tracked)
+output/sandbox_*/**/*.RDS
+output/sandbox_*/**/07_compartment_ASV_classification.csv
+output/sandbox_*/logs/

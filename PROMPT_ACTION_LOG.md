@@ -338,3 +338,42 @@
 - Revised Methods and Data Availability text supplied in conversation.
 
 **Files modified:** `R/09_Assembly_Drivers.R`, `R/11_Endobacteria.R`, `AGENTS.md`, `output/stats/09_trait_phylogeny_correlations.csv` (new), `output/stats/09_phylogeny_axes_variance.csv` (new), `output/stats/11_cagg_summary.csv`, removed `output/stats/11_differential_abundance_genus.csv`, `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-20 (c)
+
+**Prompt summary:** Save candidate explanations for the ~42% of spore reads from taxa not detected in any bulk soil, for the Discussion.
+
+**Actions taken:** Saved to Claude project memory: (1) enrichment of rare substrate taxa below soil detection; (2) hyphosphere/root-zone source; (3) inherited or carried associates (CaGg, candidate CaMg; culture propagation from spores); (4) fungus-associated specialist lineages (myxobacteria, Herpetosiphon, Lysobacterales, Burkholderiales; ask Lily); (5) technical caveats (weak soil profiles, low-biomass contamination, depth/diversity asymmetry), plus discriminating checks not yet run. Preferred phrasing: "not detected in the matched or any bulk-substrate sample".
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-10-30
+
+**Prompt summary:** Co-authors proposed "progressive" compartments with no soil subtraction (endosporic = sterilized-pool taxa; episporic = unsterilized-pool taxa minus endosporic; whole = unsterilized pools as found) plus Venn diagrams. Before redefining anything, Geoff asked for option C (diagnose why sterilized-pool taxa are not nested in unsterilized pools) and an illustration of option A (whole = per-isolate union of sterilized and unsterilized pools).
+
+**Actions taken:** Sandbox only; no saved objects, stats or pipeline scripts changed. `R/sandbox_2026-10-30/nesting_diagnostic.R`:
+- C1: nesting vs relative-abundance threshold. Median share of an isolate's sterilized-pool ASVs detected in its unsterilized pools is 29% (any abundance) and 44% (>= 1%); read-weighted 43% and 60%.
+- C2: depth-matched pool pairs within isolate (20 rarefactions). Replicate pools barely agree: median ASV detection 22% sterile-in-sterile, 12% unsterile-in-unsterile, 13% sterile-in-unsterile, 16% unsterile-in-sterile. Sterile queries are found less often in unsterile than in sterile pools only for dominant taxa (>= 1%: 16/22 isolates, Wilcoxon P = 0.025; no threshold: 11/22, P = 0.18).
+- C3: median sterilized pool has 50% of reads from ASVs absent from its isolate's unsterilized pools; this share falls with depth (Spearman rho = -0.33, P = 0.004). Sterile-only ASVs are idiosyncratic (50% in one isolate, 1.4% in >= 5), so not a recurring kit-contaminant signature. Top genera include Fibrobacteraceae "possible genus 04" (12% of sterile-only reads), Haliangiaceae, Xanthobacteraceae, Mycobacterium, and Mycoplasmataceae (candidate CaMg lineage).
+- A: pooled isolate x ASV pairs (isolates with soil): sterile only 37.7% of pairs / 23.5% of reads, both 27.6% / 46.4%, unsterile only 31.6% / 23.5%; all soil-touching regions 3.1% / 6.6%.
+
+**Files modified:** `R/sandbox_2026-10-30/nesting_diagnostic.R` (new), `output/sandbox_2026-10-30/` (new: C1/C2/C3/A csv tables, `C_nesting_diagnostics.png`, `A_union_partition_by_isolate.png`, `A_sterile_unsterile_soil_diagram.png`), `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-02
+
+**Prompt summary:** Collaborators' "progressive" partitioning resolved to the locked compartments, now labelled "endemic" (endosporic and episporic both exclude matched-soil taxa; whole-spore = raw unsterilized pools; failed-soil isolates VA103A-24 and NC302C-12 footnoted). Sandbox comparison of two soil rules (paired = matched bulk soil, as locked; any = > 1 read in any of the 26 INVAM bulk soils, no NEON) across four distances. Weighted UniFrac added as the candidate primary metric (collaborator preference), with unweighted UniFrac; Bray-Curtis and Jaccard to the Supplement.
+
+**Actions taken:** Sandbox only; no pipeline scripts, saved objects or `output/stats/` changed.
+- `R/sandbox_2026-11-02/`: `sandbox_helpers.R` (soil rule, fixed bacterial tree, rbiom UniFrac), `build_compartments.R` (R/07 copy), `assembly_drivers.R` (R/09 copy; trait-phylogeny correlations dropped), `trait_tests.R` (R/10 copy; UniFrac sections appended), `compare_soil_rules.R`.
+- Bacterial tree: the archived MAFFT-server NJ tree (`data/archive/physeq_objects_pre-rebuild/clean_physeq_object_w_tree.RDS`), rooted, binary, 9,741 tips = all spore ASVs, no negative branches. To be exported as a fixed input (Zenodo) if adopted.
+- rbiom 2.2.1 `bdiv_distmat()` matches `phyloseq::UniFrac()` to 4e-15 on the endosporic set.
+- Eight parallel runs (2 rules x {09 Bray+Jaccard, 09 wUniFrac, 09 uUniFrac, 10}). Validation: paired-rule Bray/Jaccard outputs equal `output/stats/07`, `09`, `10` exactly; raw-pool results identical under both rules (all 10 checks passed).
+
+**Key results:**
+- Any-soil removes ~60% of spore-pool ASV occurrences and 53-62% of reads (paired: 2-8%). Endosporic 5,394 -> 2,572 ASVs and 4.76 M -> 1.95 M reads; episporic 3,398 -> 2,030 and 2.30 M -> 1.33 M; pools 75 -> 74 and 74 -> 71.
+- Host identity conclusions hold under both rules and all four distances (endosporic isolate-within-species P < 0.001 everywhere). Episporic isolate-within-species under wUniFrac: P = 0.011 paired, 0.20 any.
+- Weighted UniFrac, raw unsterilized pools: joint traits | phylogeny F(4,67) = 2.27, R2 = 0.114, P = 0.008 (Bray P = 0.096); wall investment P = 0.021 (within family 0.041); heavy ornamentation P = 0.086 (within family 0.049). Sterilized pools and both compartments null for traits.
+- Episporic Bray heavy-ornamentation within-family P = 0.018 (paired) does not survive any-soil (0.34) or wUniFrac (0.28).
+- Label-swap contrasts, isolate-within-species stronger beneath the surface: wUniFrac P = 0.092 paired / 0.032 any; raw pools wUniFrac P = 0.008. Raw heavy-ornamentation contrast P = 0.014 Bray, 0.26 wUniFrac.
+
+**Files modified:** `R/sandbox_2026-11-02/` (new), `output/sandbox_2026-11-02/` (new: per-rule outputs, logs, `validation_checks.csv`, `soil_rule_comparison.csv`, `soil_rule_comparison.md`), `PROMPT_ACTION_LOG.md`.

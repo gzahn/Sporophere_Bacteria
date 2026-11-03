@@ -1,0 +1,2 @@
+sterile_pools,median_sterile_only_read_share,rho_depth,P_depth,sterile_only_pairs,sterile_only_asvs,share_asvs_in_1_isolate,share_asvs_in_5plus_isolates,median_reads_per_sterile_only_pair,median_reads_per_shared_pair_sterile_side
+75,0.5009989194567744,-0.3330139924229676,0.0035074480044157137,13553,7632,0.5023584905660378,0.014281970649895177,44,53
