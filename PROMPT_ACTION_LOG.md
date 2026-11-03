@@ -407,3 +407,11 @@
 - Smoke test after removal: R/05, R/06b, R/07 (both rules) and R/14 run cleanly with byte-identical outputs.
 
 **Files modified:** removals above; `README.md`, `AGENTS.md`, `R/05_Clean_Physeq.R`, `R/07_Define_Compartments.R`, `output/figs/spore_and_bacteria.png` (moved), `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-03 (c)
+
+**Prompt summary:** Rewrite the 2026-10-16 Results list accurately under the current framework (weighted UniFrac primary, endemic compartments, paired soil rule).
+
+**Actions taken:** Read-only. Re-extracted every number from `output/stats/` (07-12, supplement/14) and supplied the rewritten list in conversation. Notable changes from the 2026-10-16 list: heavy-ornamentation unsterilized-minus-sterilized contrast holds only under Bray (weighted UniFrac P = 0.26); joint trait effect in whole-spore pools under weighted UniFrac (P = 0.008); wall investment is the most robust trait result; graded ornamentation codings match or beat the >= 2 um threshold under weighted UniFrac; episporic-minus-endosporic isolate contrast P = 0.092 (weighted UniFrac) vs 0.024 (Bray); CaGg occurs in 9 pools / 6 isolates, including De. heterogama SC707-24 (unsterilized, 27.7%) and an A. morrowiae trace that the old list omitted.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
