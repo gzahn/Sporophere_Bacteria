@@ -446,3 +446,11 @@
 **Key results:** 46 genera spore-enriched at FDR < 0.05, none soil-enriched; top: Mycoplasmataceae type III (log2 7.7 [4.4, 10.1]), Mycoplasmataceae (7.0), Fibrobacteraceae possible genus 04 (6.9), Lysobacteraceae (6.0), Chloroflexaceae FFCH7168, Aggregatilineales A4b, myxobacteria. 126 spore-only genera, including Effusibacillus (10 isolates, 0/24 soils; log2 3.5 [1.8, 5.6], FDR 0.06), Ca. Glomeribacter, Herpetosiphon (1 soil), Pasteuria. Negative controls: kit blank SB208 clean (342 reads); environmental controls SB243 (open tube overnight in spore lab, 15,231 reads) and SB244 (counter swab, 76,582 reads) contain spore-signature taxa and are closest to adjacent spore pools.
 
 **Files modified:** `R/15_Genus_Tables.R`, `AGENTS.md`, new `output/stats/coauthor/15_spore_vs_soil_enrichment_*.csv`, `15_spore_only_genera.csv`, `15_top_spore_enriched_by_amf_{species,genus}.csv`, `output/figs/coauthor/15_spore_vs_soil_enrichment_general.png`, `15_spore_enriched_by_amf_species_heatmap.png`, `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-03 (f)
+
+**Prompt summary:** Geoff: Ralstonia and Staphylococcus may be real contaminants, but decontam (run on the sequenced negative controls) did not flag them.
+
+**Actions taken:** Read-only check. Staphylococcus is in 0 of 4 negative controls and Ralstonia in 1 (0.02% of that control's reads); both occur in deeper rather than shallower pools (Ralstonia present median 120,895 vs absent 36,664 reads, Spearman rho = 0.29, P = 0.0004; Staphylococcus 89,900 vs 50,302, P = 0.11), opposite to a low-biomass contaminant pattern; 11-13 isolates each. Corrected an earlier statement: only Staphylococcus is higher in sterilized pools (0.34% vs 0.04%); Ralstonia is higher in unsterilized (0.22% vs 0.05%). Project memory updated to stop describing them as contaminants. No pipeline files changed.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
