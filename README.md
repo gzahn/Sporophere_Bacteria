@@ -38,6 +38,37 @@ Finally, we sequenced 54 soil samples from NEON sites with a range of *Acaulospo
 ___
 
 
+## Reproducing the analysis
+
+Everything in the paper, from the cleaned phyloseq object to the last supplementary table, comes from one script run at the repository root:
+
+```bash
+bash run_pipeline.sh
+```
+
+`run_pipeline.sh` lists every command in the order used for the paper, with its arguments. Nothing runs that is not written there. It has two parts.
+
+1. **Primary analysis** (`R/05` to `R/13`). The endosporic and episporic communities exclude ASVs detected (> 1 read) in the isolate's matched bulk soil. Weighted UniFrac is the primary distance; Bray-Curtis, Jaccard and unweighted UniFrac are computed alongside it for the Supplement. Statistics go to `output/stats/`, figures to `output/figs/` (Figures 1 to 3 in a weighted UniFrac and a Bray-Curtis version, file suffixes `_wunifrac` and `_bray`).
+2. **Supplementary soil-rule sensitivity.** `R/07`, `R/09` and `R/10` run a second time with `--soil_rule=any`, which removes ASVs detected in *any* of the 26 bulk soils instead of the matched one. `R/14` then compares the two rules and collects the exploratory low-vs-smooth ornamentation results. Outputs go to `data/physeq/compartments/supplement/any_soil/` and `output/stats/supplement/`; nothing from part 1 is overwritten.
+
+`--soil_rule` is the only command-line argument in the pipeline:
+
+| Script | Argument | Default | Effect |
+|---|---|---|---|
+| `R/07_Define_Compartments.R` | `--soil_rule=paired\|any` | `paired` | which soil taxa are removed before compartment assignment |
+| `R/09_Assembly_Drivers.R` | `--soil_rule=paired\|any` | `paired` | reads the matching compartments; the label-swap null rebuilds compartments with the same rule |
+| `R/10_Trait_Tests.R` | `--soil_rule=paired\|any` | `paired` | reads the matching compartments |
+
+Every script sets `set.seed(666)`. A full run takes about three hours on a 20-core workstation; `R/08` to `R/12` are independent and can run in parallel once `R/07` has finished.
+
+**Fixed inputs.** `R/00` to `R/04` (read download, primer trimming, DADA2, SILVA taxonomy) and `R/06` (bacterial ASV tree, built on the MAFFT web server) cannot be rerun from this repository. Their products are inputs:
+
+- `data/physeq_objects/16S_V3V4_physeq_object_species.RDS`
+- `data/phylogeny/bacterial_ASV_tree.nwk` (identical `.rds` copy alongside; to be deposited on Zenodo)
+- `data/metadata/sporosphere_metadata.csv`, `data/FinalTree_Oct2023.tre` (TraitAM AMF phylogeny), `output/QC_Stats.RDS`, `output/lost_samples_metadata.RDS`
+
+**Software.** R with tidyverse, phyloseq, vegan, permute, ape, patchwork, withr, microbiome, Fidelity and rbiom (2.2.1; UniFrac). `R/11c` needs Python 3 (standard library only).
+
 ### Taxonomic database
 
 Silva nr99 database v [138.2](https://zenodo.org/records/14169026)

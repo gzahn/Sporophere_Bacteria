@@ -377,3 +377,20 @@
 - Label-swap contrasts, isolate-within-species stronger beneath the surface: wUniFrac P = 0.092 paired / 0.032 any; raw pools wUniFrac P = 0.008. Raw heavy-ornamentation contrast P = 0.014 Bray, 0.26 wUniFrac.
 
 **Files modified:** `R/sandbox_2026-11-02/` (new), `output/sandbox_2026-11-02/` (new: per-rule outputs, logs, `validation_checks.csv`, `soil_rule_comparison.csv`, `soil_rule_comparison.md`), `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-03
+
+**Prompt summary:** Decisions: matched-soil (paired) removal for all main reporting, any-soil results kept for Supplement/Discussion; low vs smooth ornamentation exploratory (supplementary at most); weighted UniFrac is the primary distance. Incorporate the 2026-11-02 sandbox into the `publication` branch (not `main`), rerun and validate, Bray-Curtis and weighted UniFrac versions of figures, explicit run instructions, light housekeeping now with the structural tidy pass after validation.
+
+**Actions taken:**
+- Housekeeping: deleted 20 untracked pre-rebuild files from `output/` after byte-checking their tracked copies in `output/archive_pre-rebuild/untracked_on_main/`; `.gitignore` rules for bulk sandbox files; committed the 2026-10-30 and 2026-11-02 sandboxes.
+- Fixed input `data/phylogeny/bacterial_ASV_tree.{nwk,rds}` (exported from the archived R/06 object; exact round-trip).
+- `R/functions.R`: `load_bacterial_tree()`, `unifrac_dist()`, UniFrac in `community_dist()`, `soil_taxa_for_rule()`, `soil_rule_arg()`.
+- R/07, R/09, R/10 accept `--soil_rule=paired|any`; R/07 writes `07_soil_removal_by_isolate.csv`. R/08 adds UniFrac raw-pool tests; R/09 runs Bray+Jaccard, weighted UniFrac and unweighted UniFrac as three seeded groups in parallel; R/10 adds the full weighted UniFrac grid, drop-one and efficacy test and an `exploratory` flag. All new distance code runs in separately seeded streams so earlier results are unchanged.
+- R/13: Figs 1-3 in `_wunifrac` and `_bray` versions (distance in caption); Fig5 jitter seeded (was nondeterministic). New `R/14_Supplement_Soil_Rule.R` (paired vs any comparison; exploratory low-vs-smooth table). New `run_pipeline.sh`; README "Reproducing the analysis" section; AGENTS.md updated (distances, endemic/whole-spore terms, soil rule, exploratory flag, script table, inputs).
+- Rerun 05 -> 06b -> 07 (both rules) -> {08, 09, 10, 11 + 11c, 12, 09 any, 10 any} -> 13 -> 14. Validation (`R/sandbox_2026-11-03/validate_rerun.R`, 70/70): all physeq objects and every non-distance table byte-identical to the pre-change snapshot; all Bray/Jaccard rows identical; all UniFrac and any-soil results identical to the 2026-11-02 sandbox. Figures byte-identical across two consecutive runs. R/14 table equals the sandbox comparison.
+- Note: in the any-soil run, three raw-pool adonis2 P values (isolate | species, raw unsterilized; Jaccard and both UniFracs) differ from the paired run by permutation noise because the global RNG stream advances differently; F, R2 and df are identical. R/14's check excludes those P values.
+
+**Files modified:** `.gitignore`, `R/functions.R`, `R/07`-`R/10`, `R/13`, new `R/14_Supplement_Soil_Rule.R`, `run_pipeline.sh`, `README.md`, `AGENTS.md`, `data/phylogeny/bacterial_ASV_tree.*`, `output/stats/` (07-10 tables), `output/stats/supplement/`, `data/physeq/compartments/supplement/`, `output/figs/` (new `_wunifrac`/`_bray` Figs 1-3; Fig5), `R/sandbox_2026-11-03/`, `output/sandbox_2026-11-03/`, `PROMPT_ACTION_LOG.md`. Commits fcaffb1 to the documentation commit on `publication`.
+
+**Left for the tidy pass:** the old unsuffixed `Fig1_ordination_family_treatment.png`, `Fig2_variation_partition.png` and `Fig3_trait_effects_and_contrasts.png` (stale Bray-only versions, superseded by `_bray`) are still tracked; overlapping P labels on Fig 3A (sterilized pools); archive folders; `report.Rmd/html`; full README rewrite.

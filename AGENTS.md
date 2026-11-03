@@ -14,7 +14,8 @@ Branches: `main` holds the review-period state. `publication` (2026-10-16) is th
 - **Trait model.** Each trait is tested given the other traits and AMF phylogeny (PCoA axes 1–3 of cophenetic distance among the 17 species, held fixed as covariates). Tests are run unrestricted and within AMF family (family in the model).
 - **Ornamentation** is framed as **heavy (≥ 2 µm) vs rest**, the natural gap in observed values (0, 0.75, 1 | 2, 2.5, 3.75, 5 µm). Other codings (continuous height, three-class, rank, any-vs-smooth) are reported for completeness, not as the headline.
 - **Compartment contrasts** (does a driver act differently in the two layers?) use a **label-swap null**: sterilized/unsterilized labels shuffled within isolate, compartments rebuilt with the locked rules, the fraction difference recomputed (999 relabelings). The raw unsterilized-vs-sterilized version (no subtraction) is the assumption-light check.
-- **Distances.** Bray-Curtis on relative abundance is primary; Jaccard (presence-absence) is the sensitivity analysis. Report the metric with every result.
+- **Distances (decisions 2026-11-02/03).** **Normalized weighted UniFrac** is primary (rbiom `bdiv_distmat()` via `unifrac_dist()`, on the fixed bacterial ASV tree). It was chosen at a collaborator's request before any UniFrac results existed; say so in the Methods. Bray-Curtis (relative abundance; full analysis, and the earlier primary metric), Jaccard and unweighted UniFrac (reduced trait grid) are supplementary. Report the metric with every result.
+- **Exploratory result.** Low (≤ 1 µm) vs smooth ornamentation is exploratory and needs more careful study (2026-11-03): supplementary at most, never a headline. It is flagged `exploratory = TRUE` in `10_trait_tests.csv` and collected in `output/stats/supplement/14_exploratory_low_vs_smooth.csv`.
 - **Permutations.** 9,999 for primary tests, 1,999 for leave-one-out sensitivity, 999 label-swap relabelings; `set.seed(666)` in every script.
 - Free permutation of pools is never used for trait or host tests.
 
@@ -32,33 +33,40 @@ episporic  <- (unsterile_taxa minus matched_soil_taxa) minus endosporic
 
 ASVs detected in both sterile and unsterile pools are retained in the endosporic community and excluded from the episporic community. These are operational sequencing categories, not proof of localization; the endosporic fraction includes bacteria embedded in spore walls as well as cytoplasmic bacteria.
 
-Implementation decisions (Geoff, 2026-10-16): soil taxon = **more than one read** in the matched bulk soil; detected in a spore pool = **at least one read**; the **< 100-read ASV filter** is applied within each compartment after assignment; **VA103A-24 and NC302C-12** (bulk-soil libraries failed: 7 and 23 reads) are kept with no soil exclusion. Soil filtering is applied to both compartments before the episporic subtraction. Implemented once, in `derive_compartments()` (`R/functions.R`), used by `R/07` and by the label-swap null in `R/09`.
+**Terminology (2026-11-02, agreed with collaborators).** Both compartments are **endemic** communities: endemic means not detected in the isolate's matched bulk soil. The endemic episporic community is the conservative "found only on the spore surface" fraction (it also excludes everything detected in sterilized pools). The **whole-spore** community is the raw unsterilized pools with nothing removed (`raw_unsterilized` in the statistics tables). VA103A-24 and NC302C-12 get a footnote: no soil exclusion was possible for them.
+
+**Soil rule (2026-11-03).** Matched-soil (paired) removal is used for all main reporting. Removing taxa found in *any* INVAM bulk soil (> 1 read in at least one of the 26) strips 53 to 62% of spore-pool reads and is kept for the Supplement and Discussion only: `--soil_rule=any` runs of R/07, R/09 and R/10, compared in R/14. NEON soils are never used for removal; they are reserved for a follow-up comparing NEON communities with particular spore isolates.
+
+Implementation decisions (Geoff, 2026-10-16): soil taxon = **more than one read** in the matched bulk soil; detected in a spore pool = **at least one read**; the **< 100-read ASV filter** is applied within each compartment after assignment; **VA103A-24 and NC302C-12** (bulk-soil libraries failed: 7 and 23 reads) are kept with no soil exclusion. Soil filtering is applied to both compartments before the episporic subtraction. Implemented once, in `derive_compartments()` (`R/functions.R`), used by `R/07`, by the label-swap null in `R/09` and by the sterilization-efficacy test in `R/10`; the soil-taxa list comes from `soil_taxa_for_rule()`.
 
 The bulk soils are used as they are. They do not resemble their own spores (see `08_own_soil_rank_summary.csv`), and the 100-read filter is kept; neither is to be revisited.
 
 ## Scripts (run from the repository root, in order)
 
+`bash run_pipeline.sh` runs everything below, primary analysis then the supplementary any-soil runs, and lists every command with its arguments. The only argument in the pipeline is `--soil_rule=paired|any` (R/07, R/09, R/10; default `paired`). Any new step or argument must be added to `run_pipeline.sh` and the README.
+
 | Script | Role | Re-runnable? |
 |---|---|---|
 | `00`–`04` | Upstream pipeline: SRA download, primer trimming, DADA2, taxonomy, physeq build | No: raw reads, cutadapt output, ASV tables and the SILVA database are not on disk. Their product, `data/physeq_objects/16S_V3V4_physeq_object_species.RDS`, is the input to everything below. |
 | `05_Clean_Physeq.R` | Re-attaches sample data from `data/metadata/sporosphere_metadata.csv` (so metadata corrections propagate), removes non-target taxa and low-yield samples, splits spore / bulk-soil / NEON objects | Yes |
-| `06_Add_Phylogeny.R` | Bacterial ASV tree | No (needs an external MAFFT file); not used downstream and not described in the paper |
+| `06_Add_Phylogeny.R` | Record of how the bacterial ASV tree was built (DECIPHER alignment, NJ tree on the MAFFT web server) | No. Its tree is a fixed input, `data/phylogeny/bacterial_ASV_tree.{nwk,rds}` (all 9,741 ASVs; to be deposited on Zenodo), used for UniFrac since 2026-11-02; tree construction goes back into the Methods |
 | `06b_AMF_Phylogeny.R` | Prunes the TraitAM AMF phylogeny to the 17 study species | Yes |
-| `07_Define_Compartments.R` | Locked compartments | Yes |
+| `07_Define_Compartments.R` | Locked (endemic) compartments; soil-removal accounting. `--soil_rule=any` writes the supplementary compartments | Yes |
 | `08_Host_and_Compartment_Structure.R` | Descriptives; raw sterilized vs unsterilized; substrate overlap and resemblance; Fidelity host specificity (computed for the record only; not reported in the paper, decision 2026-10-20) | Yes |
-| `09_Assembly_Drivers.R` | Trait-phylogeny correlations across species; partition of composition into identity / phylogeny / traits per set; label-swap compartment contrasts | Yes (~15 min) |
-| `10_Trait_Tests.R` | Trait tests (all codings), drop-one sensitivity, sterilization-efficacy tests | Yes (~20 min) |
+| `09_Assembly_Drivers.R` | Trait-phylogeny correlations across species; partition of composition into identity / phylogeny / traits per set; label-swap compartment contrasts. Four distances in three seeded groups run in parallel (Bray+Jaccard, weighted UniFrac, unweighted UniFrac). Accepts `--soil_rule` | Yes (~35 min) |
+| `10_Trait_Tests.R` | Trait tests (all codings), drop-one sensitivity, sterilization-efficacy tests; UniFrac sections run last in their own seeded stream. Accepts `--soil_rule` | Yes (~45 min) |
 | `11_Endobacteria.R`, `11b`, `11c` | CaGg occurrence and genotypes, CaMg co-occurrence; comparison with Lastovetsky et al. 2024 reads (11b downloads 144 MB to `data/raw/lastovetsky2024_sra/`, gitignored). Differential abundance (corncob) was removed from the analysis and the paper (decision 2026-10-20). | Yes |
 | `12_Neutral_Model.R` | Sloan model with bulk soil as source, repeated rarefaction (reported in the Supplement only, decision 2026-10-20) | Yes |
-| `13_Figures.R` | Figures, one self-contained block each | Yes, after 08–12 |
+| `13_Figures.R` | Figures, one self-contained block each; Figs 1–3 in weighted UniFrac (`_wunifrac`) and Bray-Curtis (`_bray`) versions | Yes, after 08–12 |
+| `14_Supplement_Soil_Rule.R` | Paired vs any-soil comparison across the four distances (`14_soil_rule_comparison.{csv,md}`); exploratory low-vs-smooth table | Yes, after the `--soil_rule=any` runs |
 
 `R/functions.R` holds the shared code (compartment derivation, isolate-block PERMANOVA, partition helpers, metadata helper, figure theme). `R/archive/` holds pre-rebuild scripts and the 2026-10-15/16 sandbox analyses for the record; do not run them.
 
 ## Data and output locations
 
-- Inputs (do not modify): `data/physeq_objects/16S_V3V4_physeq_object_{genus,species}.RDS`, `data/metadata/sporosphere_metadata.csv`, `data/FinalTree_Oct2023.tre`, `output/QC_Stats.RDS`, `output/lost_samples_metadata.RDS`.
+- Inputs (do not modify): `data/physeq_objects/16S_V3V4_physeq_object_{genus,species}.RDS`, `data/metadata/sporosphere_metadata.csv`, `data/FinalTree_Oct2023.tre`, `data/phylogeny/bacterial_ASV_tree.{nwk,rds}` (exported 2026-11-03 from the archived R/06 object; exact round-trip checked), `output/QC_Stats.RDS`, `output/lost_samples_metadata.RDS`.
 - Rebuilt objects: `data/physeq/` (`spore_pools.RDS`, `bulk_soil.RDS`, `neon_soil.RDS`, `compartments/{episporic,endosporic,combined}.RDS`), `data/phylogeny/AMF_study_species_tree.{rds,nwk}`.
-- Statistics: `output/stats/NN_*.csv` (NN = producing script). Figures: `output/figs/`.
+- Statistics: `output/stats/NN_*.csv` (NN = producing script); tables carry a `distance` column. Supplementary any-soil runs: `data/physeq/compartments/supplement/any_soil/`, `output/stats/supplement/any_soil/`; R/14 outputs in `output/stats/supplement/`. Figures: `output/figs/`.
 - Archived pre-rebuild material: `data/archive/`, `output/archive_pre-rebuild/`.
 - Files that exist on `main` are never overwritten in place; new outputs go to new paths.
 
@@ -69,7 +77,7 @@ The bulk soils are used as they are. They do not resemble their own spores (see 
 
 ## Figures
 
-ggplot2, `theme_pub()` (theme_bw; 14 pt bold axis titles; 12 pt bold axis text), the earthtone palette `pal$pal.earthtones` where it fits (`scale_color_earth()`, `scale_fill_earth()`). Each figure is one self-contained block in `R/13_Figures.R` (data prep, plot object, `ggsave`) so any figure can be edited alone.
+ggplot2, `theme_pub()` (theme_bw; 14 pt bold axis titles; 12 pt bold axis text), the earthtone palette `pal$pal.earthtones` where it fits (`scale_color_earth()`, `scale_fill_earth()`). Each figure is one self-contained block in `R/13_Figures.R` (data prep, plot object, `ggsave`) so any figure can be edited alone. Distance-based figures are drawn for weighted UniFrac (main text) and Bray-Curtis (for colleagues and possibly the Supplement), with the distance named in a caption.
 
 ## Working rules for agents
 
