@@ -1,0 +1,725 @@
+genus_label,Phylum,Class,Order,Family,genus_assigned,n_asvs
+Abditibacterium,Abditibacteriota,Abditibacteriia,Abditibacteriales,Abditibacteriaceae,TRUE,2
+Acetobacteraceae (family),Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,FALSE,160
+Achromobacter,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Alcaligenaceae,TRUE,1
+Acidibacter,Pseudomonadota,Gammaproteobacteria,Gammaproteobacteria Incertae Sedis,Unknown Family,TRUE,180
+Acidicaldus,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,TRUE,12
+Acidicapsa,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),TRUE,11
+Acidiferrimicrobium,Actinomycetota,Acidimicrobiia,Acidimicrobiales,Acidimicrobiaceae,TRUE,195
+Acidimicrobiaceae (family),Actinomycetota,Acidimicrobiia,Acidimicrobiales,Acidimicrobiaceae,FALSE,210
+Acidiphilium,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,TRUE,7
+Acidisoma,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,TRUE,13
+Acidisphaera,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,TRUE,7
+Acidocella,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,TRUE,18
+Acidothermus,Actinomycetota,Actinobacteria,Frankiales,Acidothermaceae,TRUE,453
+Acidovorax,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,2
+Acinetobacter,Pseudomonadota,Gammaproteobacteria,Pseudomonadales,Moraxellaceae,TRUE,4
+Acrocarpospora,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,TRUE,1
+Actinoallomurus,Actinomycetota,Actinobacteria,Streptosporangiales,Thermomonosporaceae,TRUE,20
+Actinocorallia,Actinomycetota,Actinobacteria,Streptosporangiales,Thermomonosporaceae,TRUE,3
+Actinocrinis,Actinomycetota,Actinobacteria,Catenulisporales,Actinospicaceae,TRUE,5
+Actinomadura,Actinomycetota,Actinobacteria,Streptosporangiales,Thermomonosporaceae,TRUE,22
+Actinomyces,Actinomycetota,Actinobacteria,Actinomycetales,Actinomycetaceae,TRUE,1
+Actinomycetospora,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,TRUE,5
+Actinophytocola,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,TRUE,7
+Actinoplanes,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,TRUE,13
+Actinospica,Actinomycetota,Actinobacteria,Catenulisporales,Actinospicaceae,TRUE,8
+Actinospicaceae (family),Actinomycetota,Actinobacteria,Catenulisporales,Actinospicaceae,FALSE,8
+Adhaeribacter,Bacteroidota,Bacteroidia,Cytophagales,Hymenobacteraceae,TRUE,1
+Adlercreutzia,Actinomycetota,Coriobacteriia,Coriobacteriales,Eggerthellaceae,TRUE,2
+Aeromicrobium,Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae,TRUE,8
+Afipia,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,TRUE,8
+Agathobaculum,Bacillota,Clostridia,Oscillospirales,Butyricicoccaceae,TRUE,1
+Aggregatilineaceae (family),Chloroflexota,Anaerolineae,Aggregatilineales,Aggregatilineaceae,FALSE,13
+Aggregatilineales A4b (family),Chloroflexota,Anaerolineae,Aggregatilineales,A4b,FALSE,22
+Agrobacterium,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,TRUE,2
+Agromyces,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,TRUE,3
+Alicyclobacillus,Bacillota,Bacilli,Alicyclobacillales,Alicyclobacillaceae,TRUE,7
+Aliidongia,Pseudomonadota,Alphaproteobacteria,Elsterales,Elsteraceae,TRUE,2
+Alistipes,Bacteroidota,Bacteroidia,Bacteroidales,Rikenellaceae,TRUE,1
+Aliterella,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Chroococcidiopsaceae,TRUE,1
+Alloiococcus,Bacillota,Bacilli,Lactobacillales,Carnobacteriaceae,TRUE,1
+Allorhizobium,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,TRUE,1
+Allorhizocola,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,TRUE,3
+Alsobacter,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales Incertae Sedis,TRUE,1
+Altererythrobacter,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,TRUE,1
+Altericroceibacterium,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,TRUE,1
+Aminobacter,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,TRUE,1
+Ammoniphilus,Bacillota,Bacilli,Paenibacillales,Paenibacillaceae,TRUE,10
+Amnibacterium,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,TRUE,2
+Amycolatopsis,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,TRUE,10
+Anaerobacterium,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,TRUE,2
+Anaerococcus,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Family XI,TRUE,1
+Anaerolinea,Chloroflexota,Anaerolineae,Anaerolineales,Anaerolineaceae,TRUE,1
+Anaerolineaceae (family),Chloroflexota,Anaerolineae,Anaerolineales,Anaerolineaceae,FALSE,6
+Anaerolineaceae UTCFX1,Chloroflexota,Anaerolineae,Anaerolineales,Anaerolineaceae,FALSE,2
+Anaeromyxobacter,Myxococcota,Myxococcia,Myxococcales,Anaeromyxobacteraceae,TRUE,32
+Anaerospora,Bacillota,Negativicutes,Veillonellales-Selenomonadales,Sporomusaceae,TRUE,1
+Anaerostipes,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,TRUE,1
+Ancylobacter,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,TRUE,1
+Angustibacter,Actinomycetota,Actinobacteria,Kineosporiales,Kineosporiaceae,TRUE,3
+Anoxybacillus,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,2
+Apilactobacillus,Bacillota,Bacilli,Lactobacillales,Lactobacillaceae,TRUE,2
+Aquabacterium,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,5
+Aquicella,Pseudomonadota,Gammaproteobacteria,Rickettsiellales,Rickettsiellaceae,TRUE,24
+Aquihabitans,Actinomycetota,Acidimicrobiia,Microtrichales,Iamiaceae,TRUE,10
+Aquisphaera,Planctomycetota,Planctomycetes,Isosphaerales,Isosphaeraceae,TRUE,90
+Archangium,Myxococcota,Myxococcia,Myxococcales,Myxococcaceae,TRUE,4
+Arcticibacter,Bacteroidota,Bacteroidia,Sphingobacteriales,Sphingobacteriaceae,TRUE,2
+Arenimicrobium,Acidobacteriota,Blastocatellia,Pyrinomonadales,Pyrinomonadaceae,TRUE,8
+Arenimonas,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae,TRUE,10
+Aridibacter,Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae,TRUE,1
+Arthrobacter,Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae,TRUE,3
+Asanoa,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,TRUE,3
+Asticcacaulis,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,TRUE,6
+Aureimonas,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,TRUE,4
+Azohydromonas,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,1
+Azospirillaceae (family),Pseudomonadota,Alphaproteobacteria,Azospirillales,Azospirillaceae,FALSE,5
+Azospirillum,Pseudomonadota,Alphaproteobacteria,Azospirillales,Azospirillaceae,TRUE,2
+Babeliaceae (family),Dependentiae,Babeliae,Babeliales,Babeliaceae,FALSE,5
+Bacillaceae (family),Bacillota,Bacilli,Bacillales,Bacillaceae,FALSE,35
+Bacillus,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,6
+Baekduia,Actinomycetota,Thermoleophilia,Solirubrobacterales,Solirubrobacteraceae,TRUE,29
+Bauldia,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales Incertae Sedis,TRUE,26
+Bdellovibrio,Bdellovibrionota,Bdellovibrionia,Bdellovibrionales,Pseudobdellovibrionaceae,TRUE,3
+Beijerinckiaceae (family),Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,FALSE,42
+Beijerinckiaceae 28-YEA-48,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,FALSE,1
+Beijerinckiaceae FFCH5858,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,FALSE,2
+Belnapia,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,TRUE,1
+Bifidobacterium,Actinomycetota,Actinobacteria,Bifidobacteriales,Bifidobacteriaceae,TRUE,2
+Blastocatella,Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae,TRUE,4
+Blastocatellaceae (family),Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae,FALSE,6
+Blastocatellaceae JGI 0001001-H03,Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae,FALSE,1
+Blastococcus,Actinomycetota,Actinobacteria,Frankiales,Geodermatophilaceae,TRUE,26
+Bordetella,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Alcaligenaceae,TRUE,2
+Bosea,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,TRUE,8
+Brachybacterium,Actinomycetota,Actinobacteria,Micrococcales,Dermabacteraceae,TRUE,1
+Bradyrhizobium,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,TRUE,18
+Brevibacillus,Bacillota,Bacilli,Brevibacillales,Brevibacillaceae,TRUE,11
+Brevibacterium,Actinomycetota,Actinobacteria,Micrococcales,Brevibacteriaceae,TRUE,1
+Brevifollis,Verrucomicrobiota,Verrucomicrobiia,Verrucomicrobiales,Verrucomicrobiaceae,TRUE,1
+Brevitalea,Acidobacteriota,Blastocatellia,Pyrinomonadales,Pyrinomonadaceae,TRUE,1
+Brevundimonas,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,TRUE,11
+Brucella,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,TRUE,1
+Bryobacter,Acidobacteriota,Acidobacteriae,Bryobacterales,Bryobacteraceae,TRUE,265
+Bryobacteraceae (family),Acidobacteriota,Acidobacteriae,Bryobacterales,Bryobacteraceae,FALSE,1
+Bryocella,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),TRUE,7
+Burkholderia-Caballeronia-Paraburkholderia,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae,TRUE,124
+Burkholderiaceae (family),Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae,FALSE,3
+Burkholderiales A21b (family),Pseudomonadota,Gammaproteobacteria,Burkholderiales,A21b,FALSE,35
+Burkholderiales B1-7BS (family),Pseudomonadota,Gammaproteobacteria,Burkholderiales,B1-7BS,FALSE,5
+Burkholderiales SC-I-84 (family),Pseudomonadota,Gammaproteobacteria,Burkholderiales,SC-I-84,FALSE,11
+Burkholderiales TRA3-20 (family),Pseudomonadota,Gammaproteobacteria,Burkholderiales,TRA3-20,FALSE,24
+Caenimonas,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,1
+Caldilineaceae (family),Chloroflexota,Anaerolineae,Caldilineales,Caldilineaceae,FALSE,12
+Caldimonas,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,2
+Caldovatus,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,TRUE,4
+Caloramatoraceae (family),Bacillota,Clostridia,Clostridiales,Caloramatoraceae,FALSE,1
+Candidatus Alysiosphaera,Pseudomonadota,Alphaproteobacteria,Tistrellales,Geminicoccaceae,TRUE,6
+Candidatus Berkiella,Pseudomonadota,Gammaproteobacteria,Gammaproteobacteria Incertae Sedis,Unknown Family,TRUE,2
+Candidatus Captivus,Pseudomonadota,Alphaproteobacteria,Paracaedibacterales,Paracaedibacteraceae,TRUE,2
+Candidatus Glomeribacter,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae,TRUE,9
+Candidatus Jidaibacter,Pseudomonadota,Alphaproteobacteria,Rickettsiales,Midichloriaceae,TRUE,1
+Candidatus Koribacter,Acidobacteriota,Acidobacteriae,Terriglobales,Koribacteraceae,TRUE,37
+Candidatus Megaira,Pseudomonadota,Alphaproteobacteria,Rickettsiales,Rickettsiaceae,TRUE,1
+Candidatus Nitrosoarchaeum,SAR324 clade(Marine group B),Incertae Sedis,Incertae Sedis,Incertae Sedis,TRUE,5
+Candidatus Nitrosocosmicus,Thermoproteota,Nitrososphaeria,Nitrososphaerales,Nitrososphaeraceae,TRUE,3
+Candidatus Nitrososphaera,Thermoproteota,Nitrososphaeria,Nitrososphaerales,Nitrososphaeraceae,TRUE,11
+Candidatus Nitrosotalea,Thermoproteota,Nitrososphaeria,Nitrosotaleales,Nitrosotaleaceae,TRUE,2
+Candidatus Nostocoida,Planctomycetota,Planctomycetes,Isosphaerales,Isosphaeraceae,TRUE,1
+Candidatus Nucleicultrix,Pseudomonadota,Alphaproteobacteria,Caedibacterales,Caedibacteraceae,TRUE,1
+Candidatus Obscuribacter,Cyanobacteriota,Vampirivibrionia,Obscuribacterales,Obscuribacteraceae,TRUE,1
+Candidatus Omnitrophus,Verrucomicrobiota,Omnitrophia,Omnitrophales,Omnitrophaceae,TRUE,1
+Candidatus Ovatusbacter,Pseudomonadota,Gammaproteobacteria,Gammaproteobacteria Incertae Sedis,Unknown Family,TRUE,11
+Candidatus Paracaedibacter,Pseudomonadota,Alphaproteobacteria,Paracaedibacterales,Paracaedibacteraceae,TRUE,2
+Candidatus Protochlamydia,Chlamydiota,Chlamydiia,Chlamydiales,Parachlamydiaceae,TRUE,20
+Candidatus Solibacter,Acidobacteriota,Acidobacteriae,Solibacterales,Solibacteraceae,TRUE,249
+Candidatus Udaeobacter,Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,Chthoniobacteraceae,TRUE,198
+Candidatus Xiphinematobacter,Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,Xiphinematobacteraceae,TRUE,96
+Capnocytophaga,Bacteroidota,Bacteroidia,Flavobacteriales,Flavobacteriaceae,TRUE,1
+Caryophanon,Bacillota,Bacilli,Bacillales,Planococcaceae,TRUE,1
+Catellatospora,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,TRUE,2
+Catenulispora,Actinomycetota,Actinobacteria,Catenulisporales,Catenulisporaceae,TRUE,13
+Caulobacter,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,TRUE,10
+Caulobacteraceae (family),Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,FALSE,71
+Caulobacteraceae PMMR1,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,FALSE,1
+Cellulomonas,Actinomycetota,Actinobacteria,Micrococcales,Cellulomonadaceae,TRUE,4
+Cellvibrio,Pseudomonadota,Gammaproteobacteria,Pseudomonadales,Cellvibrionaceae,TRUE,2
+Cephaloticoccus,Verrucomicrobiota,Verrucomicrobiia,Opitutales,Opitutaceae,TRUE,1
+Chitinimonas,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Chitinimonadaceae,TRUE,1
+Chitinophaga,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,TRUE,4
+Chitinophagaceae (family),Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,FALSE,19
+Chitinophagales 37-13 (family),Bacteroidota,Bacteroidia,Chitinophagales,37-13,FALSE,5
+Chlamydiaceae (family),Chlamydiota,Chlamydiia,Chlamydiales,Chlamydiaceae,FALSE,3
+Chlamydiales cvE6 (family),Chlamydiota,Chlamydiia,Chlamydiales,cvE6,FALSE,14
+Chloroflexaceae FFCH7168,Chloroflexota,Chloroflexia,Chloroflexales,Chloroflexaceae,FALSE,8
+Christensenellaceae (family),Bacillota,Clostridia,Christensenellales,Christensenellaceae,FALSE,1
+Chromobacteriaceae (family),Pseudomonadota,Gammaproteobacteria,Burkholderiales,Chromobacteriaceae,FALSE,3
+Chromobacterium,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Chromobacteriaceae,TRUE,1
+Chroococcidiopsaceae (family),Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Chroococcidiopsaceae,FALSE,3
+Chryseobacterium,Bacteroidota,Bacteroidia,Flavobacteriales,Weeksellaceae,TRUE,7
+Chryseolinea,Bacteroidota,Bacteroidia,Cytophagales,Microscillaceae,TRUE,2
+Chryseotalea,Bacteroidota,Bacteroidia,Cytophagales,Microscillaceae,TRUE,19
+Chthoniobacter,Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,Chthoniobacteraceae,TRUE,27
+Chthoniobacteraceae (family),Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,Chthoniobacteraceae,FALSE,7
+Chthoniobacteraceae LD29,Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,Chthoniobacteraceae,FALSE,4
+Chthoniobacterales 01D2Z36 (family),Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,01D2Z36,FALSE,1
+Chungangia,Bacillota,Bacilli,Bacillales,Planococcaceae,TRUE,1
+Clostridium,Bacillota,Clostridia,Clostridiales,Clostridiaceae,TRUE,14
+Cnuella,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,TRUE,1
+Cohnella,Bacillota,Bacilli,Paenibacillales,Paenibacillaceae,TRUE,28
+Coleofasciculaceae Microcoleus SAG 1449-1a,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Coleofasciculaceae,FALSE,1
+Comamonadaceae (family),Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,FALSE,70
+Comamonas,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,1
+Conexibacter,Actinomycetota,Thermoleophilia,Solirubrobacterales,Solirubrobacteraceae,TRUE,209
+Corynebacterium,Actinomycetota,Actinobacteria,Mycobacteriales,Corynebacteriaceae,TRUE,16
+Coxiella,Pseudomonadota,Gammaproteobacteria,Coxiellales,Coxiellaceae,TRUE,20
+Craurococcus,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,TRUE,1
+Crenobacter,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Chromobacteriaceae,TRUE,1
+Croceibacterium,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,TRUE,6
+Crossiella,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,TRUE,21
+Cryptosporangium,Actinomycetota,Actinobacteria,Frankiales,Cryptosporangiaceae,TRUE,2
+Culicoidibacter,Bacillota,Bacilli,Erysipelotrichales,Erysipelotrichaceae,TRUE,1
+Cupriavidus,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae,TRUE,4
+Curtobacterium,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,TRUE,4
+Cutibacterium,Actinomycetota,Actinobacteria,Propionibacteriales,Propionibacteriaceae,TRUE,2
+Cytophaga,Bacteroidota,Bacteroidia,Cytophagales,Cytophagaceae,TRUE,4
+Dactylosporangium,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,TRUE,7
+Dankookia,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,TRUE,2
+Deinococcus,Deinococcota,Deinococci,Deinococcales,Deinococcaceae,TRUE,1
+Delftia,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,2
+Demequina,Actinomycetota,Actinobacteria,Micrococcales,Demequinaceae,TRUE,1
+Dermacoccus,Actinomycetota,Actinobacteria,Micrococcales,Dermacoccaceae,TRUE,3
+Desertimonas,Actinomycetota,Acidimicrobiia,Microtrichales,Ilumatobacteraceae,TRUE,9
+Desulfosporosinus,Bacillota,Desulfitobacteriia,Desulfitobacteriales,Desulfitobacteriaceae,TRUE,1
+Desulfotomaculum,Bacillota,Desulfotomaculia,Desulfotomaculales,Desulfotomaculaceae,TRUE,3
+Desulfovibrio,Thermodesulfobacteriota,Desulfovibrionia,Desulfovibrionales,Desulfovibrionaceae,TRUE,1
+Devosia,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Devosiaceae,TRUE,16
+Devosiaceae (family),Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Devosiaceae,FALSE,13
+Dictyobacter,Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,TRUE,4
+Dinghuibacter,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,TRUE,4
+Dokdonella,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Rhodanobacteraceae,TRUE,3
+Domibacillus,Bacillota,Bacilli,Bacillales,Planococcaceae,TRUE,3
+Dongia,Pseudomonadota,Alphaproteobacteria,Dongiales,Dongiaceae,TRUE,22
+Duffyella,Pseudomonadota,Gammaproteobacteria,Enterobacterales,Erwiniaceae,TRUE,2
+Duganella,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Oxalobacteraceae,TRUE,1
+Dyadobacter,Bacteroidota,Bacteroidia,Cytophagales,Spirosomataceae,TRUE,5
+Dyella,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Rhodanobacteraceae,TRUE,13
+Ectobacillus,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,3
+Edaphobacter,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),TRUE,15
+Effusibacillus,Bacillota,Bacilli,Alicyclobacillales,Alicyclobacillaceae,TRUE,12
+Eggerthellaceae (family),Actinomycetota,Coriobacteriia,Coriobacteriales,Eggerthellaceae,FALSE,1
+Elsteraceae (family),Pseudomonadota,Alphaproteobacteria,Elsterales,Elsteraceae,FALSE,20
+Elsterales URHD0088 (family),Pseudomonadota,Alphaproteobacteria,Elsterales,URHD0088,FALSE,32
+Emticicia,Bacteroidota,Bacteroidia,Cytophagales,Spirosomataceae,TRUE,5
+Endobacter,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,TRUE,12
+Endobacterium,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,TRUE,3
+Enhydrobacter,Pseudomonadota,Gammaproteobacteria,Pseudomonadales,Moraxellaceae,TRUE,4
+Enterobacillus,Pseudomonadota,Gammaproteobacteria,Enterobacterales,Enterobacteriaceae,TRUE,1
+Enterobacteriaceae (family),Pseudomonadota,Gammaproteobacteria,Enterobacterales,Enterobacteriaceae,FALSE,4
+Enterococcus,Bacillota,Bacilli,Lactobacillales,Enterococcaceae,TRUE,7
+Enterovirga,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,TRUE,2
+Entotheonellaceae (family),Entotheonellaeota,Entotheonellia,Entotheonellales,Entotheonellaceae,FALSE,3
+Erwinia,Pseudomonadota,Gammaproteobacteria,Enterobacterales,Erwiniaceae,TRUE,1
+Erwiniaceae (family),Pseudomonadota,Gammaproteobacteria,Enterobacterales,Erwiniaceae,FALSE,4
+Euzebyaceae (family),Actinomycetota,Actinobacteria,Euzebyales,Euzebyaceae,FALSE,2
+Exiguobacterium,Bacillota,Bacilli,Exiguobacterales,Exiguobacteraceae,TRUE,1
+Ferdinandcohnia,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,1
+Ferrovibrio,Pseudomonadota,Alphaproteobacteria,Ferrovibrionales,Ferrovibrionaceae,TRUE,2
+Fibrobacteraceae (family),Fibrobacterota,Fibrobacteria,Fibrobacterales,Fibrobacteraceae,FALSE,3
+Fibrobacteraceae possible genus 04,Fibrobacterota,Fibrobacteria,Fibrobacterales,Fibrobacteraceae,FALSE,50
+Fictibacillus,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,1
+Fimbriiglobus,Planctomycetota,Planctomycetes,Gemmatales,Gemmataceae,TRUE,16
+Fimbriimonadaceae (family),Armatimonadota,Fimbriimonadia,Fimbriimonadales,Fimbriimonadaceae,FALSE,10
+Fimbriimonas,Armatimonadota,Fimbriimonadia,Fimbriimonadales,Fimbriimonadaceae,TRUE,1
+Flavimaricola,Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,TRUE,1
+Flavisolibacter,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,TRUE,6
+Flavitalea,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,TRUE,1
+Flavobacteriales NS9 marine group (family),Bacteroidota,Bacteroidia,Flavobacteriales,NS9 marine group,FALSE,2
+Flavobacterium,Bacteroidota,Bacteroidia,Flavobacteriales,Flavobacteriaceae,TRUE,10
+Flexibacter,Bacteroidota,Bacteroidia,Cytophagales,Microscillaceae,TRUE,2
+Fluviicola,Bacteroidota,Bacteroidia,Flavobacteriales,Crocinitomicaceae,TRUE,4
+Fodinicurvataceae (family),Pseudomonadota,Alphaproteobacteria,Kiloniellales,Fodinicurvataceae,FALSE,2
+Fonticella,Bacillota,Clostridia,Clostridiales,Caloramatoraceae,TRUE,1
+Frankia,Actinomycetota,Actinobacteria,Frankiales,Frankiaceae,TRUE,4
+Frigoribacterium,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,TRUE,1
+Frondihabitans,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,TRUE,2
+Fuscovulum,Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,TRUE,6
+Gaiella,Actinomycetota,Thermoleophilia,Gaiellales,Gaiellaceae,TRUE,108
+Galbitalea,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,TRUE,2
+Geminicoccaceae (family),Pseudomonadota,Alphaproteobacteria,Tistrellales,Geminicoccaceae,FALSE,11
+Gemmata,Planctomycetota,Planctomycetes,Gemmatales,Gemmataceae,TRUE,34
+Gemmataceae (family),Planctomycetota,Planctomycetes,Gemmatales,Gemmataceae,FALSE,357
+Gemmatimonadaceae (family),Gemmatimonadota,Gemmatimonadia,Gemmatimonadales,Gemmatimonadaceae,FALSE,201
+Gemmatimonas,Gemmatimonadota,Gemmatimonadia,Gemmatimonadales,Gemmatimonadaceae,TRUE,44
+Gemmatirosa,Gemmatimonadota,Gemmatimonadia,Gemmatimonadales,Gemmatimonadaceae,TRUE,1
+Geobacteraceae (family),Thermodesulfobacteriota,Desulfuromonadia,Geobacterales,Geobacteraceae,FALSE,3
+Geodermatophilaceae (family),Actinomycetota,Actinobacteria,Frankiales,Geodermatophilaceae,FALSE,15
+Geodermatophilus,Actinomycetota,Actinobacteria,Frankiales,Geodermatophilaceae,TRUE,37
+Geomonas,Thermodesulfobacteriota,Desulfuromonadia,Geobacterales,Geobacteraceae,TRUE,1
+Georgenia,Actinomycetota,Actinobacteria,Micrococcales,Bogoriellaceae,TRUE,2
+Geothermomicrobium,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,TRUE,2
+Gimesiaceae (family),Planctomycetota,Planctomycetes,Planctomycetales,Gimesiaceae,FALSE,23
+Glutamicibacter,Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae,TRUE,1
+Gorillibacterium,Bacillota,Bacilli,Paenibacillales,Paenibacillaceae,TRUE,4
+Gottfriedia,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,5
+Granulicatella,Bacillota,Bacilli,Lactobacillales,Carnobacteriaceae,TRUE,1
+Granulicella,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),TRUE,75
+Haemophilus,Pseudomonadota,Gammaproteobacteria,Enterobacterales,Pasteurellaceae,TRUE,6
+Haliangiaceae (family),Myxococcota,Polyangiia,Haliangiales,Haliangiaceae,FALSE,129
+Hamadaea,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,TRUE,2
+Hassallia,Bacteroidota,Bacteroidia,Cytophagales,Microscillaceae,TRUE,3
+Herbiconiux,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,TRUE,1
+Herpetosiphon,Chloroflexota,Chloroflexia,Chloroflexales,Herpetosiphonaceae,TRUE,3
+Heyndrickxia,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,1
+Hirschia,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Hyphomonadaceae,TRUE,3
+Holosporaceae (family),Pseudomonadota,Alphaproteobacteria,Holosporales,Holosporaceae,FALSE,6
+Hydrogenedensaceae (family),Hydrogenedentes,Hydrogenedentia,Hydrogenedentiales,Hydrogenedensaceae,FALSE,4
+Hydrogenophaga,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,1
+Hymenobacter,Bacteroidota,Bacteroidia,Cytophagales,Hymenobacteraceae,TRUE,9
+Hypericibacter,Pseudomonadota,Alphaproteobacteria,Incertae Sedis,Incertae Sedis,TRUE,28
+Hyphomicrobiaceae (family),Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiaceae,FALSE,11
+Hyphomicrobiales A0839 (family),Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,A0839,FALSE,6
+Hyphomicrobiales Amb-16S-1323 (family),Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Amb-16S-1323,FALSE,4
+Hyphomicrobiales Incertae Sedis (family),Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales Incertae Sedis,FALSE,9
+Hyphomicrobiales KF-JG30-B3 (family),Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,KF-JG30-B3,FALSE,13
+Hyphomicrobium,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiaceae,TRUE,19
+Hyphomonadaceae SWB02,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Hyphomonadaceae,FALSE,2
+Iamia,Actinomycetota,Acidimicrobiia,Microtrichales,Iamiaceae,TRUE,6
+Ideonella,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,4
+Ilumatobacter,Actinomycetota,Acidimicrobiia,Microtrichales,Ilumatobacteraceae,TRUE,3
+Ilumatobacteraceae (family),Actinomycetota,Acidimicrobiia,Microtrichales,Ilumatobacteraceae,FALSE,12
+Ilumatobacteraceae CL500-29 marine group,Actinomycetota,Acidimicrobiia,Microtrichales,Ilumatobacteraceae,FALSE,13
+Incertae Sedis CSP1-2,Dadabacteria,Dadabacteriia,Dadabacteriales,Incertae Sedis,FALSE,2
+Incertae Sedis UBA12409,Dependentiae,Babeliae,Babeliales,Incertae Sedis,FALSE,1
+Incertae Sedis WY65,Acidobacteriota,Acidobacteriae,Elev-16S-1166,Incertae Sedis,FALSE,4
+Inquilinus,Pseudomonadota,Alphaproteobacteria,Azospirillales,Inquilinaceae,TRUE,10
+Intestinimonas,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,TRUE,2
+Intrasporangiaceae (family),Actinomycetota,Actinobacteria,Micrococcales,Intrasporangiaceae,FALSE,1
+Isosphaeraceae (family),Planctomycetota,Planctomycetes,Isosphaerales,Isosphaeraceae,FALSE,57
+Jatrophihabitans,Actinomycetota,Actinobacteria,Frankiales,Frankiaceae,TRUE,38
+Kaistia,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Kaistiaceae,TRUE,2
+Kallotenuales AKIW781 (family),Chloroflexota,Chloroflexia,Kallotenuales,AKIW781,FALSE,9
+Kibdelosporangium,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,TRUE,4
+Kineococcus,Actinomycetota,Actinobacteria,Kineosporiales,Kineosporiaceae,TRUE,4
+Kineosporia,Actinomycetota,Actinobacteria,Kineosporiales,Kineosporiaceae,TRUE,13
+Kineosporiaceae (family),Actinomycetota,Actinobacteria,Kineosporiales,Kineosporiaceae,FALSE,7
+Kitasatospora,Actinomycetota,Actinobacteria,Kitasatosporales,Streptomycetaceae,TRUE,4
+Klenkia,Actinomycetota,Actinobacteria,Frankiales,Geodermatophilaceae,TRUE,1
+Knoellia,Actinomycetota,Actinobacteria,Micrococcales,Intrasporangiaceae,TRUE,2
+Kocuria,Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae,TRUE,1
+Kofleria,Myxococcota,Polyangiia,Haliangiales,Haliangiaceae,TRUE,1
+Kosakonia,Pseudomonadota,Gammaproteobacteria,Enterobacterales,Enterobacteriaceae,TRUE,1
+Krasilnikovia,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,TRUE,7
+Kribbella,Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae,TRUE,13
+Ktedonobacter,Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,TRUE,3
+Ktedonobacteraceae (family),Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,FALSE,85
+Ktedonobacteraceae 1921-2,Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,FALSE,9
+Ktedonobacteraceae 1921-3,Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,FALSE,4
+Ktedonobacteraceae 1959-1,Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,FALSE,5
+Ktedonobacteraceae FCPS473,Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,FALSE,17
+Ktedonobacteraceae G12-WMSP1,Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,FALSE,3
+Ktedonobacteraceae HSB OF53-F07,Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,FALSE,53
+Ktedonobacteraceae JG30a-KF-32,Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,FALSE,6
+Ktedonobacterales JG30-KF-AS9 (family),Chloroflexota,Ktedonobacteria,Ktedonobacterales,JG30-KF-AS9,FALSE,40
+Kutzneria,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,TRUE,1
+Labrys,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Labraceae,TRUE,5
+Lachnoclostridium,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,TRUE,1
+Lachnospiraceae (family),Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,FALSE,11
+Lachnospiraceae Lachnospiraceae NK4A136 group,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,FALSE,7
+Lachnospiraceae Lachnospiraceae UCG-006,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,FALSE,1
+Lacibacter,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,TRUE,3
+Lactobacillus,Bacillota,Bacilli,Lactobacillales,Lactobacillaceae,TRUE,2
+Lactococcus,Bacillota,Bacilli,Lactobacillales,Streptococcaceae,TRUE,1
+Lapillicoccus,Actinomycetota,Actinobacteria,Micrococcales,Intrasporangiaceae,TRUE,2
+Larkinella,Bacteroidota,Bacteroidia,Cytophagales,Spirosomataceae,TRUE,2
+Lautropia,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae,TRUE,2
+Lawsonella,Actinomycetota,Actinobacteria,Mycobacteriales,Corynebacteriaceae,TRUE,2
+Lederbergia,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,4
+Legionella,Pseudomonadota,Gammaproteobacteria,Legionellales,Legionellaceae,TRUE,18
+Leifsonia,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,TRUE,3
+Lelliottia,Pseudomonadota,Gammaproteobacteria,Enterobacterales,Enterobacteriaceae,TRUE,1
+Lentzea,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,TRUE,3
+Leptospira,Spirochaetota,Leptospirae,Leptospirales,Leptospiraceae,TRUE,1
+Leptothrix,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,2
+Leucobacter,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,TRUE,8
+Lichenibacterium,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,TRUE,8
+Ligilactobacillus,Bacillota,Bacilli,Lactobacillales,Lactobacillaceae,TRUE,1
+Lihuaxuella,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,TRUE,1
+Listeria,Bacillota,Bacilli,Lactobacillales,Listeriaceae,TRUE,1
+Litchfieldia,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,2
+Litorilinea,Chloroflexota,Anaerolineae,Caldilineales,Caldilineaceae,TRUE,1
+Longimicrobiaceae (family),Gemmatimonadota,Longimicrobiia,Longimicrobiales,Longimicrobiaceae,FALSE,5
+Longimicrobiaceae YC-ZSS-LKJ147,Gemmatimonadota,Longimicrobiia,Longimicrobiales,Longimicrobiaceae,FALSE,7
+Longimycelium,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,TRUE,2
+Luedemannella,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,TRUE,10
+Luteibacter,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Rhodanobacteraceae,TRUE,1
+Luteimonas,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae,TRUE,1
+Luteitalea,Acidobacteriota,Vicinamibacteria,Vicinamibacterales,Vicinamibacteraceae,TRUE,5
+Luteolibacter,Verrucomicrobiota,Verrucomicrobiia,Verrucomicrobiales,Rubritaleaceae,TRUE,8
+Lysinibacillus,Bacillota,Bacilli,Bacillales,Planococcaceae,TRUE,7
+Lysobacter,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae,TRUE,7
+Lysobacteraceae (family),Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae,FALSE,8
+Magnetospiraceae (family),Pseudomonadota,Alphaproteobacteria,Rhodospirillales,Magnetospiraceae,FALSE,2
+Magnetospirillaceae (family),Pseudomonadota,Alphaproteobacteria,Rhodospirillales,Magnetospirillaceae,FALSE,6
+Magnetospirillum,Pseudomonadota,Alphaproteobacteria,Rhodospirillales,Magnetospirillaceae,TRUE,1
+Mammaliicoccus,Bacillota,Bacilli,Staphylococcales,Staphylococcaceae,TRUE,2
+Mangrovihabitans,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,TRUE,2
+Marinithermofilum,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,TRUE,1
+Marmoricola,Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae,TRUE,17
+Marvinbryantia,Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,TRUE,2
+Massilia,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Oxalobacteraceae,TRUE,54
+Melittangium,Myxococcota,Myxococcia,Myxococcales,Myxococcaceae,TRUE,1
+Mesobacillus,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,3
+Mesorhizobium,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,TRUE,13
+Metabacillus,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,4
+Methylacidiphilaceae (family),Verrucomicrobiota,Verrucomicrobiia,Methylacidiphilales,Methylacidiphilaceae,FALSE,7
+Methylibium,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,2
+Methylobacterium,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,TRUE,18
+Methylocapsa,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,TRUE,10
+Methylocella,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,TRUE,6
+Methylocystis,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,TRUE,1
+Methyloligellaceae (family),Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Methyloligellaceae,FALSE,22
+Methylophilaceae (family),Pseudomonadota,Gammaproteobacteria,Burkholderiales,Methylophilaceae,FALSE,2
+Methylophilaceae MM2,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Methylophilaceae,FALSE,2
+Methylorubrum,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,TRUE,1
+Methylovirgula,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,TRUE,13
+Microbacteriaceae (family),Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,FALSE,23
+Microbacterium,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,TRUE,4
+Microbispora,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,TRUE,2
+Microcella,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,TRUE,1
+Micrococcaceae (family),Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae,FALSE,5
+Micrococcus,Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae,TRUE,3
+Micromonospora,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,TRUE,7
+Micromonosporaceae (family),Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,FALSE,77
+Micropepsaceae (family),Pseudomonadota,Alphaproteobacteria,Micropepsales,Micropepsaceae,FALSE,78
+Microscillaceae (family),Bacteroidota,Bacteroidia,Cytophagales,Microscillaceae,FALSE,23
+Microtrichaceae (family),Actinomycetota,Acidimicrobiia,Microtrichales,Microtrichaceae,FALSE,3
+Microtrichaceae IMCC26207,Actinomycetota,Acidimicrobiia,Microtrichales,Microtrichaceae,FALSE,1
+Microvirga,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,TRUE,28
+Minicystis,Myxococcota,Polyangiia,Polyangiales,Polyangiaceae,TRUE,4
+Modestobacter,Actinomycetota,Actinobacteria,Frankiales,Geodermatophilaceae,TRUE,20
+Moraxella,Pseudomonadota,Gammaproteobacteria,Pseudomonadales,Moraxellaceae,TRUE,1
+Moraxellaceae (family),Pseudomonadota,Gammaproteobacteria,Pseudomonadales,Moraxellaceae,FALSE,1
+Motilibacter,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiales Incertae Sedis,TRUE,1
+Mucilaginibacter,Bacteroidota,Bacteroidia,Sphingobacteriales,Sphingobacteriaceae,TRUE,17
+Muribaculaceae (family),Bacteroidota,Bacteroidia,Bacteroidales,Muribaculaceae,FALSE,13
+Mycobacterium,Actinomycetota,Actinobacteria,Mycobacteriales,Mycobacteriaceae,TRUE,199
+Mycoplasmataceae (family),Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae,FALSE,19
+Mycoplasmataceae type III,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae,FALSE,48
+Myxococcaceae (family),Myxococcota,Myxococcia,Myxococcales,Myxococcaceae,FALSE,31
+Myxococcaceae KD3-10,Myxococcota,Myxococcia,Myxococcales,Myxococcaceae,FALSE,3
+Myxococcaceae P3OB-42,Myxococcota,Myxococcia,Myxococcales,Myxococcaceae,FALSE,15
+Myxococcales 27F-1492R (family),Myxococcota,Myxococcia,Myxococcales,27F-1492R,FALSE,2
+Myxococcus,Myxococcota,Myxococcia,Myxococcales,Myxococcaceae,TRUE,1
+Nakamurella,Actinomycetota,Actinobacteria,Frankiales,Nakamurellaceae,TRUE,10
+Nannocystis,Myxococcota,Polyangiia,Nannocystales,Nannocystaceae,TRUE,3
+Neisseriaceae (family),Pseudomonadota,Gammaproteobacteria,Burkholderiales,Neisseriaceae,FALSE,2
+Nemorincola,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,TRUE,7
+Neobacillus,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,35
+Neochlamydia,Chlamydiota,Chlamydiia,Chlamydiales,Parachlamydiaceae,TRUE,16
+Neorhizobium,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,TRUE,2
+Nevskia,Pseudomonadota,Gammaproteobacteria,Salinisphaerales,Nevskiaceae,TRUE,2
+Nevskiaceae (family),Pseudomonadota,Gammaproteobacteria,Salinisphaerales,Nevskiaceae,FALSE,4
+Niabella,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,TRUE,1
+Niallia,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,19
+Niastella,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,TRUE,10
+Nitrolancea,Chloroflexota,Chloroflexia,Thermomicrobiales,Thermomicrobiaceae,TRUE,1
+Nitrosococcaceae (family),Pseudomonadota,Gammaproteobacteria,Nitrosococcales,Nitrosococcaceae,FALSE,1
+Nitrosococcaceae SZB85,Pseudomonadota,Gammaproteobacteria,Nitrosococcales,Nitrosococcaceae,FALSE,1
+Nitrosococcaceae wb1-P19,Pseudomonadota,Gammaproteobacteria,Nitrosococcales,Nitrosococcaceae,FALSE,6
+Nitrosomonadaceae (family),Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae,FALSE,1
+Nitrosomonadaceae 966-1,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae,FALSE,1
+Nitrosomonadaceae Ellin6067,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae,FALSE,31
+Nitrosomonadaceae GOUTA6,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae,FALSE,8
+Nitrosomonadaceae IS-44,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae,FALSE,5
+Nitrosomonadaceae MND1,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae,FALSE,50
+Nitrosomonadaceae mle1-7,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae,FALSE,12
+Nitrosomonas,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae,TRUE,1
+Nitrososphaeraceae (family),Thermoproteota,Nitrososphaeria,Nitrososphaerales,Nitrososphaeraceae,FALSE,21
+Nitrosospira,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae,TRUE,1
+Nitrosotaleaceae (family),Thermoproteota,Nitrososphaeria,Nitrosotaleales,Nitrosotaleaceae,FALSE,11
+Nitrospira,Nitrospirota,Nitrospiria,Nitrospirales,Nitrospiraceae,TRUE,32
+Nocardia,Actinomycetota,Actinobacteria,Mycobacteriales,Nocardiaceae,TRUE,9
+Nocardioidaceae (family),Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae,FALSE,6
+Nocardioides,Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae,TRUE,74
+Nonomuraea,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,TRUE,3
+Nordella,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales Incertae Sedis,TRUE,18
+Nostocaceae Desmonostoc PCC-7422,Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Nostocaceae,FALSE,1
+Noviherbaspirillum,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Oxalobacteraceae,TRUE,15
+Novosphingobium,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,TRUE,23
+Obscuribacteraceae (family),Cyanobacteriota,Vampirivibrionia,Obscuribacterales,Obscuribacteraceae,FALSE,19
+Occallatibacter,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),TRUE,63
+Oceanicella,Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,TRUE,1
+Ohtaekwangia,Bacteroidota,Bacteroidia,Cytophagales,Microscillaceae,TRUE,8
+Oleiharenicola,Verrucomicrobiota,Verrucomicrobiia,Opitutales,Opitutaceae,TRUE,15
+Oligoflexaceae (family),Bdellovibrionota,Oligoflexia,Oligoflexales,Oligoflexaceae,FALSE,3
+Oligoflexus,Bdellovibrionota,Oligoflexia,Oligoflexales,Oligoflexaceae,TRUE,2
+Opitutaceae (family),Verrucomicrobiota,Verrucomicrobiia,Opitutales,Opitutaceae,FALSE,20
+Opitutaceae IMCC26134,Verrucomicrobiota,Verrucomicrobiia,Opitutales,Opitutaceae,FALSE,1
+Opitutus,Verrucomicrobiota,Verrucomicrobiia,Opitutales,Opitutaceae,TRUE,26
+Oryzihumus,Actinomycetota,Actinobacteria,Micrococcales,Intrasporangiaceae,TRUE,1
+Oscillospiraceae (family),Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,FALSE,3
+Oxalobacteraceae (family),Pseudomonadota,Gammaproteobacteria,Burkholderiales,Oxalobacteraceae,FALSE,23
+Oxalophagus,Bacillota,Bacilli,Paenibacillales,Paenibacillaceae,TRUE,1
+Paenarthrobacter,Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae,TRUE,5
+Paenibacillaceae (family),Bacillota,Bacilli,Paenibacillales,Paenibacillaceae,FALSE,11
+Paenibacillus,Bacillota,Bacilli,Paenibacillales,Paenibacillaceae,TRUE,99
+Paenisporosarcina,Bacillota,Bacilli,Bacillales,Planococcaceae,TRUE,2
+Pajaroellobacter,Myxococcota,Polyangiia,Polyangiales,Polyangiaceae,TRUE,18
+Paludibaculum,Acidobacteriota,Acidobacteriae,Bryobacterales,Bryobacteraceae,TRUE,1
+Paludisphaera,Planctomycetota,Planctomycetes,Isosphaerales,Isosphaeraceae,TRUE,6
+Panacagrimonas,Pseudomonadota,Gammaproteobacteria,Salinisphaerales,Nevskiaceae,TRUE,1
+Panacibacter,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,TRUE,1
+Pandoraea,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae,TRUE,2
+Pantoea,Pseudomonadota,Gammaproteobacteria,Enterobacterales,Erwiniaceae,TRUE,3
+Paracaedibacteraceae (family),Pseudomonadota,Alphaproteobacteria,Paracaedibacterales,Paracaedibacteraceae,FALSE,4
+Parachlamydiaceae (family),Chlamydiota,Chlamydiia,Chlamydiales,Parachlamydiaceae,FALSE,24
+Paraclostridium,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Peptostreptococcaceae,TRUE,1
+Paracoccaceae (family),Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,FALSE,3
+Paraconexibacter,Actinomycetota,Thermoleophilia,Solirubrobacterales,Solirubrobacteraceae,TRUE,14
+Parafilimonas,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,TRUE,2
+Parageobacillus,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,4
+Parasphingorhabdus,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,TRUE,1
+Parvibaculaceae (family),Pseudomonadota,Alphaproteobacteria,Parvibaculales,Parvibaculaceae,FALSE,1
+Parviterribacter,Actinomycetota,Thermoleophilia,Solirubrobacterales,Solirubrobacteraceae,TRUE,4
+Pasteuria,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,TRUE,2
+Pedobacter,Bacteroidota,Bacteroidia,Sphingobacteriales,Sphingobacteriaceae,TRUE,13
+Pedococcus-Phycicoccus,Actinomycetota,Actinobacteria,Micrococcales,Intrasporangiaceae,TRUE,1
+Pedomicrobium,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiaceae,TRUE,36
+Pedosphaera,Verrucomicrobiota,Verrucomicrobiia,Pedosphaerales,Pedosphaeraceae,TRUE,2
+Pedosphaeraceae (family),Verrucomicrobiota,Verrucomicrobiia,Pedosphaerales,Pedosphaeraceae,FALSE,87
+Pedosphaeraceae ADurb.Bin063-1,Verrucomicrobiota,Verrucomicrobiia,Pedosphaerales,Pedosphaeraceae,FALSE,13
+Pedosphaeraceae DEV008,Verrucomicrobiota,Verrucomicrobiia,Pedosphaerales,Pedosphaeraceae,FALSE,4
+Pedosphaeraceae Ellin516,Verrucomicrobiota,Verrucomicrobiia,Pedosphaerales,Pedosphaeraceae,FALSE,4
+Pedosphaeraceae Ellin517,Verrucomicrobiota,Verrucomicrobiia,Pedosphaerales,Pedosphaeraceae,FALSE,11
+Pedosphaeraceae RS25G,Verrucomicrobiota,Verrucomicrobiia,Pedosphaerales,Pedosphaeraceae,FALSE,1
+Pelotalea,Thermodesulfobacteriota,Desulfuromonadia,Geobacterales,Geobacteraceae,TRUE,1
+Peptococcus,Bacillota,Clostridia,Peptococcales,Peptococcaceae,TRUE,1
+Peptoniphilus,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Family XI,TRUE,1
+Peredibacter,Bdellovibrionota,Bacteriovoracia,Bacteriovoracales,Bacteriovoracaceae,TRUE,7
+Peribacillus,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,17
+Phaselicystis,Myxococcota,Polyangiia,Polyangiales,Phaselicystaceae,TRUE,2
+Phenylobacterium,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,TRUE,23
+Phreatobacter,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales Incertae Sedis,TRUE,5
+Phycisphaeraceae (family),Planctomycetota,Phycisphaerae,Phycisphaerales,Phycisphaeraceae,FALSE,6
+Phycisphaeraceae AKYG587,Planctomycetota,Phycisphaerae,Phycisphaerales,Phycisphaeraceae,FALSE,2
+Phycisphaeraceae SM1A02,Planctomycetota,Phycisphaerae,Phycisphaerales,Phycisphaeraceae,FALSE,7
+Phyllobacterium,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,TRUE,1
+Pirellula,Planctomycetota,Planctomycetes,Pirellulales,Pirellulaceae,TRUE,27
+Pirellulaceae (family),Planctomycetota,Planctomycetes,Pirellulales,Pirellulaceae,FALSE,63
+Pirellulaceae Pir4 lineage,Planctomycetota,Planctomycetes,Pirellulales,Pirellulaceae,FALSE,14
+Planctomicrobium,Planctomycetota,Planctomycetes,Planctomycetales,Rubinisphaeraceae,TRUE,1
+Planctopirus,Planctomycetota,Planctomycetes,Planctomycetales,Schlesneriaceae,TRUE,3
+Planococcaceae (family),Bacillota,Bacilli,Bacillales,Planococcaceae,FALSE,1
+Planococcus,Bacillota,Bacilli,Bacillales,Planococcaceae,TRUE,2
+Planosporangium,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,TRUE,3
+Planotetraspora,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,TRUE,3
+Plantactinospora,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,TRUE,1
+Pleomorphomonas,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Pleomorphomonadaceae,TRUE,1
+Polyangiaceae (family),Myxococcota,Polyangiia,Polyangiales,Polyangiaceae,FALSE,9
+Polyangiales BIrii41 (family),Myxococcota,Polyangiia,Polyangiales,BIrii41,FALSE,38
+Polyangium,Myxococcota,Polyangiia,Polyangiales,Polyangiaceae,TRUE,1
+Polycladomyces,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,TRUE,2
+Polycyclovorans,Pseudomonadota,Gammaproteobacteria,Salinisphaerales,Nevskiaceae,TRUE,3
+Polymorphobacter,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,TRUE,1
+Porphyromonas,Bacteroidota,Bacteroidia,Bacteroidales,Porphyromonadaceae,TRUE,1
+Priestia,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,6
+Promicromonospora,Actinomycetota,Actinobacteria,Micrococcales,Promicromonosporaceae,TRUE,4
+Propionibacteriaceae (family),Actinomycetota,Actinobacteria,Propionibacteriales,Propionibacteriaceae,FALSE,2
+Prosthecobacter,Verrucomicrobiota,Verrucomicrobiia,Verrucomicrobiales,Verrucomicrobiaceae,TRUE,2
+Prosthecomicrobium,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Pleomorphomonadaceae,TRUE,5
+Proteus,Pseudomonadota,Gammaproteobacteria,Enterobacterales,Morganellaceae,TRUE,2
+Pseudaminobacter,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,TRUE,5
+Pseudarthrobacter,Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae,TRUE,1
+Pseudobdellovibrio,Bdellovibrionota,Bdellovibrionia,Bdellovibrionales,Pseudobdellovibrionaceae,TRUE,1
+Pseudobdellovibrionaceae (family),Bdellovibrionota,Bdellovibrionia,Bdellovibrionales,Pseudobdellovibrionaceae,FALSE,32
+Pseudobdellovibrionaceae OM27 clade,Bdellovibrionota,Bdellovibrionia,Bdellovibrionales,Pseudobdellovibrionaceae,FALSE,22
+Pseudoduganella,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Oxalobacteraceae,TRUE,1
+Pseudokineococcus,Actinomycetota,Actinobacteria,Kineosporiales,Kineosporiaceae,TRUE,1
+Pseudolabrys,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,TRUE,26
+Pseudoleptotrichia,Fusobacteriota,Fusobacteriia,Fusobacteriales,Leptotrichiaceae,TRUE,1
+Pseudomonadales 211ds20 (family),Pseudomonadota,Gammaproteobacteria,Pseudomonadales,211ds20,FALSE,4
+Pseudomonadales KI89A clade (family),Pseudomonadota,Gammaproteobacteria,Pseudomonadales,KI89A clade,FALSE,1
+Pseudomonas,Pseudomonadota,Gammaproteobacteria,Pseudomonadales,Pseudomonadaceae,TRUE,19
+Pseudonocardia,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,TRUE,62
+Pseudonocardiaceae (family),Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,FALSE,10
+Pseudorhodoferax,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,1
+Pseudorhodoplanes,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,TRUE,10
+Pseudoxanthomonas,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae,TRUE,1
+Psychrobacillus,Bacillota,Bacilli,Bacillales,Planococcaceae,TRUE,6
+Psychroglaciecola,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,TRUE,7
+Puia,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,TRUE,39
+Pullulanibacillus,Bacillota,Bacilli,Bacillales,Sporolactobacillaceae,TRUE,1
+Puniceicoccaceae (family),Verrucomicrobiota,Verrucomicrobiia,Opitutales,Puniceicoccaceae,FALSE,1
+Pyrinomonadaceae (family),Acidobacteriota,Blastocatellia,Pyrinomonadales,Pyrinomonadaceae,FALSE,24
+Pyrinomonadaceae RB41,Acidobacteriota,Blastocatellia,Pyrinomonadales,Pyrinomonadaceae,FALSE,2
+Quadrisphaera,Actinomycetota,Actinobacteria,Kineosporiales,Kineosporiaceae,TRUE,1
+Ralstonia,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae,TRUE,3
+Ramlibacter,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,36
+Rathayibacter,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,TRUE,2
+Reyranella,Pseudomonadota,Alphaproteobacteria,Reyranellales,Reyranellaceae,TRUE,41
+Reyranellaceae (family),Pseudomonadota,Alphaproteobacteria,Reyranellales,Reyranellaceae,FALSE,7
+Rheinheimera,Pseudomonadota,Gammaproteobacteria,Enterobacterales,Alteromonadaceae,TRUE,1
+Rhizobacter,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,2
+Rhizobiaceae (family),Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,FALSE,27
+Rhizobium,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,TRUE,13
+Rhizorhabdus,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,TRUE,13
+Rhodanobacter,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Rhodanobacteraceae,TRUE,24
+Rhodanobacteraceae (family),Pseudomonadota,Gammaproteobacteria,Lysobacterales,Rhodanobacteraceae,FALSE,6
+Rhodoblastus,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,TRUE,3
+Rhodococcus,Actinomycetota,Actinobacteria,Mycobacteriales,Nocardiaceae,TRUE,5
+Rhodocyclaceae (family),Pseudomonadota,Gammaproteobacteria,Burkholderiales,Rhodocyclaceae,FALSE,4
+Rhodomicrobium,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhodomicrobiaceae,TRUE,15
+Rhodopila,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,TRUE,6
+Rhodoplanes,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,TRUE,34
+Rhodopseudomonas,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,TRUE,2
+Rhodospirillaceae (family),Pseudomonadota,Alphaproteobacteria,Rhodospirillales,Rhodospirillaceae,FALSE,16
+Rhodovastum,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,TRUE,9
+Rickettsia,Pseudomonadota,Alphaproteobacteria,Rickettsiales,Rickettsiaceae,TRUE,1
+Rickettsiales AB1 (family),Pseudomonadota,Alphaproteobacteria,Rickettsiales,AB1,FALSE,1
+Rickettsiales SM2D12 (family),Pseudomonadota,Alphaproteobacteria,Rickettsiales,SM2D12,FALSE,5
+Rickettsiella,Pseudomonadota,Gammaproteobacteria,Rickettsiellales,Rickettsiellaceae,TRUE,2
+Rickettsiellaceae (family),Pseudomonadota,Gammaproteobacteria,Rickettsiellales,Rickettsiellaceae,FALSE,29
+Risungbinella,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,TRUE,2
+Rokubacteriales WX65 (family),Methylomirabilota,Methylomirabilia,Rokubacteriales,WX65,FALSE,10
+Romboutsia,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Peptostreptococcaceae,TRUE,1
+Roseateles,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,7
+Roseiarcus,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,TRUE,79
+Roseicella,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,TRUE,2
+Roseiflexaceae (family),Chloroflexota,Chloroflexia,Chloroflexales,Roseiflexaceae,FALSE,34
+Roseimicrobium,Verrucomicrobiota,Verrucomicrobiia,Verrucomicrobiales,Verrucomicrobiaceae,TRUE,3
+Roseisolibacter,Gemmatimonadota,Gemmatimonadia,Gemmatimonadales,Gemmatimonadaceae,TRUE,6
+Roseomonas,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,TRUE,9
+Rouxiella,Pseudomonadota,Gammaproteobacteria,Enterobacterales,Yersiniaceae,TRUE,1
+Rubellimicrobium,Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,TRUE,4
+Rubinisphaeraceae SH-PL14,Planctomycetota,Planctomycetes,Planctomycetales,Rubinisphaeraceae,FALSE,7
+Rubrivirga,Rhodothermota,Rhodothermia,Rhodothermales,Rhodothermaceae,TRUE,1
+Rubrivivax,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,3
+Rubrobacter,Actinomycetota,Rubrobacteria,Rubrobacterales,Rubrobacteriaceae,TRUE,62
+Rudaea,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Rhodanobacteraceae,TRUE,2
+Ruminiclostridium,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,TRUE,1
+Ruminococcus,Bacillota,Clostridia,Oscillospirales,Ruminococcaceae,TRUE,1
+Rummeliibacillus,Bacillota,Bacilli,Bacillales,Planococcaceae,TRUE,2
+Saccharimonadaceae TM7a,Patescibacteria,Saccharimonadia,Saccharimonadales,Saccharimonadaceae,FALSE,4
+Saccharimonadales LWQ8 (family),Patescibacteria,Saccharimonadia,Saccharimonadales,LWQ8,FALSE,12
+Saccharimonadales WWH38 (family),Patescibacteria,Saccharimonadia,Saccharimonadales,WWH38,FALSE,1
+Saccharopolyspora,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,TRUE,5
+Saccharothrix,Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,TRUE,3
+Salinispira,Spirochaetota,Spirochaetia,Spirochaetales,Spirochaetaceae,TRUE,1
+Sandaracinaceae (family),Myxococcota,Polyangiia,Polyangiales,Sandaracinaceae,FALSE,11
+Sandaracinus,Myxococcota,Polyangiia,Polyangiales,Sandaracinaceae,TRUE,7
+Sanguibacter,Actinomycetota,Actinobacteria,Micrococcales,Sanguibacteraceae,TRUE,2
+Saprospiraceae (family),Bacteroidota,Bacteroidia,Chitinophagales,Saprospiraceae,FALSE,4
+Schaalia,Actinomycetota,Actinobacteria,Actinomycetales,Actinomycetaceae,TRUE,2
+Schinkia,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,2
+Sediminibacterium,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,TRUE,2
+Sediminivirga,Actinomycetota,Actinobacteria,Micrococcales,Brevibacteriaceae,TRUE,2
+Segatella,Bacteroidota,Bacteroidia,Bacteroidales,Prevotellaceae,TRUE,1
+Segetibacter,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,TRUE,3
+Shimazuella,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,TRUE,1
+Shinella,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,TRUE,4
+Shouchella,Bacillota,Bacilli,Bacillales,Bacillaceae,TRUE,4
+Siccibacter,Pseudomonadota,Gammaproteobacteria,Enterobacterales,Erwiniaceae,TRUE,1
+Silvibacterium,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),TRUE,11
+Simkaniaceae (family),Chlamydiota,Chlamydiia,Chlamydiales,Simkaniaceae,FALSE,20
+Simkaniaceae Ga0074140,Chlamydiota,Chlamydiia,Chlamydiales,Simkaniaceae,FALSE,2
+Singulisphaera,Planctomycetota,Planctomycetes,Isosphaerales,Isosphaeraceae,TRUE,10
+Skermanella,Pseudomonadota,Alphaproteobacteria,Azospirillales,Azospirillaceae,TRUE,2
+Solimonas,Pseudomonadota,Gammaproteobacteria,Salinisphaerales,Nevskiaceae,TRUE,1
+Solirubrobacter,Actinomycetota,Thermoleophilia,Solirubrobacterales,Solirubrobacteraceae,TRUE,76
+Solirubrobacteraceae (family),Actinomycetota,Thermoleophilia,Solirubrobacterales,Solirubrobacteraceae,FALSE,181
+Solirubrobacteraceae JCM 18997,Actinomycetota,Thermoleophilia,Solirubrobacterales,Solirubrobacteraceae,FALSE,1
+Solirubrobacterales 67-14 (family),Actinomycetota,Thermoleophilia,Solirubrobacterales,67-14,FALSE,244
+Sorangium,Myxococcota,Polyangiia,Polyangiales,Polyangiaceae,TRUE,2
+Sphaerisporangium,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,TRUE,5
+Sphingoaurantiacus,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,TRUE,2
+Sphingobacteriaceae (family),Bacteroidota,Bacteroidia,Sphingobacteriales,Sphingobacteriaceae,FALSE,2
+Sphingobacteriales AKYH767 (family),Bacteroidota,Bacteroidia,Sphingobacteriales,AKYH767,FALSE,5
+Sphingobacteriales CWT CU03-E12 (family),Bacteroidota,Bacteroidia,Sphingobacteriales,CWT CU03-E12,FALSE,2
+Sphingobacteriales KD3-93 (family),Bacteroidota,Bacteroidia,Sphingobacteriales,KD3-93,FALSE,1
+Sphingobacteriales NS11-12 marine group (family),Bacteroidota,Bacteroidia,Sphingobacteriales,NS11-12 marine group,FALSE,2
+Sphingobacteriales env.OPS 17 (family),Bacteroidota,Bacteroidia,Sphingobacteriales,env.OPS 17,FALSE,8
+Sphingobacterium,Bacteroidota,Bacteroidia,Sphingobacteriales,Sphingobacteriaceae,TRUE,1
+Sphingobium,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,TRUE,6
+Sphingomonadaceae (family),Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,FALSE,22
+Sphingomonadaceae Ellin6055,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,FALSE,11
+Sphingomonas,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,TRUE,67
+Sphingopyxis,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,TRUE,5
+Spirochaeta,Spirochaetota,Spirochaetia,Spirochaetales,Spirochaetaceae,TRUE,1
+Spirochaetaceae Spirochaeta 2,Spirochaetota,Spirochaetia,Spirochaetales,Spirochaetaceae,FALSE,1
+Spirosoma,Bacteroidota,Bacteroidia,Cytophagales,Spirosomataceae,TRUE,7
+Spirosomataceae (family),Bacteroidota,Bacteroidia,Cytophagales,Spirosomataceae,FALSE,1
+Spongiactinospora,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,TRUE,1
+Sporichthya,Actinomycetota,Actinobacteria,Frankiales,Sporichthyaceae,TRUE,7
+Sporichthyaceae (family),Actinomycetota,Actinobacteria,Frankiales,Sporichthyaceae,FALSE,10
+Sporocytophaga,Bacteroidota,Bacteroidia,Cytophagales,Cytophagaceae,TRUE,5
+Sporosarcina,Bacillota,Bacilli,Bacillales,Planococcaceae,TRUE,19
+Staphylococcus,Bacillota,Bacilli,Staphylococcales,Staphylococcaceae,TRUE,12
+Staphylospora,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,TRUE,1
+Starkeya,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,TRUE,2
+Stenotrophomonas,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae,TRUE,4
+Steroidobacter,Pseudomonadota,Gammaproteobacteria,Steroidobacterales,Steroidobacteraceae,TRUE,12
+Steroidobacteraceae (family),Pseudomonadota,Gammaproteobacteria,Steroidobacterales,Steroidobacteraceae,FALSE,8
+Streptacidiphilus,Actinomycetota,Actinobacteria,Kitasatosporales,Streptomycetaceae,TRUE,4
+Streptococcus,Bacillota,Bacilli,Lactobacillales,Streptococcaceae,TRUE,5
+Streptomyces,Actinomycetota,Actinobacteria,Kitasatosporales,Streptomycetaceae,TRUE,81
+Streptomycetaceae (family),Actinomycetota,Actinobacteria,Kitasatosporales,Streptomycetaceae,FALSE,17
+Streptosporangiaceae (family),Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,FALSE,4
+Streptosporangium,Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,TRUE,1
+Sulfurifustis,Pseudomonadota,Gammaproteobacteria,Acidiferrobacterales,Acidiferrobacteraceae,TRUE,5
+Sumerlaea,Sumerlaeota,Sumerlaeia,Sumerlaeales,Sumerlaeaceae,TRUE,8
+Sutterellaceae (family),Pseudomonadota,Gammaproteobacteria,Burkholderiales,Sutterellaceae,FALSE,20
+Sutterellaceae AAP99,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Sutterellaceae,FALSE,1
+Symbiobacteraceae (family),Bacillota,Symbiobacteriia,Symbiobacteriales,Symbiobacteraceae,FALSE,1
+Tahibacter,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Rhodanobacteraceae,TRUE,1
+Taibaiella,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,TRUE,3
+Tautonia,Planctomycetota,Planctomycetes,Isosphaerales,Isosphaeraceae,TRUE,10
+Telmatocola,Planctomycetota,Planctomycetes,Gemmatales,Gemmataceae,TRUE,2
+Telmatospirillum,Pseudomonadota,Alphaproteobacteria,Rhodospirillales,Magnetospirillaceae,TRUE,1
+Tepidisphaera,Planctomycetota,Phycisphaerae,Tepidisphaerales,Tepidisphaeraceae,TRUE,3
+Tepidisphaeraceae (family),Planctomycetota,Phycisphaerae,Tepidisphaerales,Tepidisphaeraceae,FALSE,2
+Tepidisphaerales CPla-3 termite group (family),Planctomycetota,Phycisphaerae,Tepidisphaerales,CPla-3 termite group,FALSE,6
+Tepidisphaerales WD2101 soil group (family),Planctomycetota,Phycisphaerae,Tepidisphaerales,WD2101 soil group,FALSE,113
+Terrabacter,Actinomycetota,Actinobacteria,Micrococcales,Intrasporangiaceae,TRUE,3
+Terracidiphilus,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),TRUE,7
+Terriglobales Acidobacteriaceae (Subgroup 1) (family),Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),FALSE,102
+Terriglobus,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),TRUE,2
+Terrimicrobium,Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,Terrimicrobiaceae,TRUE,6
+Terrimonas,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,TRUE,13
+Thalassiella,Actinomycetota,Actinobacteria,Kineosporiales,Kineosporiaceae,TRUE,2
+Thermoactinomyces,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,TRUE,1
+Thermoactinomycetaceae (family),Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,FALSE,7
+Thermoanaerobaculaceae Subgroup 10,Acidobacteriota,Thermoanaerobaculia,Thermoanaerobaculales,Thermoanaerobaculaceae,FALSE,21
+Thermomicrobiaceae (family),Chloroflexota,Chloroflexia,Thermomicrobiales,Thermomicrobiaceae,FALSE,2
+Thermomicrobiales JG30-KF-CM45 (family),Chloroflexota,Chloroflexia,Thermomicrobiales,JG30-KF-CM45,FALSE,50
+Thermomonas,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae,TRUE,2
+Thermomonosporaceae (family),Actinomycetota,Actinobacteria,Streptosporangiales,Thermomonosporaceae,FALSE,4
+Thermosporothrix,Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,TRUE,5
+Truepera,Deinococcota,Deinococci,Deinococcales,Trueperaceae,TRUE,1
+Tsukamurella,Actinomycetota,Actinobacteria,Mycobacteriales,Tsukamurellaceae,TRUE,1
+Tumebacillus,Bacillota,Bacilli,Alicyclobacillales,Alicyclobacillaceae,TRUE,23
+Tundrisphaera,Planctomycetota,Planctomycetes,Isosphaerales,Isosphaeraceae,TRUE,25
+Turicibacter,Bacillota,Bacilli,Erysipelotrichales,Erysipelotrichaceae,TRUE,5
+Vallicoccus,Actinomycetota,Actinobacteria,Frankiales,Nakamurellaceae,TRUE,2
+Vampirovibrio,Cyanobacteriota,Vampirivibrionia,Vampirovibrionales,Vampirovibrionaceae,TRUE,3
+Variovorax,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,6
+Veillonella,Bacillota,Negativicutes,Veillonellales-Selenomonadales,Veillonellaceae,TRUE,2
+Vermiphilaceae (family),Dependentiae,Babeliae,Babeliales,Vermiphilaceae,FALSE,11
+Verrucomicrobiaceae (family),Verrucomicrobiota,Verrucomicrobiia,Verrucomicrobiales,Verrucomicrobiaceae,FALSE,5
+Verrucomicrobium,Verrucomicrobiota,Verrucomicrobiia,Verrucomicrobiales,Verrucomicrobiaceae,TRUE,1
+Verrucosispora,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,TRUE,4
+Verticiella,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Alcaligenaceae,TRUE,1
+Vicinamibacter,Acidobacteriota,Vicinamibacteria,Vicinamibacterales,Vicinamibacteraceae,TRUE,11
+Vicinamibacteraceae (family),Acidobacteriota,Vicinamibacteria,Vicinamibacterales,Vicinamibacteraceae,FALSE,101
+Virgisporangium,Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,TRUE,4
+Viridibacillus,Bacillota,Bacilli,Bacillales,Planococcaceae,TRUE,1
+Vulgatibacter,Myxococcota,Myxococcia,Myxococcales,Vulgatibacteraceae,TRUE,2
+Williamsia,Actinomycetota,Actinobacteria,Mycobacteriales,Nocardiaceae,TRUE,1
+Xanthobacter,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,TRUE,1
+Xanthobacteraceae (family),Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,FALSE,321
+Xylophilus,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,2
+Yaniella,Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae,TRUE,1
+Zavarzinella,Planctomycetota,Planctomycetes,Gemmatales,Gemmataceae,TRUE,3
+[Eubacterium] brachy group,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Anaerovoracaceae,TRUE,1
+alphaI cluster,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,TRUE,2

@@ -54,18 +54,19 @@ for (dn in names(fig_distances)) {
 }
 
 # FIGURE 2: partition of community variation by set ####
-# Adjusted R2 fractions from output/stats/09_partition.csv.
+# Adjusted R2 fractions with 95% isolate cluster-bootstrap CIs, from output/stats/10b_partition_CIs.csv
+# (estimates identical to 09_partition.csv). Negative adjusted R2 values are shown as they are.
+fraction_labels <- c(isolate_within_species = "Isolate within species", species_beyond_phylogeny_traits = "Species beyond phylogeny and traits",
+                     phylogeny_unique = "Phylogeny (unique)", traits_unique = "Traits (unique)")
 for (dn in names(fig_distances)) {
-  part <- read_csv("./output/stats/09_partition.csv", show_col_types = FALSE) %>% filter(distance == dn)
-  fig2_data <- part %>%
-    select(set, `Isolate within species` = isolate_within_species, `Species beyond phylogeny and traits` = species_beyond_phylogeny_traits,
-           `Phylogeny (unique)` = phylogeny_unique, `Traits (unique)` = traits_unique) %>%
-    pivot_longer(-set, names_to = "fraction", values_to = "adj_R2") %>%
+  fig2_data <- read_csv("./output/stats/10b_partition_CIs.csv", show_col_types = FALSE) %>%
+    filter(distance == dn, fraction %in% names(fraction_labels)) %>%
     mutate(set = factor(set_labels[set], levels = set_labels),
-           fraction = factor(fraction, levels = c("Isolate within species", "Species beyond phylogeny and traits", "Phylogeny (unique)", "Traits (unique)")),
-           adj_R2 = pmax(adj_R2, 0))
-  fig2 <- ggplot(fig2_data, aes(x = set, y = 100 * adj_R2, fill = fraction)) +
+           fraction = factor(fraction_labels[fraction], levels = fraction_labels))
+  fig2 <- ggplot(fig2_data, aes(x = set, y = 100 * estimate, fill = fraction)) +
     geom_col(position = position_dodge(width = 0.8), width = 0.75) +
+    geom_errorbar(aes(ymin = 100 * ci_low, ymax = 100 * ci_high), position = position_dodge(width = 0.8), width = 0.25, linewidth = 0.5) +
+    geom_hline(yintercept = 0, linewidth = 0.3) +
     scale_fill_earth(name = NULL) +
     labs(x = NULL, y = "Variation explained (adjusted R², %)", caption = fig_distances[[dn]]) +
     theme_pub() +
@@ -74,8 +75,8 @@ for (dn in names(fig_distances)) {
 }
 
 # FIGURE 3: spore trait effects by set, and compartment contrasts ####
-# A: partial R2 of heavy ornamentation and wall investment (unrestricted), with P labels,
-#    from output/stats/10_trait_tests.csv.
+# A: partial R2 of heavy ornamentation and wall investment (unrestricted) with 95% bootstrap CIs
+#    (10b_trait_partial_R2_CIs.csv) and permutation P labels (10_trait_tests.csv).
 # B: label-swap contrasts (observed difference vs null 95% interval) for heavy ornamentation and
 #    isolate-within-species fractions, from output/stats/09_compartment_contrasts.csv.
 for (dn in names(fig_distances)) {
@@ -83,11 +84,15 @@ for (dn in names(fig_distances)) {
     filter(distance == dn, strata == "none",
            test %in% c("heavy ornamentation (>= 2 um) vs rest", "wall investment (with heavy ornamentation)")) %>%
     mutate(trait = ifelse(grepl("^heavy", test), "Heavy ornamentation (≥ 2 µm)", "Wall investment"),
-           set = factor(set_labels[set], levels = set_labels),
-           label = ifelse(P < 0.001, "P < 0.001", sprintf("P = %.3f", P)))
+           set_raw = set, set = factor(set_labels[set], levels = set_labels),
+           label = ifelse(P < 0.001, "P < 0.001", sprintf("P = %.3f", P))) %>%
+    left_join(read_csv("./output/stats/10b_trait_partial_R2_CIs.csv", show_col_types = FALSE) %>%
+                filter(distance == dn, strata == "none") %>% select(set_raw = set, test, ci_low, ci_high),
+              by = c("set_raw", "test"))
   fig3a <- ggplot(tt, aes(x = set, y = 100 * partial_R2, fill = trait)) +
     geom_col(position = position_dodge(width = 0.8), width = 0.7) +
-    geom_text(aes(label = label, y = 100 * partial_R2 + 0.15), position = position_dodge(width = 0.8), size = 3.2, fontface = "bold") +
+    geom_errorbar(aes(ymin = 100 * ci_low, ymax = 100 * ci_high), position = position_dodge(width = 0.8), width = 0.25, linewidth = 0.5) +
+    geom_text(aes(label = label, y = 100 * ci_high + 0.3), position = position_dodge(width = 0.8), size = 3.2, fontface = "bold") +
     scale_fill_manual(values = pal$pal.earthtones[c(2, 4)], name = NULL) +
     scale_x_discrete(labels = function(x) str_replace(x, " pools", "\npools")) +
     labs(x = NULL, y = "Partial R² (%)") +
@@ -189,3 +194,51 @@ figS1 <- ggplot(nm, aes(x = factor(depth), y = 100 * share, fill = class)) +
   theme_pub() +
   theme(legend.position = "top")
 ggsave("./output/figs/FigS1_neutral_model_read_shares.png", figS1, width = 9, height = 5, dpi = 300)
+
+# FIGURE S2: alpha diversity by sample set ####
+# Richness and Shannon diversity (mean of 100 rarefactions to 1,000 reads; output/stats/08c_alpha_by_sample.csv)
+# for bulk soil, whole-spore (unsterilized) and sterilized pools, and the endemic compartments.
+alpha_sets <- c(soil = "Bulk soil", unsterilized = "Unsterilized\npools", sterilized = "Sterilized\npools",
+                episporic = "Endemic\nepisporic", endosporic = "Endemic\nendosporic")
+figS2_data <- read_csv("./output/stats/08c_alpha_by_sample.csv", show_col_types = FALSE) %>%
+  filter(depth == 1000) %>%
+  pivot_longer(c(richness, shannon), names_to = "metric") %>%
+  mutate(set = factor(alpha_sets[set], levels = alpha_sets),
+         metric = factor(ifelse(metric == "richness", "Richness (ASVs)", "Shannon diversity (H)"),
+                         levels = c("Richness (ASVs)", "Shannon diversity (H)")))
+figS2 <- ggplot(figS2_data, aes(x = set, y = value, fill = set)) +
+  geom_boxplot(outlier.shape = NA, width = 0.6, alpha = 0.7) +
+  ggbeeswarm::geom_quasirandom(size = 1.2, alpha = 0.6, width = 0.25) +
+  facet_wrap(~ metric, scales = "free_y") +
+  scale_fill_manual(values = pal$pal.earthtones[c(4, 2, 1, 3, 5)], guide = "none") +
+  labs(x = NULL, y = NULL, caption = "Rarefied to 1,000 reads (100 draws); samples below 1,000 reads omitted") +
+  theme_pub()
+ggsave("./output/figs/FigS2_alpha_diversity_by_set.png", figS2, width = 11, height = 5, dpi = 300)
+
+# FIGURE S3: paired isolate contrasts in alpha diversity ####
+# Isolate means (1,000 reads) joined by isolate for unsterilized vs sterilized pools and endemic
+# episporic vs endosporic; Hodges-Lehmann median difference [95% CI] and Wilcoxon P from
+# output/stats/08c_alpha_paired_contrasts.csv in each panel title.
+pc <- read_csv("./output/stats/08c_alpha_paired_contrasts.csv", show_col_types = FALSE) %>% filter(depth == 1000)
+figS3_data <- read_csv("./output/stats/08c_alpha_by_sample.csv", show_col_types = FALSE) %>%
+  filter(depth == 1000, set != "soil") %>%
+  pivot_longer(c(richness, shannon), names_to = "metric") %>%
+  group_by(set, isolate, family, metric) %>% summarise(value = mean(value), .groups = "drop") %>%
+  mutate(contrast = ifelse(set %in% c("unsterilized", "sterilized"), "unsterilized - sterilized", "episporic - endosporic")) %>%
+  group_by(contrast, metric, isolate) %>% filter(n() == 2) %>% ungroup() %>%
+  left_join(pc %>% select(contrast, metric, hl_median_difference, hl_ci_low, hl_ci_high, P), by = c("contrast", "metric")) %>%
+  mutate(panel = sprintf("%s: %s\nHL difference %.2f [%.2f, %.2f], P = %s",
+                         ifelse(metric == "richness", "Richness", "Shannon"),
+                         ifelse(contrast == "unsterilized - sterilized", "unsterilized vs sterilized", "episporic vs endosporic"),
+                         hl_median_difference, hl_ci_low, hl_ci_high, ifelse(P < 0.001, "< 0.001", sprintf("%.3f", P))),
+         set = factor(str_to_sentence(set), levels = c("Unsterilized", "Sterilized", "Episporic", "Endosporic")),
+         family = factor(family, levels = levels(meta$family)))
+figS3 <- ggplot(figS3_data, aes(x = set, y = value, group = isolate, color = family)) +
+  geom_line(alpha = 0.5) +
+  geom_point(size = 2) +
+  facet_wrap(~ panel, scales = "free", nrow = 1) +
+  scale_color_earth(name = "AMF family") +
+  labs(x = NULL, y = NULL) +
+  theme_pub() +
+  theme(legend.text = element_text(face = "italic"), strip.text = element_text(size = 9))
+ggsave("./output/figs/FigS3_alpha_paired_contrasts.png", figS3, width = 15, height = 5, dpi = 300)

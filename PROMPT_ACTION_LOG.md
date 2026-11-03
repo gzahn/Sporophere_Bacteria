@@ -415,3 +415,24 @@
 **Actions taken:** Read-only. Re-extracted every number from `output/stats/` (07-12, supplement/14) and supplied the rewritten list in conversation. Notable changes from the 2026-10-16 list: heavy-ornamentation unsterilized-minus-sterilized contrast holds only under Bray (weighted UniFrac P = 0.26); joint trait effect in whole-spore pools under weighted UniFrac (P = 0.008); wall investment is the most robust trait result; graded ornamentation codings match or beat the >= 2 um threshold under weighted UniFrac; episporic-minus-endosporic isolate contrast P = 0.092 (weighted UniFrac) vs 0.024 (Bray); CaGg occurs in 9 pools / 6 isolates, including De. heterogama SC707-24 (unsterilized, 27.7%) and an A. morrowiae trace that the old list omitted.
 
 **Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-03 (d)
+
+**Prompt summary:** Lead story = A (isolate-specific microbiomes, shown not to be a soil artifact) + B (layered spore habitat); C (endosymbionts) and D (traits) to Discussion. Geoff asked for: substrate as a variance-partition component; effect sizes with CIs everywhere; a spore-vs-soil PERMANOVA scale bar; alpha diversity with plot-ready stats and figures; genus-level tables and top-50 plots for Lily (not paper figures); Venn diagrams overall and by isolate; the "where do spore microbiomes come from" hypotheses saved for intro and Discussion. Ornamentation to be treated as a gradient. INVAM protocols requested by Geoff.
+
+**Actions taken:**
+- `R/functions.R`: `partition_fractions()` (moved from R/09; R/09 rerun, all five tables byte-identical), `partial_r2_term()`, jackknife helpers `jack_rows()`, `jack_summary()`, `gower_subset()`.
+- CIs: an isolate cluster bootstrap was implemented first and rejected (duplicated isolates biased nested fractions; intervals excluded their own estimates). All CIs are leave-one-isolate-out jackknife (estimate +/- t * SE, bias reported).
+- New `R/08b_Substrate_Control.R` (spore-vs-soil scale bar; soil Bray PCoA axes 1-3 as an isolate-level partition component), `R/08c_Alpha_Diversity.R` (100 rarefactions at 1,000 and 5,000 reads; paired Hodges-Lehmann contrasts; partition and trait tests with jackknife CIs), `R/10b_Effect_Size_CIs.R` (CIs for all 09/10 effect sizes and surface - interior differences; estimates verified against 09/10 tables), `R/15_Genus_Tables.R` and `R/16_Venn_Overlaps.R` (co-author resources under `output/*/coauthor/`). R/13: Fig 2 and Fig 3A now carry jackknife CIs; new FigS2 (alpha by set) and FigS3 (paired isolate contrasts).
+- `run_pipeline.sh`, AGENTS.md (effect-size and substrate decisions, script table), README updated. Project memory: source-hypothesis note expanded with distinguishing predictions and intro role.
+
+**Key results (weighted UniFrac unless noted; 95% jackknife CIs):**
+- Substrate does not explain the host signal: soil composition explains 0.7-5.6% (episporic 0.007 [-0.019, 0.032]); identity beyond soil 11.0% [2.6, 19.4] episporic, 22.1% [10.0, 34.3] endosporic; isolate | soil P <= 0.0004 in every set.
+- Scale bar: soil vs unsterilized R2 = 0.028 [0.007, 0.048]; unsterilized vs sterilized 0.006 [0.000, 0.013] (Bray 0.018 vs 0.006).
+- Surface - interior differences: isolate within species -0.117 [-0.231, -0.004] (compartments), -0.129 [-0.248, -0.010] (raw pools); total identity -0.154 [-0.285, -0.024].
+- Traits unique in whole-spore pools 6.6% [-0.1, 13.4]. Partial-R2 CIs exclude 0 even for null terms (positive floor about 1/70); headline adjusted R2.
+- Alpha: richness does not differ between unsterilized and sterilized pools (HL -8 [-43, 17], P = 0.58); identity explains most diversity variation inside spores (sterilized richness adj R2 0.70 [0.41, 0.98]) and less on whole spores (0.36 [0.04, 0.68]); no trait effects on diversity.
+- Venn: own soil 1% of isolate x ASV occurrences shared by all three sets; union of all soils 41% of ASVs (55% of reads). Nine soil libraries are shallow (<= 45 taxa with > 1 read).
+- Bradyrhizobium is the 5th most abundant genus in spore pools (3.1%).
+
+**Files modified:** `R/functions.R`, `R/09_Assembly_Drivers.R`, `R/13_Figures.R`, new `R/08b`, `R/08c`, `R/10b`, `R/15`, `R/16`; `run_pipeline.sh`, `AGENTS.md`, `README.md`; new `output/stats/08b_*`, `08c_*`, `10b_*`, `output/stats/coauthor/`, `output/figs/coauthor/`, `output/figs/FigS2_*`, `FigS3_*`; updated Fig 2 and Fig 3 PNGs; `PROMPT_ACTION_LOG.md`.

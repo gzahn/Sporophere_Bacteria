@@ -75,27 +75,10 @@ if (rule$rule == "paired") {
 }
 
 # PARTITION ####
-design <- function(m) {
-  z <- function(cols) do.call(cbind, lapply(cols, function(v) code_predictor(m[[v]])))
-  list(P = z(phylo_cols), T = z(trait_cols), O = z(other_trait_cols), H = z("orn_high"),
-       S = code_predictor(m$g_spp), I = code_predictor(m$isolate))
-}
-fraction_names <- c("traits_unique", "phylogeny_unique", "shared_phylogeny_traits", "species_beyond_phylogeny_traits",
-                    "isolate_within_species", "identity_total", "traits_total", "phylogeny_total",
-                    "heavy_ornamentation_unique", "wall_investment_unique")
+# partition_fractions() (R/functions.R) holds the model set listed in the header; R/10b bootstraps it.
 partition <- function(M, method) {
   m <- meta[match(rownames(M), meta$sample_id), ]
-  g <- gower_center(community_dist_matrix(M, method)); X <- design(m)
-  a <- function(...) adjusted_r2(cbind(...), g)
-  aP <- a(X$P); aT <- a(X$T); aPT <- a(X$P, X$T); aS <- a(X$S); aI <- a(X$I)
-  no_inv <- setdiff(other_trait_cols, "trait_investment_mean")
-  aPOH <- a(X$P, X$O, X$H); aPO <- a(X$P, X$O)
-  aPH_all <- a(X$P, X$H, X$O)
-  aPH_noinv <- a(X$P, X$H, do.call(cbind, lapply(no_inv, function(v) code_predictor(m[[v]]))))
-  c(traits_unique = aPT - aP, phylogeny_unique = aPT - aT, shared_phylogeny_traits = aP + aT - aPT,
-    species_beyond_phylogeny_traits = aS - aPT, isolate_within_species = aI - aS, identity_total = aI,
-    traits_total = aT, phylogeny_total = aP,
-    heavy_ornamentation_unique = aPOH - aPO, wall_investment_unique = aPH_all - aPH_noinv)
+  partition_fractions(gower_center(community_dist_matrix(M, method)), m)
 }
 # distance on a count matrix (community_dist works on phyloseq objects)
 community_dist_matrix <- function(M, method) {

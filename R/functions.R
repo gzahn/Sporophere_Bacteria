@@ -891,6 +891,68 @@ soil_taxa_by_isolate <- function(invam, isolates) {
   }, simplify = FALSE)
 }
 
+# partition_fractions() ####
+# Variance partition of composition (adjusted R2 of distance-based models) for pools with
+# metadata `m` (from pool_metadata(ps, amf_tree)) and Gower-centred distances `g` (gower_center()).
+#   P = AMF phylogeny axes, T = the four TraitAM traits, S = species, I = isolate (I nests S nests P, T)
+# Used by R/09 (point estimates), R/10b (bootstrap CIs) and R/08b (with substrate added).
+partition_fractions <- function(g, m) {
+  z <- function(cols) do.call(cbind, lapply(cols, function(v) code_predictor(m[[v]])))
+  X <- list(P = z(phylo_cols), T = z(trait_cols), O = z(other_trait_cols), H = z("orn_high"),
+            S = code_predictor(m$g_spp), I = code_predictor(m$isolate))
+  a <- function(...) adjusted_r2(cbind(...), g)
+  aP <- a(X$P); aT <- a(X$T); aPT <- a(X$P, X$T); aS <- a(X$S); aI <- a(X$I)
+  no_inv <- setdiff(other_trait_cols, "trait_investment_mean")
+  aPOH <- a(X$P, X$O, X$H); aPO <- a(X$P, X$O)
+  aPH_all <- a(X$P, X$H, X$O)
+  aPH_noinv <- a(X$P, X$H, z(no_inv))
+  c(traits_unique = aPT - aP, phylogeny_unique = aPT - aT, shared_phylogeny_traits = aP + aT - aPT,
+    species_beyond_phylogeny_traits = aS - aPT, isolate_within_species = aI - aS, identity_total = aI,
+    traits_total = aT, phylogeny_total = aP,
+    heavy_ornamentation_unique = aPOH - aPO, wall_investment_unique = aPH_all - aPH_noinv)
+}
+
+# partial_r2_term() ####
+# Partial R2 (SS_term / SS_total) of `term` given covars, fixed and strata: the effect size reported
+# by isolate_block_permanova(), without the permutation test (for bootstrapping).
+partial_r2_term <- function(g, m, term, covars = character(0), fixed = character(0), strata = NULL) {
+  z <- function(cols) if (length(cols)) do.call(cbind, lapply(cols, function(v) code_predictor(m[[v]]))) else matrix(nrow = nrow(m), ncol = 0)
+  Tm <- z(term)
+  if (all(Tm == 0)) return(NA_real_)   # term has no variation in this sample
+  L <- if (is.null(strata)) matrix(nrow = nrow(m), ncol = 0) else model.matrix(~ factor(as.character(m[[strata]])))[, -1, drop = FALSE]
+  ssfit <- function(X) sum(diag(qr.fitted(qr(X), g$G)))
+  red <- cbind(1, L, z(fixed), z(covars))
+  (ssfit(cbind(red, Tm)) - ssfit(red)) / g$SST
+}
+
+# leave-one-isolate-out jackknife CIs ####
+# Effect-size confidence intervals (decision 2026-11-03: report effect sizes with 95% CIs throughout).
+# Each isolate is left out in turn (all of its pools); the statistic is recomputed on the rest.
+# SE = sqrt((k - 1) / k * sum((theta_i - mean(theta_i))^2)); CI = estimate +/- t(0.975, k - 1) * SE;
+# jackknife bias = (k - 1) * (mean(theta_i) - estimate), reported alongside, not subtracted.
+# (A with-replacement cluster bootstrap was tried first and rejected: an isolate drawn twice enters as
+# two isolates with identical communities, which biases the nested isolate/species fractions so badly
+# that intervals excluded their own estimates.)
+# Distances are not recomputed: rows/columns of the full distance matrix are indexed (gower_subset()).
+jack_rows <- function(meta_isolates) {
+  u <- sort(unique(as.character(meta_isolates)))
+  setNames(lapply(u, function(i) which(meta_isolates != i)), u)
+}
+jack_summary <- function(estimate, reps) {
+  # estimate: named vector (or scalar); reps: k x length(estimate) matrix (or vector) of leave-one-out values
+  reps <- as.matrix(reps); if (ncol(reps) != length(estimate)) reps <- t(reps)
+  k <- colSums(is.finite(reps))
+  mu <- colMeans(reps, na.rm = TRUE)
+  se <- sqrt((k - 1) / k * colSums(sweep(reps, 2, mu)^2, na.rm = TRUE))
+  tq <- qt(0.975, pmax(k - 1, 1))
+  tibble::tibble(jack_se = unname(se), ci_low = unname(estimate - tq * se), ci_high = unname(estimate + tq * se),
+                 jack_bias = unname((k - 1) * (mu - estimate)), n_jack = unname(k))
+}
+gower_subset <- function(D, idx) {
+  # Gower-centred matrix for a row subset of a full distance matrix D (matrix form)
+  gower_center(stats::as.dist(D[idx, idx, drop = FALSE]))
+}
+
 # soil_taxa_for_rule() ####
 # Soil-taxa list under a soil rule (decision 2026-11-03):
 #   "paired" (primary): soil_taxa_by_isolate(), the isolate's matched bulk soil.

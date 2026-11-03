@@ -33,7 +33,7 @@ A supplementary analysis removes ASVs found in *any* of the 26 bulk soils instea
 
 ## Statistical framework
 
-Analyses run at the spore-pool level. Isolate-level predictors (traits, AMF phylogeny axes, host labels) are tested by permuting their values among isolates, so all pools of an isolate move together. Each trait is tested given the other traits and AMF phylogeny (PCoA axes 1–3 of the TraitAM tree pruned to the 17 species), both unrestricted and within AMF family. Normalized weighted UniFrac is the primary distance. Bray-Curtis, Jaccard and unweighted UniFrac are reported in the Supplement. Differences between compartments are tested against a label-swap null in which sterilized and unsterilized labels are shuffled within isolate and the compartments rebuilt. Primary tests use 9,999 permutations, and every script sets `set.seed(666)`.
+Analyses run at the spore-pool level. Isolate-level predictors (traits, AMF phylogeny axes, host labels) are tested by permuting their values among isolates, so all pools of an isolate move together. Each trait is tested given the other traits and AMF phylogeny (PCoA axes 1–3 of the TraitAM tree pruned to the 17 species), both unrestricted and within AMF family. Normalized weighted UniFrac is the primary distance. Bray-Curtis, Jaccard and unweighted UniFrac are reported in the Supplement. Differences between compartments are tested against a label-swap null in which sterilized and unsterilized labels are shuffled within isolate and the compartments rebuilt. Primary tests use 9,999 permutations, and every script sets `set.seed(666)`. Every effect size (adjusted and partial R², paired differences, standardized coefficients) is reported with a 95% confidence interval from a leave-one-isolate-out jackknife. Matched-soil composition enters the variance partition as its own component, so the host signal is measured beyond the substrate rather than argued around it.
 
 ## Repository layout
 
@@ -46,8 +46,9 @@ data/
   phylogeny/            AMF study-species tree; bacterial ASV tree
   metadata/             sample metadata, TraitAM trait records, sequencing manifest
 output/
-  stats/                statistics, NN_*.csv named by producing script; supplement/ for R/14 and the any-soil runs
-  figs/                 figures; Figures 1-3 as _wunifrac (main text) and _bray versions
+  stats/                statistics, NN_*.csv named by producing script; supplement/ for R/14 and the any-soil runs;
+                        coauthor/ for genus tables and Venn region counts (exploration, not in the paper)
+  figs/                 figures; Figures 1-3 as _wunifrac (main text) and _bray versions; coauthor/ as above
 ```
 
 ## Reproducing the analysis
@@ -60,8 +61,10 @@ bash run_pipeline.sh
 
 `run_pipeline.sh` lists every command in the order used for the paper, with its arguments. Nothing runs that is not written there. It has two parts.
 
-1. **Primary analysis** (`R/05` to `R/13`). Weighted UniFrac is the primary distance; Bray-Curtis, Jaccard and unweighted UniFrac are computed alongside it for the Supplement. Statistics go to `output/stats/` and figures to `output/figs/`.
+1. **Primary analysis** (`R/05` to `R/13`, including `08b`, `08c` and `10b`). Weighted UniFrac is the primary distance; Bray-Curtis, Jaccard and unweighted UniFrac are computed alongside it for the Supplement. Statistics go to `output/stats/` and figures to `output/figs/`.
 2. **Supplementary soil-rule sensitivity.** `R/07`, `R/09` and `R/10` run a second time with `--soil_rule=any`. `R/14` then compares the two soil rules and collects the exploratory low-vs-smooth ornamentation results. Outputs go to `data/physeq/compartments/supplement/any_soil/` and `output/stats/supplement/`; nothing from part 1 is overwritten.
+
+A third part runs `R/15` and `R/16`, which build genus-level tables and Venn diagrams for co-authors exploring the taxa.
 
 `--soil_rule` is the only command-line argument in the pipeline:
 

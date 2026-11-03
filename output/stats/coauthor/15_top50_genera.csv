@@ -1,0 +1,51 @@
+genus_label,mean_ra_spore_pools,Phylum,Class,Order,Family,genus_assigned,n_asvs,rank
+Fibrobacteraceae possible genus 04,0.05205652938999976,Fibrobacterota,Fibrobacteria,Fibrobacterales,Fibrobacteraceae,FALSE,50,1
+Mycoplasmataceae type III,0.046198225027334006,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae,FALSE,48,2
+Comamonadaceae (family),0.04430721880299884,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,FALSE,70,3
+Xanthobacteraceae (family),0.040603773752111216,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,FALSE,321,4
+Bradyrhizobium,0.031050955610486906,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,TRUE,18,5
+Sphingomonas,0.02465265834087222,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,TRUE,67,6
+Acidothermus,0.020872904028515188,Actinomycetota,Actinobacteria,Frankiales,Acidothermaceae,TRUE,453,7
+Mycoplasmataceae (family),0.02025477467197399,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae,FALSE,19,8
+Haliangiaceae (family),0.018810173825624506,Myxococcota,Polyangiia,Haliangiales,Haliangiaceae,FALSE,129,9
+Nocardioides,0.017332230623056676,Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae,TRUE,74,10
+Mycobacterium,0.014991152986102447,Actinomycetota,Actinobacteria,Mycobacteriales,Mycobacteriaceae,TRUE,199,11
+Caulobacteraceae (family),0.014842379332026662,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,FALSE,71,12
+Methylobacterium,0.012983114492527772,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,TRUE,18,13
+Polyangiales BIrii41 (family),0.01254138972315167,Myxococcota,Polyangiia,Polyangiales,BIrii41,FALSE,38,14
+Bryobacter,0.012445052089786066,Acidobacteriota,Acidobacteriae,Bryobacterales,Bryobacteraceae,TRUE,265,15
+Lysobacteraceae (family),0.012128426770127404,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae,FALSE,8,16
+Caulobacter,0.011356698354141052,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,TRUE,10,17
+Afipia,0.011273358328371657,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,TRUE,8,18
+Acidiferrimicrobium,0.010330014542502567,Actinomycetota,Acidimicrobiia,Acidimicrobiales,Acidimicrobiaceae,TRUE,195,19
+Corynebacterium,0.010228169394744973,Actinomycetota,Actinobacteria,Mycobacteriales,Corynebacteriaceae,TRUE,16,20
+Ramlibacter,0.010075546421467857,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,TRUE,36,21
+Streptomyces,0.00988765745834791,Actinomycetota,Actinobacteria,Kitasatosporales,Streptomycetaceae,TRUE,81,22
+Herpetosiphon,0.009245260323074008,Chloroflexota,Chloroflexia,Chloroflexales,Herpetosiphonaceae,TRUE,3,23
+Candidatus Glomeribacter,0.008892070127618284,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae,TRUE,9,24
+Acinetobacter,0.00872074487961924,Pseudomonadota,Gammaproteobacteria,Pseudomonadales,Moraxellaceae,TRUE,4,25
+Brevundimonas,0.008260001901390833,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,TRUE,11,26
+Candidatus Solibacter,0.008095951850865061,Acidobacteriota,Acidobacteriae,Solibacterales,Solibacteraceae,TRUE,249,27
+Acetobacteraceae (family),0.007802959571486189,Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,FALSE,160,28
+Effusibacillus,0.007640920367485468,Bacillota,Bacilli,Alicyclobacillales,Alicyclobacillaceae,TRUE,12,29
+Candidatus Xiphinematobacter,0.007575395833426303,Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,Xiphinematobacteraceae,TRUE,96,30
+Acidibacter,0.007366477228871804,Pseudomonadota,Gammaproteobacteria,Gammaproteobacteria Incertae Sedis,Unknown Family,TRUE,180,31
+Enhydrobacter,0.00715274431162911,Pseudomonadota,Gammaproteobacteria,Pseudomonadales,Moraxellaceae,TRUE,4,32
+Dongia,0.0068896706476346044,Pseudomonadota,Alphaproteobacteria,Dongiales,Dongiaceae,TRUE,22,33
+Acidimicrobiaceae (family),0.006817895547503644,Actinomycetota,Acidimicrobiia,Acidimicrobiales,Acidimicrobiaceae,FALSE,210,34
+Gemmatimonadaceae (family),0.006809249883955973,Gemmatimonadota,Gemmatimonadia,Gemmatimonadales,Gemmatimonadaceae,FALSE,201,35
+Roseiarcus,0.0067268340723370896,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,TRUE,79,36
+Nannocystis,0.006718364762220038,Myxococcota,Polyangiia,Nannocystales,Nannocystaceae,TRUE,3,37
+Ohtaekwangia,0.006382026462132304,Bacteroidota,Bacteroidia,Cytophagales,Microscillaceae,TRUE,8,38
+Gemmataceae (family),0.006340588385627468,Planctomycetota,Planctomycetes,Gemmatales,Gemmataceae,FALSE,357,39
+Sandaracinaceae (family),0.005934481797412731,Myxococcota,Polyangiia,Polyangiales,Sandaracinaceae,FALSE,11,40
+Vicinamibacteraceae (family),0.005711654061106905,Acidobacteriota,Vicinamibacteria,Vicinamibacterales,Vicinamibacteraceae,FALSE,101,41
+Novosphingobium,0.00557594533688272,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,TRUE,23,42
+Massilia,0.005250722415624592,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Oxalobacteraceae,TRUE,54,43
+Methylorubrum,0.0050692157544387625,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,TRUE,1,44
+Mesorhizobium,0.0050172642463684495,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,TRUE,13,45
+Aggregatilineales A4b (family),0.0048613318916696695,Chloroflexota,Anaerolineae,Aggregatilineales,A4b,FALSE,22,46
+Chitinophagaceae (family),0.004842132910223379,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,FALSE,19,47
+Devosia,0.004751549573668793,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Devosiaceae,TRUE,16,48
+Muribaculaceae (family),0.004708119987515388,Bacteroidota,Bacteroidia,Bacteroidales,Muribaculaceae,FALSE,13,49
+Candidatus Udaeobacter,0.004661693638606214,Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,Chthoniobacteraceae,TRUE,198,50
