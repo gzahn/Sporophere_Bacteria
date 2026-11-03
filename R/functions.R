@@ -715,13 +715,37 @@ googlemap_json_to_string <-
     return(style_string)
   }
 
+# load_bacterial_tree() ####
+# Fixed input (decision 2026-11-02): NJ tree of all 9,741 spore-pool ASVs, built from the DECIPHER
+# alignment on the MAFFT web server (R/06, not re-runnable). Rooted, binary, no negative branches.
+# The .nwk copy is the deposited version; the .rds is identical (exact round-trip checked).
+load_bacterial_tree <- function(path = "./data/phylogeny/bacterial_ASV_tree.rds") readRDS(path)
+
+# unifrac_dist() ####
+# UniFrac distances for a pools x ASVs count matrix via rbiom (taxa as rows internally).
+# weighted = TRUE gives normalized weighted UniFrac (on proportions; the project's primary metric,
+# decision 2026-11-02); FALSE gives unweighted UniFrac. The tree is pruned to the matrix's ASVs and
+# the output follows the matrix's row order. Matches phyloseq::UniFrac() to ~1e-15.
+unifrac_dist <- function(M, tree, weighted = TRUE, cpus = 2) {
+  M <- M[, colSums(M) > 0, drop = FALSE]
+  tr <- ape::keep.tip(tree, colnames(M))
+  d <- as.matrix(rbiom::bdiv_distmat(t(M), bdiv = "unifrac", weighted = weighted, normalized = TRUE,
+                                     tree = tr, cpus = cpus))
+  stats::as.dist(d[rownames(M), rownames(M)])
+}
+
 # community_dist() ####
 # Distance matrix for a phyloseq object. "bray" uses relative abundances;
-# "jaccard" and "sorensen" use presence-absence.
-community_dist <- function(physeq, method = c("bray", "jaccard", "sorensen")) {
+# "jaccard" and "sorensen" use presence-absence; "wunifrac" / "uunifrac" are weighted (normalized)
+# and unweighted UniFrac on the bacterial ASV tree (`tree`, default load_bacterial_tree()).
+community_dist <- function(physeq, method = c("bray", "jaccard", "sorensen", "wunifrac", "uunifrac"), tree = NULL) {
   method <- match.arg(method)
   m <- as(otu_table(physeq), "matrix")
   if (taxa_are_rows(physeq)) m <- t(m)
+  if (method %in% c("wunifrac", "uunifrac")) {
+    if (is.null(tree)) tree <- load_bacterial_tree()
+    return(unifrac_dist(m, tree, weighted = method == "wunifrac"))
+  }
   if (method == "bray") {
     vegan::vegdist(m / rowSums(m), "bray")
   } else {
@@ -865,6 +889,35 @@ soil_taxa_by_isolate <- function(invam, isolates) {
     s <- colSums(soil_otu[soil_iso == i, , drop = FALSE])
     names(s)[s > 1]
   }, simplify = FALSE)
+}
+
+# soil_taxa_for_rule() ####
+# Soil-taxa list under a soil rule (decision 2026-11-03):
+#   "paired" (primary): soil_taxa_by_isolate(), the isolate's matched bulk soil.
+#   "any" (supplementary only): ASVs with > 1 read in at least one INVAM bulk-soil sample, applied to
+#     every isolate (including the two with failed soil libraries). NEON soils are never used.
+soil_taxa_for_rule <- function(invam, isolates, rule = c("paired", "any")) {
+  rule <- match.arg(rule)
+  if (rule == "paired") return(soil_taxa_by_isolate(invam, isolates))
+  so <- as(otu_table(invam), "matrix")
+  if (taxa_are_rows(invam)) so <- t(so)
+  any_taxa <- colnames(so)[colSums(so > 1) > 0]
+  sapply(unique(isolates), function(i) any_taxa, simplify = FALSE)
+}
+
+# soil_rule_arg() ####
+# Reads --soil_rule=paired|any from the Rscript command line (default "paired") and returns the rule
+# and the matching locations: compartment objects and statistics. The paired rule uses the standard
+# locations; the supplementary any-soil rule writes under .../supplement/any_soil/. See run_pipeline.sh.
+soil_rule_arg <- function() {
+  a <- grep("^--soil_rule=", commandArgs(trailingOnly = TRUE), value = TRUE)
+  rule <- if (length(a)) sub("^--soil_rule=", "", a[1]) else "paired"
+  stopifnot(rule %in% c("paired", "any"))
+  paths <- if (rule == "paired") list(comp = "./data/physeq/compartments", stats = "./output/stats") else
+    list(comp = "./data/physeq/compartments/supplement/any_soil", stats = "./output/stats/supplement/any_soil")
+  dir.create(paths$comp, showWarnings = FALSE, recursive = TRUE)
+  dir.create(paths$stats, showWarnings = FALSE, recursive = TRUE)
+  c(list(rule = rule), paths)
 }
 
 # plotting ####
