@@ -6,7 +6,11 @@
 #   - substrate overlap: share of pool ASVs/reads detected in the matched bulk soil
 #   - substrate resemblance: is a pool more similar to its own pot soil than to other pots'?
 #     share of reads from taxa not detected in any bulk soil; sterilized vs unsterilized, paired
-#   - host specificity of episporic vs endosporic communities (Fidelity, host = AMF species)
+#   - host specificity of episporic vs endosporic communities (Fidelity, host = AMF species; computed
+#     for the record, not reported)
+# Distances: weighted UniFrac (primary, decision 2026-11-02), Bray-Curtis, Jaccard, unweighted UniFrac.
+# The UniFrac tests run in their own seeded stream (withr::with_seed) after the Bray-Curtis/Jaccard
+# tests, so adding them leaves every other result in this script unchanged.
 
 ## packages ####
 library(tidyverse)
@@ -17,6 +21,7 @@ library(Fidelity)
 
 ## functions ####
 source("./R/functions.R")
+bac_tree <- load_bacterial_tree()
 set.seed(666)
 nperm <- 9999
 
@@ -60,8 +65,8 @@ write_csv(descriptives, "./output/stats/08_descriptives.csv")
 # RAW STERILIZED VS UNSTERILIZED POOLS ####
 # Treatment varies within isolate, so permutations are restricted within isolate.
 # The isolate effect itself is tested with free permutation.
-raw_tests <- map_dfr(c("bray", "jaccard"), function(meth) {
-  d <- community_dist(ps, meth)
+raw_test_one <- function(meth) {
+  d <- community_dist(ps, meth, tree = bac_tree)
   a <- adonis2(d ~ isolate + treatment, data = meta, by = "margin",
                permutations = how(blocks = meta$isolate, nperm = nperm))
   bd <- betadisper(d, meta$treatment)
@@ -79,7 +84,9 @@ raw_tests <- map_dfr(c("bray", "jaccard"), function(meth) {
                          mean(bd$distances[meta$treatment == "sterile"]),
                          mean(bd$distances[meta$treatment == "unsterile"])), "")
   )
-})
+}
+raw_tests <- map_dfr(c("bray", "jaccard"), raw_test_one)
+raw_tests <- bind_rows(raw_tests, withr::with_seed(666, map_dfr(c("wunifrac", "uunifrac"), raw_test_one)))
 write_csv(raw_tests, "./output/stats/08_raw_sterilized_vs_unsterilized.csv")
 
 # SUBSTRATE OVERLAP ####

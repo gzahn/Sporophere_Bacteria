@@ -5,3 +5,9 @@ bray,isolate (free permutation),27,122,1.9908487766462837,0.30584366903448484,1e
 jaccard,treatment (permutations within isolate),1,121,0.8811578310863438,0.005202005750310632,0.9178,
 jaccard,dispersion by treatment,1,148,0.006182125277598777,NA,0.9109,"mean distance to centroid: sterilized 0.684, unsterilized 0.684"
 jaccard,isolate (free permutation),27,122,1.761231742167033,0.2804620676069309,1e-4,
+wunifrac,treatment (permutations within isolate),1,121,1.1501519193908516,0.005977098974240979,0.2687,
+wunifrac,dispersion by treatment,1,148,0.9675823669694787,NA,0.2567,"mean distance to centroid: sterilized 0.294, unsterilized 0.281"
+wunifrac,isolate (free permutation),27,122,2.599626247328321,0.3652112078137885,1e-4,
+uunifrac,treatment (permutations within isolate),1,121,0.7104806348023662,0.003800267165469883,0.9524,
+uunifrac,dispersion by treatment,1,148,0.033197395903641236,NA,0.8312,"mean distance to centroid: sterilized 0.610, unsterilized 0.609"
+uunifrac,isolate (free permutation),27,122,2.4222283335737553,0.34898669915379193,1e-4,

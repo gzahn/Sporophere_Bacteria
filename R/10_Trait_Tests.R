@@ -10,6 +10,14 @@
 #   - presence-absence (Jaccard) for heavy ornamentation and wall investment
 #   - leave-one-ornamented-isolate-out sensitivity (heavy ornamentation, wall investment)
 #   - sterilization-efficacy tests: was sterilization less effective on heavily ornamented spores?
+# Distances: weighted UniFrac (primary, decision 2026-11-02) and Bray-Curtis get the full trait grid,
+# drop-one and the sterilization-effect test; Jaccard and unweighted UniFrac get the reduced grid
+# (heavy ornamentation and wall investment; episporic and raw unsterilized). The UniFrac sections run
+# last, in their own seeded stream, so the Bray-Curtis/Jaccard results are unchanged by them.
+# "three-class: low (<= 1 um) vs smooth" is flagged exploratory = TRUE in 10_trait_tests.csv
+# (decision 2026-11-03: in need of more careful study; supplementary at most).
+# Soil rule: --soil_rule=paired (default, primary) or --soil_rule=any (supplementary; outputs under
+# output/stats/supplement/any_soil/). See run_pipeline.sh.
 
 ## packages ####
 library(tidyverse)
@@ -19,6 +27,8 @@ library(ape)
 
 ## functions ####
 source("./R/functions.R")
+rule <- soil_rule_arg()
+bac_tree <- load_bacterial_tree()
 set.seed(666)
 nperm <- 9999        # primary tests
 nperm_sens <- 1999   # leave-one-out sensitivity
@@ -30,13 +40,13 @@ tree <- readRDS("./data/phylogeny/AMF_study_species_tree.rds")
 meta <- pool_metadata(ps, tree)
 otu <- otu_matrix(ps)
 sets <- list(
-  episporic = otu_matrix(readRDS("./data/physeq/compartments/episporic.RDS")),
-  endosporic = otu_matrix(readRDS("./data/physeq/compartments/endosporic.RDS")),
+  episporic = otu_matrix(readRDS(file.path(rule$comp, "episporic.RDS"))),
+  endosporic = otu_matrix(readRDS(file.path(rule$comp, "endosporic.RDS"))),
   raw_unsterilized = otu[meta$treatment == "unsterile", ],
   raw_sterilized = otu[meta$treatment == "sterile", ]
 )
 sets <- lapply(sets, function(M) M[rowSums(M) > 0, colSums(M) > 0])
-dist_of <- function(M, method) if (method == "bray") vegdist(M / rowSums(M), "bray") else vegdist((M > 0) * 1, "jaccard", binary = TRUE)
+dist_of <- function(M, method) if (method == "wunifrac") unifrac_dist(M, bac_tree, TRUE) else if (method == "uunifrac") unifrac_dist(M, bac_tree, FALSE) else if (method == "bray") vegdist(M / rowSums(M), "bray") else vegdist((M > 0) * 1, "jaccard", binary = TRUE)
 meta_of <- function(M) meta[match(rownames(M), meta$sample_id), ]
 
 # TRAIT TESTS ####
@@ -64,7 +74,6 @@ for (k in c("episporic", "raw_unsterilized")) for (sp in specs[1:2]) for (st in 
   trait_tests[[length(trait_tests) + 1]] <- run_spec(sets[[k]], "jaccard", sp, st, nperm) %>% mutate(set = k)
 }
 trait_tests <- as_tibble(bind_rows(trait_tests)) %>% relocate(set, distance, test, strata)
-write_csv(trait_tests, "./output/stats/10_trait_tests.csv")
 
 # LEAVE-ONE-ORNAMENTED-ISOLATE-OUT ####
 orn_isolates <- meta %>% filter(orn > 0) %>% distinct(isolate, g_spp, orn) %>% arrange(orn)
@@ -79,14 +88,13 @@ for (i in c("none", orn_isolates$isolate)) for (k in c("episporic", "raw_unsteri
 drop_one <- as_tibble(bind_rows(drop_one)) %>%
   left_join(orn_isolates %>% rename(dropped = isolate, dropped_species = g_spp, dropped_ornamentation = orn), by = "dropped") %>%
   relocate(set, dropped, dropped_species, dropped_ornamentation, test, strata)
-write_csv(drop_one, "./output/stats/10_drop_one_isolate.csv")
 
 # STERILIZATION EFFICACY ####
 # If ornamentation sheltered bacteria from hypochlorite, heavily ornamented isolates should show
 # (A) a smaller within-isolate sterilization effect on composition and (B) a smaller share of their
 # unsterilized reads removed by sterilization (classified episporic). Permutation test on the
 # regression slope (heavily ornamented vs other isolates), free and within family; two-sided.
-soil_taxa <- soil_taxa_by_isolate(soil, meta$isolate)
+soil_taxa <- soil_taxa_for_rule(soil, meta$isolate, rule$rule)
 comp <- derive_compartments(otu, meta$isolate, meta$treatment, soil_taxa, classify = FALSE)
 ra <- otu / rowSums(otu)
 iso <- meta %>% distinct(isolate, .keep_all = TRUE) %>% select(isolate, family, orn_high)
@@ -121,9 +129,58 @@ efficacy_tests <- map_dfr(c("sterilization_effect", "episporic_read_share"), fun
          n_heavily_ornamented = sum(efficacy$orn_high == 1), n_other = sum(efficacy$orn_high == 0),
          t = a[["t"]], df = a[["df"]], P = a[["P"]], P_within_family = b[["P"]])
 })
-write_csv(efficacy, "./output/stats/10_sterilization_efficacy_by_isolate.csv")
-write_csv(efficacy_tests, "./output/stats/10_sterilization_efficacy_tests.csv")
+
+# UNIFRAC ####
+# Weighted UniFrac (primary): the full trait grid on all four sets, unrestricted and within family,
+# leave-one-ornamented-isolate-out, and the sterilization-effect test (metric A with weighted UniFrac
+# in place of Bray-Curtis; metric B, the episporic read share, does not depend on the distance).
+# Unweighted UniFrac: the reduced grid used for Jaccard.
+uf <- withr::with_seed(666, {
+  tt <- list()
+  for (k in names(sets)) for (sp in specs) for (st in list(NULL, "family")) {
+    tt[[length(tt) + 1]] <- run_spec(sets[[k]], "wunifrac", sp, st, nperm) %>% mutate(set = k)
+  }
+  for (k in c("episporic", "raw_unsterilized")) for (sp in specs[1:2]) for (st in list(NULL, "family")) {
+    tt[[length(tt) + 1]] <- run_spec(sets[[k]], "uunifrac", sp, st, nperm) %>% mutate(set = k)
+  }
+  d1 <- list()
+  for (i in c("none", orn_isolates$isolate)) for (k in c("episporic", "raw_unsterilized")) {
+    M <- sets[[k]]
+    if (i != "none") M <- M[meta_of(M)$isolate != i, ]
+    for (sp in specs[1:2]) for (st in list(NULL, "family")) {
+      d1[[length(d1) + 1]] <- run_spec(M, "wunifrac", sp, st, nperm_sens) %>% mutate(set = k, dropped = i)
+    }
+  }
+  eff <- map_dfr(iso$isolate, function(i) {
+    r <- which(meta$isolate == i); s <- r[meta$treatment[r] == "sterile"]; u <- r[meta$treatment[r] == "unsterile"]
+    D <- as.matrix(unifrac_dist(otu[r, ], bac_tree, TRUE)); dimnames(D) <- list(r, r)
+    within <- c(D[as.character(s), as.character(s)][upper.tri(diag(length(s)))],
+                D[as.character(u), as.character(u)][upper.tri(diag(length(u)))])
+    tibble(isolate = i, sterilization_effect_wunifrac = mean(D[as.character(s), as.character(u)]) - mean(within))
+  })
+  y <- eff$sterilization_effect_wunifrac; x <- iso$orn_high[match(eff$isolate, iso$isolate)]
+  fam <- iso$family[match(eff$isolate, iso$isolate)]
+  a <- perm_slope(y, x, fam, FALSE); b <- perm_slope(y, x, fam, TRUE)
+  eff_test <- tibble(metric = "sterilization_effect_wunifrac",
+                     mean_heavily_ornamented = mean(y[x == 1]), mean_other = mean(y[x == 0]),
+                     n_heavily_ornamented = sum(x == 1), n_other = sum(x == 0),
+                     t = a[["t"]], df = a[["df"]], P = a[["P"]], P_within_family = b[["P"]])
+  list(trait_tests = as_tibble(bind_rows(tt)), drop_one = as_tibble(bind_rows(d1)), efficacy = eff, efficacy_test = eff_test)
+})
+
+# EXPORT ####
+trait_tests <- bind_rows(trait_tests, uf$trait_tests %>% relocate(set, distance, test, strata)) %>%
+  mutate(exploratory = test == "three-class: low (<= 1 um) vs smooth")
+drop_one <- bind_rows(drop_one, uf$drop_one %>%
+  left_join(orn_isolates %>% rename(dropped = isolate, dropped_species = g_spp, dropped_ornamentation = orn), by = "dropped") %>%
+  relocate(set, dropped, dropped_species, dropped_ornamentation, test, strata))
+efficacy <- efficacy %>% left_join(uf$efficacy, by = "isolate")
+efficacy_tests <- bind_rows(efficacy_tests, uf$efficacy_test)
+write_csv(trait_tests, file.path(rule$stats, "10_trait_tests.csv"))
+write_csv(drop_one, file.path(rule$stats, "10_drop_one_isolate.csv"))
+write_csv(efficacy, file.path(rule$stats, "10_sterilization_efficacy_by_isolate.csv"))
+write_csv(efficacy_tests, file.path(rule$stats, "10_sterilization_efficacy_tests.csv"))
 
 options(width = 200)
-print(trait_tests %>% mutate(across(where(is.numeric), ~ round(.x, 3))) %>% select(set, distance, test, strata, df_term, df_resid, F, partial_R2, P), n = 100, width = Inf)
+print(trait_tests %>% mutate(across(where(is.numeric), ~ round(.x, 3))) %>% select(set, distance, test, strata, df_term, df_resid, F, partial_R2, P), n = 300, width = Inf)
 print(efficacy_tests, width = Inf)
