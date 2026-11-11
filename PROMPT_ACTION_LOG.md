@@ -454,3 +454,226 @@
 **Actions taken:** Read-only check. Staphylococcus is in 0 of 4 negative controls and Ralstonia in 1 (0.02% of that control's reads); both occur in deeper rather than shallower pools (Ralstonia present median 120,895 vs absent 36,664 reads, Spearman rho = 0.29, P = 0.0004; Staphylococcus 89,900 vs 50,302, P = 0.11), opposite to a low-biomass contaminant pattern; 11-13 isolates each. Corrected an earlier statement: only Staphylococcus is higher in sterilized pools (0.34% vs 0.04%); Ralstonia is higher in unsterilized (0.22% vs 0.05%). Project memory updated to stop describing them as contaminants. No pipeline files changed.
 
 **Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-03 (g)
+
+**Prompt summary:** Deep code and statistics check of the whole codebase before sending the repo to collaborators. No new files outside a sandbox except a `report.md`; nothing overwritten. Report to list findings, suggested edits, and an ordered table of every result with effect sizes, P values, CIs and figures.
+
+**Actions taken:** Read every script (R/00-16, functions.R, run_pipeline.sh), README, AGENTS.md, all tables in `output/stats/` and the main and supplementary figures. Ran read-only numerical checks from the scratch directory (adjusted R2 vs vegan `RsquareAdj(dbrda)`, partial R2 and F vs `adonis2(by = "margin")`, `permute::how(blocks = character)`, R/10b vs R/08 sterilization R2, jackknife SE, UniFrac invariance to tree pruning, CaGg counts, pool and soil depths, PCoA eigenvalues, R/05 filter footprint). Wrote `report.md` at the repository root.
+
+**Key findings:** (1) `R/05_Clean_Physeq.R` lines 39-42 use `subset_taxa()` for the chloroplast and mitochondria filters; `NA` ranks are dropped, so 4,141 ASVs unclassified at Family or Class (22.7% of spore-pool reads, 28% of soil reads, mostly Acidobacteriota subgroups, Chloroflexota KD4-96/AD3, Elsterales, uncalled Bacillota; 56% of those spore reads never in any soil) were removed unintentionally, and pool SB216 was lost as a failed library. The chloroplast rule also tests Class where SILVA 138.2 uses Order. Fix given; the bacterial tree covers only the current 9,741 ASVs, so fixing means rebuilding the tree or restricting UniFrac to tree-covered ASVs. Decision left to Geoff. (2) No depth floor for composition analyses (episporic pool with 27 reads; 18 raw pools under 1,000). (3) Several R/08, R/11 and R/12 tests lack effect sizes or CIs. (4) "Partial R2" is SS_term/SS_total; define it and its positive-floor CI in the Methods. (5) Stale "bootstrap" comments in R/13, R/09 and functions.R; "25 of 26 soils" in R/08c should be 24. Everything verified numerically agreed with the independent implementation.
+
+**Files modified:** new `report.md`; `PROMPT_ACTION_LOG.md`. No pipeline file, object, statistic or figure changed.
+
+## 2026-11-04 (a)
+
+**Prompt summary:** Act on the R/05 finding from the 2026-11-03 review. Fix the chloroplast/mitochondria filter so unclassified ASVs are kept, rebuild the bacterial tree in R (ML, RNA-aware alignment, midpoint root), re-run the whole pipeline, then update AGENTS.md, README and report.md. Leave at least 4 cores free.
+
+**Actions taken:** Tagged `pre-r05-fix-2026-11-04`. R/05: Geoff moved the chloroplast test to Order; filters rewritten as `!(Order %in% "Chloroplast")` / `!(Family %in% "Mitochondria")` so `NA` ranks are kept, with a `stopifnot()` that only the counted ASVs are removed; exploratory greps dropped. R/05 re-run: removed 51 chloroplast and 12 mitochondrial ASVs; spore pools now 13,266 ASVs (was 9,741) and 151 pools (SB216 back); bulk soil 8,888 ASVs; NEON 1,066. R/06 rewritten: DECIPHER `AlignSeqs()` on an RNAStringSet (structure-aware; Wright 2020), `AdjustAlignment()`, `Treeline(method = "ML", GTR+G4, maxIterations = 60, root = 0)`, 16 processors, `set.seed(666)`; saves `data/phylogeny/bacterial_ASV_tree_ML.{rds,nwk}`, the alignment and a sessionInfo file. A 2,000-ASV timing test (scratch only) aligned in 2 min and had not converged after 55 rounds in 78 min, so Geoff chose to cap ML at 60 rounds (an iteration cap keeps the seed reproducible; maxTime does not). `load_bacterial_tree()` now reads the ML tree and checks it is rooted; the old NJ tree files remain on disk unused. `run_pipeline.sh` builds the tree after R/05 if the ML tree file is missing. Launched detached (`setsid nohup`, `logs/run_2026-11-04.sh`): R/06, then `bash run_pipeline.sh`. Logs in `logs/` (gitignored); progress markers in `logs/status_2026-11-04.txt`.
+
+**Files modified:** `R/05_Clean_Physeq.R`, `R/06_Add_Phylogeny.R`, `R/functions.R`, `run_pipeline.sh`, `.gitignore`, `PROMPT_ACTION_LOG.md`; R/05 outputs in `data/physeq/` regenerated. Pending: tree, pipeline outputs, AGENTS.md / README / report.md updates.
+
+## 2026-11-05 (a)
+
+**Prompt summary:** ML tree too slow (round 12 of 60 after 20 h; ~78 h more). Stop it, clean up, and restart everything with DECIPHER's default ME tree.
+
+**Actions taken:** Killed the 2026-11-04 detached run (no tree or pipeline outputs had been written; pipeline had not started). Removed its logs and run script and the scratch timing-test outputs. R/06 now calls `Treeline(aln, method = "ME", root = 0)` with all other arguments at their defaults; with the default `model`, ME builds on uncorrected `DistanceMatrix()` distances. Outputs renamed `data/phylogeny/bacterial_ASV_tree_ME.{rds,nwk}` plus `_sessionInfo.txt`; `load_bacterial_tree()` and `run_pipeline.sh` updated to match. Relaunched detached (`logs/run_2026-11-05.sh`): R/06, then `bash run_pipeline.sh`; status in `logs/status_2026-11-05.txt`.
+
+**Files modified:** `R/06_Add_Phylogeny.R`, `R/functions.R`, `run_pipeline.sh`, `PROMPT_ACTION_LOG.md`. Pending: tree, pipeline outputs, AGENTS.md / README / report.md updates.
+
+## 2026-11-05 (b)
+
+**Prompt summary:** Stop the default-ME run and use the best available substitution correction (e.g. TN93+F) so branch lengths are not built from uncorrected distances.
+
+**Actions taken:** Killed the 2026-11-05 (a) run two minutes in (alignment stage; nothing written) and removed its logs. R/06 now calls `Treeline(aln, method = "ME", model = "TN93+F", root = 0)`: TN93+F is the most general correction `DistanceMatrix()` supports (GTR is not offered for pairwise distances) and is DECIPHER's own fallback when building ML starting trees. Comments in R/06, `run_pipeline.sh` and `load_bacterial_tree()` updated. Relaunched detached (`logs/run_2026-11-05.sh`, started 09:19).
+
+**Files modified:** `R/06_Add_Phylogeny.R`, `R/functions.R`, `run_pipeline.sh`, `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-05 (c)
+
+**Prompt summary:** Computer froze; check on the tree build and restart if needed.
+
+**Actions taken:** The 09:19 run was dead. The previous boot ended in a system suspend (11:09, again 11:18) and the machine came back with a fresh boot at 11:19; journal shows no OOM kill. At death the alignment was done (13,266 sequences x 754 columns, 14.7 min) and the ME search was on candidate tree #7; nothing had been written. Old log kept as `logs/06_tree_2026-11-05_attempt1_died-at-suspend.log`. Relaunched the same `logs/run_2026-11-05.sh` (R/06, then `run_pipeline.sh`) detached under `systemd-inhibit --what=sleep:idle` so the machine cannot suspend mid-run; started 16:36.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`; `logs/` (gitignored).
+
+## 2026-11-09 (a)
+
+**Prompt summary:** Check on the tree build.
+
+**Actions taken:** Read-only check. The ME search converged on its own at candidate tree #172 (length 186.599; 3,530.9 min, about 59 h), then R/06 crashed at export: `WriteDendrogram(dend, file = nwk_tmp, quoteLabels = FALSE)` uses an argument the installed DECIPHER does not have (it takes `quote =`). The dendrogram was only in memory, so nothing was saved; the pipeline never started (`TREE FAILED Sun Nov 8 03:41`). The bug was introduced in the 2026-11-04 R/06 rewrite and was not exercised by the timing test, which never reached export. Verified on a 20-sequence toy set in the scratch directory that `WriteDendrogram(dend, file = f, quote = "")` gives a rooted Newick that `ape::read.tree()` reads with the right labels. No files changed; fix and relaunch awaiting Geoff.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-09 (b)
+
+**Prompt summary:** Fix R/06, cap the ME search at 50 rounds, run a 50-ASV end-to-end test, schedule the rerun for 17:00 today; any other speed-ups?
+
+**Actions taken:** R/06: `Treeline(..., maxIterations = 50)`; alignment saved right after it is built and the raw dendrogram (`bacterial_ASV_tree_ME_dendrogram.rds`) right after Treeline, before any conversion; export fixed to `WriteDendrogram(dend, file = nwk_tmp, quote = "")`; header comment and sessionInfo line record the cap and why (uncapped run converged at round 172 after 59 h; round 57 was within 0.03% of the final length). Test: `Rscript R/06_Add_Phylogeny.R --subset=50 --outdir=<scratch>` exited 0 and wrote all five files; tree rooted, 50 tips all spore-pool ASV sequences, Newick equals RDS, no negative branches; `load_bacterial_tree()` + `unifrac_dist()` on it ran (distances 0 to 0.92). New `logs/run_2026-11-09.sh` (R/06 then `run_pipeline.sh`; logs `logs/{06_tree,pipeline,status}_2026-11-09.*`, the 2026-11-05 logs kept). Scheduled with a systemd user timer `sporo-tree-2026-11-09.timer` at 2026-11-09 17:00, run under `systemd-inhibit --what=sleep:idle`; confirmed Rscript, library paths and DECIPHER 3.4.0 resolve in the systemd user environment. Linger is off, so logging out (not locking) would stop it.
+
+**Files modified:** `R/06_Add_Phylogeny.R`, `PROMPT_ACTION_LOG.md`; `logs/run_2026-11-09.sh` (gitignored).
+
+## 2026-11-09 (c)
+
+**Prompt summary:** Cap the ME search at 10 rounds, use at most 4 cores, start at 15:00 today.
+
+**Actions taken:** R/06: `maxIterations = 10` (header: round 7 of the uncapped run was within 0.2% of its final length); `nproc <- min(4, parallel::detectCores())`. The pipeline's own parallelism (R/09 3 workers x 2 UniFrac threads, R/10b 4 x 2, R/08b mclapply) left untouched; instead the whole run is pinned to CPUs 0-3 with `taskset`, which R child processes inherit (checked: `Cpus_allowed_list: 0-3`; results unaffected, only speed). Cancelled the 17:00 timer; new systemd user timer `sporo-tree-2026-11-09b.timer` at 2026-11-09 15:00 runs `systemd-inhibit ... taskset -c 0-3 bash logs/run_2026-11-09.sh`. Expected: alignment ~15 min (4 cores, may be slower than before), tree ~3.5 h, then the pipeline.
+
+**Files modified:** `R/06_Add_Phylogeny.R`, `PROMPT_ACTION_LOG.md`; `logs/run_2026-11-09.sh` (gitignored).
+
+## 2026-11-09 (d)
+
+**Prompt summary:** Use 8 cores instead of 4 if the run benefits.
+
+**Actions taken:** It does: the pipeline peaks at 8 concurrent threads (R/10b 4 workers x 2 UniFrac threads; R/09 3 x 2) and the R/06 alignment is multithreaded (the Treeline search itself is essentially single-threaded). R/06 `nproc <- min(8, parallel::detectCores())`. Replaced timer `sporo-tree-2026-11-09b` with `sporo-tree-2026-11-09c` (still 2026-11-09 15:00), now `taskset -c 0-7`.
+
+**Files modified:** `R/06_Add_Phylogeny.R`, `PROMPT_ACTION_LOG.md`; `logs/run_2026-11-09.sh` (gitignored).
+
+## 2026-11-09 (e)
+
+**Prompt summary:** Is it running?
+
+**Actions taken:** The 15:00 run failed at 15:14 right after alignment: `Treeline` requires `maxIterations >= minIterations` (default 40), so `maxIterations = 10` alone is rejected. The 50-ASV test had been run with the 50-round cap and was not repeated after the change to 10. Fixed in R/06 with `minIterations = 10, maxIterations = 10`. Re-ran the 50-ASV end-to-end test with the exact final settings under `taskset -c 0-7`: exit 0, search stopped at round 10, all five files written, rooted, no negative branches, `unifrac_dist()` runs. Failed-run logs kept as `logs/*_2026-11-09_attempt1*`. Relaunched immediately as systemd user unit `sporo-tree-2026-11-09d` (same inhibit + taskset 0-7 wrapper).
+
+**Files modified:** `R/06_Add_Phylogeny.R`, `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (a)
+
+**Prompt summary:** Check in on the run.
+
+**Actions taken:** Read-only check. Run `sporo-tree-2026-11-09d` completed: alignment 14.4 min (13,266 x 754), ME tree 159.4 min (10 rounds, best tree #10), `TREE DONE` 19:00, `ALL DONE` 20:56 on 2026-11-09. Tree files written to `data/phylogeny/bacterial_ASV_tree_ME.*` plus the raw dendrogram. Pipeline log has no errors; warnings are benign (Wilcoxon exact-P ties, Fidelity import masking, stat_ellipse convergence and "too few points" in figures). 109 output files regenerated; the only files older than the run are the five kept on purpose (unsuffixed Fig1-3 PNGs, `glomeribacter_sra_map.png`, `spore_and_bacteria.png`). Still pending: AGENTS.md / README / report.md updates and a look at how results moved after the R/05 fix and new tree.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (b)
+
+**Prompt summary:** Compare results before and after the R/05 filter fix and new tree, before updating docs.
+
+**Actions taken:** Sandbox script `R/sandbox_2026-11-11/compare_pre_post_R05_fix.R` joins every numeric cell of 28 stats tables at git HEAD (old: 9,741 ASVs, NJ tree) against the 2026-11-09 outputs (13,266 ASVs, ME tree); 15,074 values matched. Outputs in `output/sandbox_2026-11-11/`: `compare_all_numeric.csv`, `compare_P_crossing_0.05.csv` (24 rows), `compare_unmatched_rows.csv`, `compare_summary.md`. Main points: isolate identity, sterilization null, substrate control, alpha, soil overlap, CaGg results unchanged in substance. Jackknife CIs for isolate-within-species surface-minus-interior now just include 0 (wUniFrac −0.114 [−0.234, 0.006]; Bray still excludes 0). A weighted-UniFrac-only trait signal appears on the surface (traits | phylogeny episporic P 0.22 → 0.043; trait compartment contrasts P ≈ 0.01-0.05); Bray and Jaccard unchanged, so this comes from the tree, not the restored ASVs. No pipeline file, object, statistic or figure changed.
+
+**Files modified:** new `R/sandbox_2026-11-11/compare_pre_post_R05_fix.R`, `output/sandbox_2026-11-11/*`; `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (c)
+
+**Prompt summary:** Geoff disagrees with calling the new surface trait signal tree-sensitive: the ME tree is more accurate than the old NJ tree, and all UniFrac is tree-dependent. The signal is a secondary main-text result, neither the headline nor Supplement material.
+
+**Actions taken:** Reworded `output/sandbox_2026-11-11/compare_summary.md` to drop the tree-artifact framing. Saved the framing decision to project memory (writing framing note) for the AGENTS.md / README / report.md updates and later drafting.
+
+**Files modified:** `output/sandbox_2026-11-11/compare_summary.md`, `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (d)
+
+**Prompt summary:** Update AGENTS.md, README and report.md for the R/05 fix, the ME tree and the 2026-11-09 results.
+
+**Actions taken:** AGENTS.md: UniFrac on the R/06 tree; new decision bullets for the bacterial tree (alignment, Treeline ME TN93+F, 10 rounds, why) and the surface trait signal (secondary main text; not "tree-sensitive"; Bray-Curtis points the same way, more weakly, episporic traits | phylogeny P = 0.09 and raw heavy-ornamentation contrast P = 0.004; Jaccard does not); eight shallow soils, not nine; R/05 and R/06 table rows; tree moved from fixed inputs to rebuilt objects; tag `pre-r05-fix-2026-11-04` (verified = a04d396, 9,741 ASVs). README: 151 pools / 13,266 ASVs, tree recipe in the statistics paragraph, R/06 now part of the pipeline (runs only if the tree is missing), run time, DECIPHER in Software, pre-fix tag. Comment fixes: R/06 header date, `load_bacterial_tree()` comment, `run_pipeline.sh` R/06 line, R/08c header (136 of 151 pools, 24 of 26 soils). report.md: dated update note; 3.1 marked resolved with the fix as done; 3.2, 3.3, 3.8, 3.9 numbers updated; 3.10 resolved; note that section 4 checks ran on pre-fix data; section 5 regenerated from the new tables (5.6 now includes the trait contrasts); edit list and limits updated. Numbers pulled with `R/sandbox_2026-11-11/report_numbers.R` and direct table reads. Corrected my earlier statement (2026-11-11 b, c) that Bray-Curtis does not show the surface trait signal in `compare_summary.md` and project memory. New observation recorded in report 5.10: Bacillota with no class call (restored by the fix) are now the most abundant and most spore-enriched label (5.9% of spore reads; 14 isolates, 0 soils).
+
+**Files modified:** `AGENTS.md`, `README.md`, `report.md`, `R/06_Add_Phylogeny.R`, `R/functions.R`, `R/08c_Alpha_Diversity.R`, `run_pipeline.sh`, `output/sandbox_2026-11-11/compare_summary.md`, new `R/sandbox_2026-11-11/report_numbers.R`, `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (e)
+
+**Prompt summary:** Convert report.md to PDF with pandoc to send to collaborators.
+
+**Actions taken:** Fixed one stale value in report.md 3.8 (eight shallow soils, nine before the R/05 fix). Rendered `report.pdf` (11 pages) with pandoc 3.1.3 and pdflatex (lualatex failed on a font-cache error): 2 cm margins, 10 pt, table of contents, footnotesize tables, Unicode mappings for − ≤ ≥ ² µ, and a Lua filter that sets plain code spans as `\nolinkurl` so long file names wrap in table cells (header and filter in the session scratch directory). Checked page images for overflow.
+
+**Files modified:** `report.md`, new `report.pdf`, `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (f)
+
+**Prompt summary:** Make a send-off version of the report about findings only: analysis methods and results kept separate, no fixes or earlier result versions; apply to both md and pdf.
+
+**Actions taken:** Moved the code-review report and its PDF to `output/sandbox_2026-11-11/report_code_review_2026-11-11.{md,pdf}` (kept as the review record). Wrote a new `report.md` for co-authors: overview; Methods (samples and data, endemic compartments, distances and the ME tree, host predictors, statistical framework, specific analyses); Results in nine sections with effect sizes, jackknife CIs and P values from the 2026-11-09 run (same numbers as the regenerated review section 5, file-source columns and figure references dropped). Checked the draft against the tables and corrected five points before rendering (substrate count wording, reads vs ASVs for the no-substrate share, CaGg host wording since MN408A is Gigasporaceae, jackknife t df, style). Rendered `report.pdf` (7 pages) with pandoc/pdflatex as before.
+
+**Files modified:** new `report.md`, `report.pdf`; moved review files to `output/sandbox_2026-11-11/`; `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (g)
+
+**Prompt summary:** Keep the compartment definitions. Add the whole-spore community definition and its uses; put figures in the report next to the results they show (both Venns right after the definitions); give every result its effect size, CI, test, statistic, df and P.
+
+**Actions taken:** New sandbox script `R/sandbox_2026-11-11/report_extra_stats.R` (pipeline functions, seed 666, outputs only to `output/sandbox_2026-11-11/`) computes what the pipeline does not yet write: jackknife CIs for the all-pools isolate R² (4 distances) and for the dispersion difference; partial R² with jackknife CIs for the R/08b substrate tests (weighted UniFrac; checked equal to `08b_substrate_tests.csv` within 1e-8); HL estimates and CIs for the no-substrate and neutral-model Wilcoxon tests and the matched-substrate overlap; t intervals for the sterilization-efficacy differences; Fisher-z CIs for trait-phylogeny correlations; and a weighted UniFrac figure of the label-swap compartment contrasts (`report_fig_compartment_contrasts.png`; Fig 3B lacks the trait-block contrasts). Rewrote `report.md`: section renamed "Bacterial communities analysed" with the whole-spore definition and its two roles; a sentence on the small matched-substrate overlap; a methods note that the label-swap null need not centre on zero; tables now Result / effect size [95% CI] / test and statistic (df) / P throughout; 11 figures placed in the text (Venn overall and by isolate, Fig 1, Fig 2, Fig 5, Fig S1, the new contrast figure, Fig S3, Fig 3, Fig 4, genus enrichment). Rendered `report.pdf` (15 pages; float placement H added to the pandoc header).
+
+**Notes:** the sandbox-computed CIs and the contrast figure should move into the pipeline (R/08, R/08b, R/10, R/12, R/13) before publication; the report currently points at the sandbox figure.
+
+**Files modified:** `report.md`, `report.pdf`, new `R/sandbox_2026-11-11/report_extra_stats.R`, new `output/sandbox_2026-11-11/report_extra_stats.csv`, `report_trait_phylogeny_correlation_CIs.csv`, `report_fig_compartment_contrasts.png`, `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (h)
+
+**Prompt summary:** For Lily, a CSV of bacterial genera that are important or stand out between key factor levels (e.g. episporic vs endosporic); a stacked bar chart of the top 50 genera (relative abundance summing to 1, other genera grey) for each AMF isolate, grouped by a spore trait; add the chart to the report.
+
+**Actions taken:** New `R/17_Genus_Contrasts.R` (co-author resource; reads the R/15 genus tables; isolates as units; eps = 1e-4 as in R/15). Contrasts per genus: episporic vs endosporic and unsterilized vs sterilized (paired, HL log2 ratio, Wilcoxon signed-rank); heavy ornamentation vs rest (HL shift, rank-sum) and wall investment (Spearman, Fisher-z CI) in whole-spore, episporic and endosporic sets; R/15 spore-vs-substrate merged; BH FDR within contrast and set. No genus reaches FDR < 0.05 in any within-spore contrast (lowest 0.31), so calls have two tiers: standout (FDR < 0.05, CI excluding 0) and candidate (unadjusted P < 0.01, CI excluding 0, at least two-fold), plus "only in" flags (paired contrasts; for ornamentation only "only in heavily ornamented isolates", because "only in rest" is uninformative with 4 vs 24 isolates). Candidates: 16 genera higher in the endosporic compartment (mostly Actinomycetota and Pseudomonadota); 87 genera endosporic-only and 14 episporic-only; 1 sterilized-higher; Chloroflexota KD4-96 and Thermomicrobiales JG30-KF-CM45 lower on heavily ornamented whole spores; Lachnospiraceae higher in heavy endosporic; Nitrospira decreases with wall investment. Outputs: `output/stats/coauthor/17_genus_contrasts_long.csv`, `17_genus_standouts.csv` (314 genera), `17_genus_standouts_columns.csv`, `17_top50_genera_stacked_by_isolate.csv`, `output/figs/coauthor/17_top50_genera_stacked_by_isolate.png` (rows whole spore / episporic / endosporic; columns heavy vs low-or-smooth ornamentation; isolates ordered by wall investment; colours grouped by phylum with interleaved shades). Noted SC705-13's endosporic compartment is one pool with one Caulobacter ASV (623 reads). Added R/17 to `run_pipeline.sh` (part 3), README and the AGENTS.md script table. Report: methods bullet extended, Results 8 gains a screening summary table and the stacked-bar figure; PDF re-rendered (16 pages).
+
+**Files modified:** new `R/17_Genus_Contrasts.R` and its outputs; `run_pipeline.sh`, `README.md`, `AGENTS.md`, `report.md`, `report.pdf`, `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (i)
+
+**Prompt summary:** Zip the R/17 files for Lily into the project root.
+
+**Actions taken:** Created `lily_genus_files_2026-11-11.zip` (1.1 MB; flat): `17_genus_standouts.csv`, `17_genus_standouts_columns.csv`, `17_genus_contrasts_long.csv`, `17_top50_genera_stacked_by_isolate.csv`, `17_top50_genera_stacked_by_isolate.png`. Not gitignored; not committed.
+
+**Files modified:** new `lily_genus_files_2026-11-11.zip`, `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (j)
+
+**Prompt summary:** Update the 2026-11-03 results compilation for the shared Google Doc.
+
+**Actions taken:** Wrote `results_list_2026-11-11.md` (repo root) in the same structure, with verdicts relative to the 2026-11-03 list and every number refreshed from the 2026-11-09 outputs (plus report sandbox CIs where cited). Framework notes the R/05 fix and the ME tree. Main changes: counts (151 pools, 13,266 ASVs); "what sterilization removes carries trait information" restored from DROP (weighted UniFrac raw heavy-ornamentation contrast P = 0.012; traits unique 0.034, total 0.020); NEW surface trait signal (episporic traits | phylogeny P = 0.043; episporic − endosporic trait contrasts P = 0.046 / 0.032), framed as secondary main text and not tree-sensitive; joint trait effect stronger (P = 0.0087); heavy ornamentation within family now 0.088; raw identity contrast P = 0.012 vs compartments 0.084; spore shape now P = 0.043 unrestricted; sterilization-efficacy wording corrected (means lean the failure-predicted way, n.s.; the 2026-11-03 statement was already inaccurate for Bray-Curtis); not-in-source lineages extended; NEW unassigned Bacillota and R/17 genus screen; two new decisions (Bacillota identification, efficacy wording).
+
+**Files modified:** new `results_list_2026-11-11.md`, `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (k)
+
+**Prompt summary:** Look for interesting patterns in famous plant-associated bacteria (rhizobia such as Bradyrhizobium and Rhizobium, plant-growth promoters, pathogens) for the Discussion; Lily will follow up.
+
+**Actions taken:** Sandbox `R/sandbox_2026-11-11/famous_taxa.R` (read-only; outputs `output/sandbox_2026-11-11/famous_taxa_profile.csv`, `famous_taxa_asv_detail.csv`). Profiled 29 genera (role, ASVs, prevalence by pool / treatment / isolate / family, top isolates, concentration, dominant-ASV spread, soil detection, endosporic vs episporic occurrences, species calls, R/15 and R/17 screens, negative controls). Ad hoc checks: extreme pools; interior lean against the baseline endosporic share of occurrences (0.646, binomial); per-control reads.
+
+**Key results:** Bradyrhizobium on all 28 isolates and 100 of 151 pools (2.2% mean), dominated by one ASV called B. elkanii (92 pools, 17 hosts, 18 of 26 soils): a common soil genotype, modestly spore-enriched (log2 1.2, FDR 0.11), lower on heavily ornamented whole spores (HL −1.9, P = 0.061 uncorrected); its 80.8% pool is a 651-read library. Rhizobia lean to the interior: Rhizobium paired episporic − endosporic log2 −2.6 [−4.3, −0.5], P = 0.011 (FDR 0.31); Devosia 82% of occurrences endosporic (binomial P = 0.0004); Neorhizobium 13 of 13 endosporic and absent from soils; Mesorhizobium and Rhizobium spore-enriched (log2 1.7–1.9, FDR 0.08–0.13). Rhizobium species calls phaseoli and mesosinicum; Mesorhizobium plurifarium. Rhodococcus strictly surface (7 episporic, 0 endosporic, unsterilized pools only; P = 0.0007). Pasteuria (nematode parasite) on 9 isolates but 94% of reads in Ra. verrucosa HA150A-15 (sterilized 15.4%), absent from soils. Pathogen genera mostly trace or single-isolate: Agrobacterium (A. fabrum call, 3 hosts, no soil), Curtobacterium (98% of reads in FL736A-12), Streptomyces puniciscabiei (scab-associated call, 4 hosts), Rathayibacter / Erwinia / Pantoea traces; Ralstonia pickettii / insidiosa spore-only. Endospore formers (Paenibacillus, Bacillus, Pasteuria) may read as "interior" through bleach resistance. Negative controls: kit blank SB208 and swab SB199 contain none of these genera; the two spore-lab environmental controls SB243/SB244 carry rhizobia (SB244: Rhizobium 5,661 reads = 7.4%, Bradyrhizobium 2,651, Devosia 2,412). Low-depth pools (SB123, SB13, SB124; 651–844 reads) produce the single-taxon extremes (Bradyrhizobium, Methylobacterium, Staphylococcus).
+
+**Files modified:** new `R/sandbox_2026-11-11/famous_taxa.R`, `output/sandbox_2026-11-11/famous_taxa_profile.csv`, `famous_taxa_asv_detail.csv`, `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (l)
+
+**Prompt summary:** Geoff: decontam did not remove the taxa found in the negative controls; presumably not significant as contaminants?
+
+**Actions taken:** Read-only investigation. decontam was run once (one sequencing run) in `build_asv_table()` (`R/functions.R:490-505`): `isContaminant(seqtab.nochim, neg = metadata$control, normalize = TRUE)`, prevalence method, threshold 0.1. Re-scoring the current unfiltered object with its 4 controls flags 431 ASVs still in the spore data (13.5% of spore reads), including 2 of 13 Rhizobium ASVs (28% of the genus's reads), 3 Devosia, 1 Neorhizobium (72%), 1 Azospirillum, 2 Massilia (52%), 3 Streptomyces (30%); the main Bradyrhizobium and Mesorhizobium ASVs score 0.16 and 0.12.
+
+**Finding (bug):** `R/functions.R:407` sets `metadata <- meta[which((filts_f %in% new_filts_f)),]`. It indexes the global `meta`, and `filts_f` was already cut to surviving files, so it returns the first n rows of `meta`. After the first zero-read library (SB192, row 192) the control flags are shifted relative to the sequence-table rows. Reconstruction: decontam treated SB137, SB177, SB200 (NEON soil), SB209 (MA453B-19 unsterilized), SB231 (SC705-13 sterilized), SB251 and SB252 (WV685-22 sterilized) as negative controls, and line 503 removed exactly those rows; all 7 are absent from the final object although they had reads. The true controls SB199, SB208, SB243, SB244 were scored as samples and kept (they are still in `16S_V3V4_physeq_object_species.RDS`). Consequences: the 1,214 "contaminant" ASVs removed were judged against 3 real controls plus 4 real samples (so some real spore or soil taxa may have been removed, and contaminants concentrated in the 4 true controls were not tested); 3 spore pools and 1 NEON soil were dropped (this, with 3 zero-read libraries, is why SC705-13 has a single endosporic pool). SB184, SB194, SB201 are missing for an unrelated, unidentified reason (no QC rows). The pre-decontam sequence table is not on disk; a full fix needs the raw reads (SRA re-download blocked by the known `sra_run` issue) and a DADA2 rerun. No files changed.
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (m)
+
+**Prompt summary:** Raw reads re-downloaded from SRA (PRJNA1276452) to `data/raw/sra_PRJNA1276452/` (255 runs, SRR-named, with the SRA run table). Match them to samples and name them to fit the metadata.
+
+**Actions taken:** Sandbox `R/sandbox_2026-11-11/sra_match/`: `export_profiles.R` (per-sample counts of 100-bp ASV prefixes from the unfiltered species-level object; 240 samples, 6,577 prefixes), `match_runs.py` (per run, up to 200,000 read pairs; 341F at the start of R1 or R2; counts of the 100 bases after the primer; cosine similarity with every reference sample), `build_mapping.R` (applies and validates the mapping), `link_raw_files.R` (symlinks).
+
+**Finding:** the SRA submission is mislabelled. SRA's sample names, our metadata `sra_run` and `sra_biosample` agree with each other, but the reads do not belong to the labelled samples (read counts r = −0.09). Rule, found from 95 high-confidence content + read-count matches and holding for 95 of 95: the run labelled with the i-th of the 255 sample names in alphabetical order holds the i-th sample in numeric order. Applied to all 255 runs: 218 confirmed by read count (local cutadapt input / SRA spots 0.90–0.96; median 0.932); the rest are failed or near-empty libraries (also failed locally) or runs whose content matches the assigned sample. In 20 runs another sample scores higher on content, but in each the run contains all of the local sample's top sequences plus one or two abundant sequences nearly absent from the local table (e.g. SB237: 54% of the run, 0.9% locally; SB147: 89%), consistent with ASVs removed after cutadapt, e.g. by the misaligned decontam (2026-11-11 l). SB184, SB194, SB201 are not on SRA and have no local QC record.
+
+**Links:** 510 relative symlinks at the metadata `fwd_fp_raw` / `rev_fp_raw` paths in `data/raw/` pointing to the validated SRR files (`data/raw/sra_PRJNA1276452/sample_to_run_links.csv`); all 255 metadata rows with paths now resolve. Originals untouched; `data/raw` is gitignored. The public SRA record should be corrected with NCBI (relabel runs by the mapping in `output/sandbox_2026-11-11/sra_match/sra_run_to_sample.csv`).
+
+**Files modified:** new sandbox scripts and outputs under `R/sandbox_2026-11-11/sra_match/`, `output/sandbox_2026-11-11/sra_match/`; symlinks in `data/raw/` (gitignored); `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (n)
+
+**Prompt summary:** Make `sra_corrections.md`; use extraction blanks and spore-extraction controls for decontam (swabs reported separately), threshold 0.1; download SILVA 138.2 to `data/taxonomy` (gitignored); get ready for a dry run, then a full rerun after Geoff says go (about 15:00).
+
+**Actions taken and findings:**
+- Wrote `sra_corrections.md` listing 254 runs to re-link, then found it was wrong (below) and replaced it with a note that no SRA corrections are needed. The wrong version was never sent.
+- **Root cause of the label scramble is our pipeline, not SRA.** `remove_primers()` (`R/functions.R:130-131`) re-lists the N-filtered inputs with `list.files()` (alphabetical: SB1, SB10, SB100, …; verified on this system) and pairs them by position with cutadapt output names in metadata order (SB1, SB2, …) at lines 141-142 and 170-171. Every local cutadapt file except SB1's carries another sample's name (local "num[i]" = raw "lex[i]"), exactly the rule found in (m). Independent checks under each labelling: NEON soils median effective number of 100-bp variants 304 under SRA labels vs 13 under local labels; spore pools 12 vs 41; negative controls 61-6,231 reads under SRA labels (median of all runs 37,964) vs up to 233,952 (DNA-extraction blank SB251) under local labels. SRA labels, metadata `sra_run` and `sra_biosample` are correct; the "known issue" (sra_run counts not matching) was this local scramble. **All sample-level results to date (report.md/pdf, results list, figures, co-author tables) were computed on permuted sample labels and must not be used.**
+- Removed my 510 symlinks from (m) (they followed the scrambled mapping) and relinked `data/raw/<fwd_fp_raw|rev_fp_raw>` to the SRR files by SRA SampleName (`link_raw_files.R` rewritten; asserts metadata `sra_run` == SRA Run for all 255).
+- Downloaded SILVA 138.2 DADA2 files (Zenodo 14169026) to `data/taxonomy/`; md5 checksums match Zenodo. Added `data/taxonomy/` to `.gitignore`.
+- Controls by type (metadata `isolate`): spore-extraction SB137, SB223 (zero reads); DNA-extraction blanks SB208, SB251; counter swabs SB199, SB243; unlabelled SB177, SB244 (need Geoff).
+
+**Files modified:** `sra_corrections.md`, `.gitignore`, new `data/taxonomy/*` (gitignored), symlinks in `data/raw/` (gitignored), `R/sandbox_2026-11-11/sra_match/link_raw_files.R`, `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (o)
+
+**Prompt summary:** Prepare the rebuild from raw reads and dry-run it (real run waits for Geoff's "go").
+
+**Actions taken:**
+- `R/functions.R`: `remove_primers()` pairs N-filtered inputs with cutadapt outputs by sample name and stops if any pair differs (was list.files() order). `build_asv_table()`: filterAndTrim re-enabled (was commented out, stale `output/QC_Stats.RDS` read back), QC rows checked against sample names and saved to `qc.out`; surviving samples kept by name (line-407 bug); stale error-model `readRDS()` lines removed; read tracking indexed by name; seqtab path from `asv.table.dir`; decontam rewritten: new arguments `decontam.controls`, `decontam.exclude`, `decontam.threshold`, controls matched to rows by name, prevalence method, scores and settings saved to `<amplicon>_decontam.RDS`, all controls kept in the table for reporting.
+- `R/02`: negatives SB137, SB223 (spore-extraction), SB208, SB251 (DNA-extraction blanks); swabs SB199, SB243 and unclassified SB177, SB244 excluded from scoring; threshold 0.1; check that every metadata control is classified once.
+- `R/03`: SILVA paths `data/taxonomy/`; hard stops if the ASV table or any database is missing.
+- `R/04`: taxonomy tables and output names paired by name (list.files() order had saved the addSpecies table as the "genus" object); ASV rows ordered to metadata by name (was positional renaming).
+- `R/05`: comment on controls updated. `run_pipeline.sh`: optional stage 0 (`FROM_RAW=1`) runs R/01-R/04 after refusing to start if stale intermediate folders exist, then moves the old bacterial tree to `data/phylogeny/superseded_<timestamp>/` so R/06 rebuilds it; header updated.
+- Dry run `R/sandbox_2026-11-11/rebuild/dry_run.sh` + `check_mini.R`: static checks all OK (255 raw links follow SRA sample names; SILVA md5; cutadapt 4.4; packages; all scripts parse; bug patterns absent). Mini-run of R/01-R/04 on 15 libraries (SB1, SB2, SB10, SB100, spore pools, 2 bulk soils, 2 NEON soils, 5 controls) in a scratch copy: PASSED (38 min). Every cutadapt file holds its own sample's reads (kept/SRA 0.874-0.939); QC rows named by sample; decontam negatives exactly SB137, SB208, SB223, SB251, swab SB199 excluded, controls kept; genus/species/assigned_species objects have 6/7/8 ranks; each sample's final ASV profile matches its own SRA run best (cosine 0.986-1.000); soils far more diverse than spores (median exp(H) 188 vs 6), controls 169-4,995 reads. SB223, previously "zero reads", has 5,842 reads under correct labels. Timings: R/01 1 min, R/02 28 min (error learning 14), R/03 8 min for 6,001 ASVs.
+
+**Files modified:** `R/functions.R`, `R/02_Build_ASV_Table.R`, `R/03_Assign_Taxonomy.R`, `R/04_Build_Physeq.R`, `R/05_Clean_Physeq.R`, `run_pipeline.sh`, new `R/sandbox_2026-11-11/rebuild/{dry_run.sh,check_mini.R}`, `PROMPT_ACTION_LOG.md`.

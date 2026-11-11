@@ -1,120 +1,121 @@
 amf_genus,n_isolates,n_spore_pools,n_soils,genus_label,mean_ra_spores,mean_ra_soil,log2_ratio,prevalence_spore_pools,prevalence_soils,Phylum,Class,Order,Family
-Acaulospora,10,46,10,Mycoplasmataceae type III,0.06283532103044465,0,9.297726114246831,0.2391304347826087,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
-Acaulospora,10,46,10,Mycoplasmataceae (family),0.04665892190345997,0,8.869097856546297,0.2826086956521739,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
-Acaulospora,10,46,10,Fibrobacteraceae possible genus 04,0.030895735921185552,0,8.275925947581047,0.391304347826087,0,Fibrobacterota,Fibrobacteria,Fibrobacterales,Fibrobacteraceae
-Acaulospora,10,46,10,Lysobacteraceae (family),0.023776025854453625,0,7.899418910916318,0.45652173913043476,0,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae
-Acaulospora,10,46,10,Leucobacter,0.010309427363906021,0,6.701746896070451,0.021739130434782608,0,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae
-Acaulospora,10,46,10,Aquabacterium,0.008263417254137729,0,6.386020636267879,0.15217391304347827,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae
-Acaulospora,10,46,10,Acinetobacter,0.008070176146773135,0,6.352295277705886,0.10869565217391304,0,Pseudomonadota,Gammaproteobacteria,Pseudomonadales,Moraxellaceae
-Acaulospora,10,46,10,Corynebacterium,0.01585050799993585,1.0351691093359314e-4,6.2923098841250935,0.10869565217391304,0.1,Actinomycetota,Actinobacteria,Mycobacteriales,Corynebacteriaceae
-Acaulospora,10,46,10,Ohtaekwangia,0.012960244943288023,8.128193218764515e-5,6.170803001209182,0.391304347826087,0.1,Bacteroidota,Bacteroidia,Cytophagales,Microscillaceae
-Acaulospora,10,46,10,Devosia,0.009073915849395172,3.1515498447363265e-5,6.124232944826668,0.6304347826086957,0.3,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Devosiaceae
-Acaulospora,10,46,10,Streptococcus,0.00604997448129515,0,5.942508519032684,0.10869565217391304,0,Bacillota,Bacilli,Lactobacillales,Streptococcaceae
-Acaulospora,10,46,10,Pseudomonas,0.006694598194345931,4.343385727869276e-5,5.56593072357252,0.34782608695652173,0.1,Pseudomonadota,Gammaproteobacteria,Pseudomonadales,Pseudomonadaceae
-Acaulospora,10,46,10,Sandaracinaceae (family),0.007399089818277706,1.0478709965472064e-4,5.194518760754593,0.4782608695652174,0.2,Myxococcota,Polyangiia,Polyangiales,Sandaracinaceae
-Acaulospora,10,46,10,Polyangiales BIrii41 (family),0.015863928873024624,3.66392424148926e-4,5.097127591556994,0.6086956521739131,0.3,Myxococcota,Polyangiia,Polyangiales,BIrii41
-Acaulospora,10,46,10,Afipia,0.012004443891654759,3.312912520500809e-4,4.8107305356719685,0.43478260869565216,0.4,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae
-Archaeospora,1,5,1,Pyrinomonadaceae (family),0.039215279265155056,0,8.618946291981704,0.8,0,Acidobacteriota,Blastocatellia,Pyrinomonadales,Pyrinomonadaceae
-Archaeospora,1,5,1,Anaerolineaceae (family),0.0222028320100612,0,7.80108310473903,0.6,0,Chloroflexota,Anaerolineae,Anaerolineales,Anaerolineaceae
-Archaeospora,1,5,1,Parasphingorhabdus,0.021872697195704317,0,7.779568164316464,0.6,0,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae
-Archaeospora,1,5,1,Chloroflexaceae FFCH7168,0.021621058200192847,0,7.762950579426308,0.6,0,Chloroflexota,Chloroflexia,Chloroflexales,Chloroflexaceae
-Archaeospora,1,5,1,Rickettsiellaceae (family),0.0176940323502519,0,7.475249670166649,0.6,0,Pseudomonadota,Gammaproteobacteria,Rickettsiellales,Rickettsiellaceae
-Archaeospora,1,5,1,Fibrobacteraceae possible genus 04,0.0176873314388066,0,7.4747062749284465,0.6,0,Fibrobacterota,Fibrobacteria,Fibrobacterales,Fibrobacteraceae
-Archaeospora,1,5,1,Prosthecomicrobium,0.01616852340814169,0,7.345939502344835,0.8,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Pleomorphomonadaceae
-Archaeospora,1,5,1,Corynebacterium,0.015833856423762713,0,7.315951670078481,0.4,0,Actinomycetota,Actinobacteria,Mycobacteriales,Corynebacteriaceae
-Archaeospora,1,5,1,Asticcacaulis,0.01477897100661183,0,7.217130946396068,0.4,0,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae
-Archaeospora,1,5,1,Sphingopyxis,0.014772312014356194,0,7.21648513254944,0.8,0,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae
-Archaeospora,1,5,1,Terrimonas,0.013428910221677942,0,7.079901822060224,0.4,0,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae
-Archaeospora,1,5,1,Flavobacteriales NS9 marine group (family),0.013305031490785766,0,7.066630798244553,0.6,0,Bacteroidota,Bacteroidia,Flavobacteriales,NS9 marine group
-Archaeospora,1,5,1,Streptococcus,0.012333700210633335,0,6.958111889313097,0.4,0,Bacillota,Bacilli,Lactobacillales,Streptococcaceae
-Archaeospora,1,5,1,Longimicrobiaceae (family),0.011357189613790094,0,6.840109392029712,0.2,0,Gemmatimonadota,Longimicrobiia,Longimicrobiales,Longimicrobiaceae
-Archaeospora,1,5,1,Effusibacillus,0.010893227066193051,0,6.780471141938959,0.6,0,Bacillota,Bacilli,Alicyclobacillales,Alicyclobacillaceae
-Cetraspora,2,11,2,Herpetosiphon,0.048336013573689454,0,8.919936321649807,0.7272727272727273,0,Chloroflexota,Chloroflexia,Chloroflexales,Herpetosiphonaceae
-Cetraspora,2,11,2,Candidatus Glomeribacter,0.024700033975734285,0,7.95419828686227,0.18181818181818182,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae
-Cetraspora,2,11,2,Lysobacteraceae (family),0.01762781260277652,0,7.469870725909282,0.6363636363636364,0,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae
-Cetraspora,2,11,2,Aggregatilineales A4b (family),0.015192568684647675,0,7.256686945548155,0.5454545454545454,0,Chloroflexota,Anaerolineae,Aggregatilineales,A4b
-Cetraspora,2,11,2,Arenimonas,0.014441117867802873,0,7.183994372398334,0.5454545454545454,0,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae
-Cetraspora,2,11,2,Burkholderiaceae (family),0.01242666829846463,0,6.968858943745545,0.45454545454545453,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae
-Cetraspora,2,11,2,Ramlibacter,0.010592381700923775,0,6.740439435292947,0.5454545454545454,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae
-Cetraspora,2,11,2,Massilia,0.009583529596119415,0,6.597461093077053,0.18181818181818182,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Oxalobacteraceae
-Cetraspora,2,11,2,Opitutus,0.013367169542668615,5.116136293870869e-5,6.477213422787855,0.6363636363636364,0.5,Verrucomicrobiota,Verrucomicrobiia,Opitutales,Opitutaceae
-Cetraspora,2,11,2,Sulfurifustis,0.007906220576664163,0,6.323049458361481,0.18181818181818182,0,Pseudomonadota,Gammaproteobacteria,Acidiferrobacterales,Acidiferrobacteraceae
-Cetraspora,2,11,2,Ohtaekwangia,0.0071755107251326765,0,6.184976620537694,0.5454545454545454,0,Bacteroidota,Bacteroidia,Cytophagales,Microscillaceae
-Cetraspora,2,11,2,Niastella,0.007098222158024286,0,6.169568723592627,0.36363636363636365,0,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae
-Cetraspora,2,11,2,Caulobacter,0.006054096279660189,0,5.943475109423581,0.09090909090909091,0,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae
-Cetraspora,2,11,2,Blastocatellaceae (family),0.0058437220154185275,0,5.8932947382949346,0.45454545454545453,0,Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae
-Cetraspora,2,11,2,Roseiflexaceae (family),0.005736510923726873,0,5.867034276097791,0.2727272727272727,0,Chloroflexota,Chloroflexia,Chloroflexales,Roseiflexaceae
-Gigaspora,6,33,5,Fibrobacteraceae possible genus 04,0.04727789551507922,0,8.888070306516884,0.30303030303030304,0,Fibrobacterota,Fibrobacteria,Fibrobacterales,Fibrobacteraceae
-Gigaspora,6,33,5,Methylorubrum,0.02304085046067442,0,7.85429807638309,0.06060606060606061,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae
-Gigaspora,6,33,5,Acidovorax,0.01885197916488188,0,7.566204707419806,0.15151515151515152,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae
-Gigaspora,6,33,5,Roseiarcus,0.019070057892590336,4.694394892498357e-6,7.516526678033607,0.5151515151515151,0.2,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae
-Gigaspora,6,33,5,Luteolibacter,0.011703451290890439,0,6.883064950398806,0.09090909090909091,0,Verrucomicrobiota,Verrucomicrobiia,Verrucomicrobiales,Rubritaleaceae
-Gigaspora,6,33,5,Lysobacteraceae (family),0.011281686940095683,0,6.830570592739312,0.24242424242424243,0,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae
-Gigaspora,6,33,5,Polyangiales BIrii41 (family),0.01843931745027615,6.678825554214082e-5,6.796426615527633,0.42424242424242425,0.2,Myxococcota,Polyangiia,Polyangiales,BIrii41
-Gigaspora,6,33,5,Kallotenuales AKIW781 (family),0.010874648782304751,0,6.778030960229208,0.15151515151515152,0,Chloroflexota,Chloroflexia,Kallotenuales,AKIW781
-Gigaspora,6,33,5,Mycoplasmataceae (family),0.009125663300465004,0,6.527580735696161,0.09090909090909091,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
-Gigaspora,6,33,5,Galbitalea,0.006976566963290222,0,6.1449777339784335,0.45454545454545453,0,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae
-Gigaspora,6,33,5,Gemmataceae (family),0.011909621666939164,9.453891568310698e-5,5.947988111364026,0.7575757575757576,0.4,Planctomycetota,Planctomycetes,Gemmatales,Gemmataceae
-Gigaspora,6,33,5,Mycoplasmataceae type III,0.005785626464528953,0,5.879124078403849,0.06060606060606061,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
-Gigaspora,6,33,5,Granulicella,0.010533861403824526,9.545269614746658e-5,5.765702272261204,0.5757575757575758,0.2,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1)
-Gigaspora,6,33,5,Staphylococcus,0.005139205133296294,0,5.71127604458198,0.09090909090909091,0,Bacillota,Bacilli,Staphylococcales,Staphylococcaceae
-Gigaspora,6,33,5,Methylobacterium,0.017737820091086643,2.62886113979908e-4,5.619278655755,0.48484848484848486,0.2,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae
-Septoglomus,1,4,1,Herpetosiphon,0.16818980667838312,0,10.716732079868837,0.25,0,Chloroflexota,Chloroflexia,Chloroflexales,Herpetosiphonaceae
-Septoglomus,1,4,1,Candidatus Glomeribacter,0.14405208075936257,0,10.493375946188268,0.5,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae
-Septoglomus,1,4,1,Mycoplasmataceae type III,0.08968659316939512,0,9.810356229262126,0.75,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
-Septoglomus,1,4,1,Novosphingobium,0.08391489468010613,0,9.714501310240012,0.5,0,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae
-Septoglomus,1,4,1,Sandaracinaceae (family),0.053516696283338286,0,9.066538516844485,0.5,0,Myxococcota,Polyangiia,Polyangiales,Sandaracinaceae
-Septoglomus,1,4,1,Micrococcus,0.04190906791450613,0,8.714556965838678,0.25,0,Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae
-Septoglomus,1,4,1,Nitrosomonadaceae Ellin6067,0.03592893759943433,0,8.493012300806003,0.25,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae
-Septoglomus,1,4,1,Methylobacterium,0.021563171873023902,0,7.75910068435801,0.25,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae
-Septoglomus,1,4,1,Nocardioides,0.019633265419522133,0,7.624485899751346,0.25,0,Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae
-Septoglomus,1,4,1,Stenotrophomonas,0.019047198161569738,0,7.580989485624968,0.25,0,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae
-Septoglomus,1,4,1,Luteolibacter,0.018475643637710686,0,7.537268390139987,0.25,0,Verrucomicrobiota,Verrucomicrobiia,Verrucomicrobiales,Rubritaleaceae
-Septoglomus,1,4,1,Muribaculaceae (family),0.017838312829525485,0,7.486900395141136,0.25,0,Bacteroidota,Bacteroidia,Bacteroidales,Muribaculaceae
-Septoglomus,1,4,1,Afipia,0.01714817778999821,0,7.430300144002061,0.5,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae
-Septoglomus,1,4,1,Nordella,0.015234302648638638,0,7.260618749061323,0.25,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales Incertae Sedis
-Septoglomus,1,4,1,Aquabacterium,0.012504742633109902,0,6.977822850952004,0.25,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae
-Dentiscutata,2,6,2,Mycoplasmataceae type III,0.19244966380577422,0,10.911014888834815,0.6666666666666666,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
-Dentiscutata,2,6,2,Candidatus Glomeribacter,0.06634413414700568,0,9.375998030200693,0.16666666666666666,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae
-Dentiscutata,2,6,2,Afipia,0.0425638087507163,0,8.736868955745988,0.3333333333333333,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae
-Dentiscutata,2,6,2,Blastocatellaceae (family),0.029440181667967025,0,8.20653488827652,0.3333333333333333,0,Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae
-Dentiscutata,2,6,2,Aeromicrobium,0.03326696529309559,1.4062027603760186e-5,8.192458086085974,0.3333333333333333,0.5,Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae
+Acaulospora,10,49,10,Bacillota (phylum),0.11751349143123534,0,10.199837845725286,0.24489795918367346,0,Bacillota,NA,NA,NA
+Acaulospora,10,49,10,Mycoplasmataceae (family),0.040173689387917585,0,8.653693830368455,0.30612244897959184,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
+Acaulospora,10,49,10,Fibrobacteraceae possible genus 04,0.028003246148207414,0,8.134592972585228,0.3673469387755102,0,Fibrobacterota,Fibrobacteria,Fibrobacterales,Fibrobacteraceae
+Acaulospora,10,49,10,Mycoplasmataceae type III,0.025887612100429308,0,8.021680266095874,0.24489795918367346,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
+Acaulospora,10,49,10,Lysobacteraceae (family),0.019052022659942013,0,7.5813529541114795,0.42857142857142855,0,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae
+Acaulospora,10,49,10,Leucobacter,0.009678237933462796,0,6.611502605699814,0.02040816326530612,0,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae
+Acaulospora,10,49,10,Corynebacterium,0.013799691597238713,6.796890422631646e-5,6.370714888685084,0.10204081632653061,0.1,Actinomycetota,Actinobacteria,Mycobacteriales,Corynebacteriaceae
+Acaulospora,10,49,10,Acinetobacter,0.0071723857616325685,0,6.184356823796906,0.10204081632653061,0,Pseudomonadota,Gammaproteobacteria,Pseudomonadales,Moraxellaceae
+Acaulospora,10,49,10,Aquabacterium,0.0065663578646304,0,6.058826861430868,0.14285714285714285,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae
+Acaulospora,10,49,10,Devosia,0.007496453169813257,2.3989245086581113e-5,5.937039081893042,0.5918367346938775,0.3,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Devosiaceae
+Acaulospora,10,49,10,Ohtaekwangia,0.010350062713479248,7.866052365434319e-5,5.870146894484848,0.3673469387755102,0.1,Bacteroidota,Bacteroidia,Cytophagales,Microscillaceae
+Acaulospora,10,49,10,Pseudomonas,0.00541427197078424,2.701025659743768e-5,5.440153514288428,0.32653061224489793,0.1,Pseudomonadota,Gammaproteobacteria,Pseudomonadales,Pseudomonadaceae
+Acaulospora,10,49,10,Sandaracinaceae (family),0.005907987546267231,7.038359516462932e-5,5.1400234802263745,0.4489795918367347,0.2,Myxococcota,Polyangiia,Polyangiales,Sandaracinaceae
+Acaulospora,10,49,10,Polyangiales BIrii41 (family),0.012786841283730498,2.848102519310423e-4,5.0656076400812005,0.5714285714285714,0.3,Myxococcota,Polyangiia,Polyangiales,BIrii41
+Acaulospora,10,49,10,Afipia,0.010010588724486616,2.3415129715304085e-4,4.9192217207960125,0.40816326530612246,0.4,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae
+Archaeospora,1,5,1,Pyrinomonadaceae (family),0.02909152575700581,0,8.189405808101704,0.8,0,Acidobacteriota,Blastocatellia,Pyrinomonadales,Pyrinomonadaceae
+Archaeospora,1,5,1,Parasphingorhabdus,0.017936027014845063,0,7.494737765771745,0.6,0,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae
+Archaeospora,1,5,1,Anaerolineaceae (family),0.01686190116595003,0,7.406154072468847,0.6,0,Chloroflexota,Anaerolineae,Anaerolineales,Anaerolineaceae
+Archaeospora,1,5,1,Chloroflexaceae FFCH7168,0.01555103045080246,0,7.2901138358989055,0.6,0,Chloroflexota,Chloroflexia,Chloroflexales,Chloroflexaceae
+Archaeospora,1,5,1,Rickettsiellaceae (family),0.014776171229944622,0,7.216859448858386,0.6,0,Pseudomonadota,Gammaproteobacteria,Rickettsiellales,Rickettsiellaceae
+Archaeospora,1,5,1,Fibrobacteraceae possible genus 04,0.01359595434608148,0,7.097605987573296,0.6,0,Fibrobacterota,Fibrobacteria,Fibrobacterales,Fibrobacteraceae
+Archaeospora,1,5,1,Prosthecomicrobium,0.012254181414999097,0,6.948855610992144,0.8,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Pleomorphomonadaceae
+Archaeospora,1,5,1,Corynebacterium,0.011959284159961996,0,6.914000461065457,0.4,0,Actinomycetota,Actinobacteria,Mycobacteriales,Corynebacteriaceae
+Archaeospora,1,5,1,Terrimonas,0.011394707925606044,0,6.844825998185482,0.4,0,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae
+Archaeospora,1,5,1,Sphingopyxis,0.01101484891227542,0,6.7963445272541145,0.8,0,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae
+Archaeospora,1,5,1,Asticcacaulis,0.010561427878057309,0,6.736256860014345,0.4,0,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae
+Archaeospora,1,5,1,Flavobacteriales NS9 marine group (family),0.010366981075608406,0,6.709701584738151,0.6,0,Bacteroidota,Bacteroidia,Flavobacteriales,NS9 marine group
+Archaeospora,1,5,1,Longimicrobiaceae (family),0.009661028746432796,0,6.608961300991464,0.2,0,Gemmatimonadota,Longimicrobiia,Longimicrobiales,Longimicrobiaceae
+Archaeospora,1,5,1,Streptococcus,0.009095213137686508,0,6.522811110429372,0.4,0,Bacillota,Bacilli,Lactobacillales,Streptococcaceae
+Archaeospora,1,5,1,Effusibacillus,0.009016286716168642,0,6.510374394379758,0.6,0,Bacillota,Bacilli,Alicyclobacillales,Alicyclobacillaceae
+Cetraspora,2,11,2,Herpetosiphon,0.044121024401926265,0,8.788588636060945,0.7272727272727273,0,Chloroflexota,Chloroflexia,Chloroflexales,Herpetosiphonaceae
+Cetraspora,2,11,2,Bacillota (phylum),0.02417934650284154,0,7.923585780651776,0.18181818181818182,0,Bacillota,NA,NA,NA
+Cetraspora,2,11,2,Candidatus Glomeribacter,0.019803972672127235,0,7.636912599557366,0.18181818181818182,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae
+Cetraspora,2,11,2,Candidatus Moranbacteria (order),0.015824852456974826,0,7.3151361958150565,0.45454545454545453,0,Patescibacteria,Parcubacteria,Candidatus Moranbacteria,NA
+Cetraspora,2,11,2,Aggregatilineales A4b (family),0.013973958541670318,0,7.1368843580938615,0.5454545454545454,0,Chloroflexota,Anaerolineae,Aggregatilineales,A4b
+Cetraspora,2,11,2,Lysobacteraceae (family),0.012595904889569706,0,6.988219415257992,0.6363636363636364,0,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae
+Cetraspora,2,11,2,Burkholderiaceae (family),0.011524161865068203,0,6.860982887354443,0.45454545454545453,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae
+Cetraspora,2,11,2,Arenimonas,0.010143435737563669,0,6.678555878763825,0.5454545454545454,0,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae
+Cetraspora,2,11,2,Opitutus,0.012545639193671007,3.1276878567518965e-5,6.589883311173828,0.6363636363636364,0.5,Verrucomicrobiota,Verrucomicrobiia,Opitutales,Opitutaceae
+Cetraspora,2,11,2,Ramlibacter,0.008934189417282423,0,6.497323257556879,0.5454545454545454,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae
+Cetraspora,2,11,2,Sulfurifustis,0.007642914992133113,0,6.2748048980760185,0.18181818181818182,0,Pseudomonadota,Gammaproteobacteria,Acidiferrobacterales,Acidiferrobacteraceae
+Cetraspora,2,11,2,Ohtaekwangia,0.006674488999871058,0,6.08204022288075,0.5454545454545454,0,Bacteroidota,Bacteroidia,Cytophagales,Microscillaceae
+Cetraspora,2,11,2,Massilia,0.006050574304215445,0,5.942649221950626,0.18181818181818182,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Oxalobacteraceae
+Cetraspora,2,11,2,Bacilli (class),0.005972964220492161,0,5.924328964310721,0.18181818181818182,0,Bacillota,Bacilli,NA,NA
+Cetraspora,2,11,2,Niastella,0.005752563338556537,0,5.870996737676499,0.36363636363636365,0,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae
+Gigaspora,6,33,5,Fibrobacteraceae possible genus 04,0.04640772478025646,0,8.861326552803654,0.30303030303030304,0,Fibrobacterota,Fibrobacteria,Fibrobacterales,Fibrobacteraceae
+Gigaspora,6,33,5,Acidobacteriae Subgroup 2 (order),0.04242492584486184,1.996914766685471e-5,8.469501472645131,0.5454545454545454,0.2,Acidobacteriota,Acidobacteriae,Subgroup 2,NA
+Gigaspora,6,33,5,Methylorubrum,0.023036680812955443,0,7.8540381001079025,0.06060606060606061,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae
+Gigaspora,6,33,5,Acidovorax,0.018850299850368585,0,7.5660768660981255,0.15151515151515152,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae
+Gigaspora,6,33,5,Roseiarcus,0.0139146867689663,2.9953721500282063e-6,7.088216175160638,0.5151515151515151,0.2,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae
+Gigaspora,6,33,5,Polyangiales BIrii41 (family),0.017417017337992273,3.5929964208227964e-5,7.009749817881673,0.42424242424242425,0.2,Myxococcota,Polyangiia,Polyangiales,BIrii41
+Gigaspora,6,33,5,Luteolibacter,0.01169985572820371,0,6.882625410253581,0.09090909090909091,0,Verrucomicrobiota,Verrucomicrobiia,Verrucomicrobiales,Rubritaleaceae
+Gigaspora,6,33,5,Kallotenuales AKIW781 (family),0.010844488869307264,0,6.774060768968359,0.15151515151515152,0,Chloroflexota,Chloroflexia,Kallotenuales,AKIW781
+Gigaspora,6,33,5,Lysobacteraceae (family),0.009832126773340406,0,6.634030771031826,0.24242424242424243,0,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae
+Gigaspora,6,33,5,Mycoplasmataceae (family),0.008005452505706383,0,6.340820824678966,0.09090909090909091,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
+Gigaspora,6,33,5,Galbitalea,0.006888973284245933,0,6.127008626808224,0.45454545454545453,0,Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae
+Gigaspora,6,33,5,Methylobacterium,0.01745503548849371,1.6774084040157956e-4,6.034903882256197,0.48484848484848486,0.2,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae
+Gigaspora,6,33,5,Granulicella,0.008899183991773979,6.0905900383906864e-5,5.805505054389829,0.5757575757575758,0.2,Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1)
+Gigaspora,6,33,5,Gemmataceae (family),0.008467032237370229,5.775134187024496e-5,5.763071335017971,0.7575757575757576,0.4,Planctomycetota,Planctomycetes,Gemmatales,Gemmataceae
+Gigaspora,6,33,5,Staphylococcus,0.005127697475103918,0,5.708103750214336,0.09090909090909091,0,Bacillota,Bacilli,Staphylococcales,Staphylococcaceae
+Septoglomus,1,4,1,Herpetosiphon,0.1676594253679047,0,10.712178109505045,0.25,0,Chloroflexota,Chloroflexia,Chloroflexales,Herpetosiphonaceae
+Septoglomus,1,4,1,Candidatus Glomeribacter,0.12591849541296468,0,10.299419774596421,0.5,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae
+Septoglomus,1,4,1,Mycoplasmataceae type III,0.077549356989845,0,9.600830167556614,0.75,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
+Septoglomus,1,4,1,Novosphingobium,0.07626736118356947,0,9.576812363118682,0.5,0,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae
+Septoglomus,1,4,1,Sandaracinaceae (family),0.050295516140065055,0,8.977151567740767,0.5,0,Myxococcota,Polyangiia,Polyangiales,Sandaracinaceae
+Septoglomus,1,4,1,Bacillota (phylum),0.04147972168748157,0,8.699736291370865,0.5,0,Bacillota,NA,NA,NA
+Septoglomus,1,4,1,Micrococcus,0.03878225759260343,0,8.602968177316582,0.25,0,Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae
+Septoglomus,1,4,1,Nitrosomonadaceae Ellin6067,0.0305042773525439,0,8.257589492498195,0.25,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae
+Septoglomus,1,4,1,Methylobacterium,0.019954356603663174,0,7.647771871230351,0.25,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae
+Septoglomus,1,4,1,Muribaculaceae (family),0.01778206026629292,0,7.482369154748391,0.25,0,Bacteroidota,Bacteroidia,Bacteroidales,Muribaculaceae
+Septoglomus,1,4,1,Nocardioides,0.01746005600395322,0,7.4561536358152365,0.25,0,Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae
+Septoglomus,1,4,1,Luteolibacter,0.016430571569757864,0,7.368992798651721,0.25,0,Verrucomicrobiota,Verrucomicrobiia,Verrucomicrobiales,Rubritaleaceae
+Septoglomus,1,4,1,Stenotrophomonas,0.016171394266846766,0,7.346194068055112,0.25,0,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae
+Septoglomus,1,4,1,Afipia,0.015344157953614204,0,7.270917404264944,0.5,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae
+Septoglomus,1,4,1,Nordella,0.013548015154010872,0,7.092547343434259,0.25,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales Incertae Sedis
+Dentiscutata,2,6,2,Bacillota (phylum),0.2576428275460591,0,11.331716565571833,0.6666666666666666,0,Bacillota,NA,NA,NA
+Dentiscutata,2,6,2,Mycoplasmataceae type III,0.08905400930779454,0,9.800155867921248,0.6666666666666666,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
+Dentiscutata,2,6,2,Candidatus Glomeribacter,0.05089163910096766,0,8.994116903203654,0.16666666666666666,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae
+Dentiscutata,2,6,2,Aeromicrobium,0.03324903960459629,8.786188112287485e-6,8.260006006191375,0.3333333333333333,0.5,Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae
 Dentiscutata,2,6,2,Intestinimonas,0.01988712711636657,0,7.64292730853915,0.16666666666666666,0,Bacillota,Clostridia,Oscillospirales,Oscillospiraceae
-Dentiscutata,2,6,2,Caldimonas,0.018760009151223975,0,7.559186565810123,0.16666666666666666,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae
 Dentiscutata,2,6,2,Aggregatilineales A4b (family),0.01872256561856132,0,7.556319478463007,0.16666666666666666,0,Chloroflexota,Anaerolineae,Aggregatilineales,A4b
-Dentiscutata,2,6,2,Vicinamibacteraceae (family),0.01941897252456737,7.031013801880093e-6,7.510704402253227,0.5,0.5,Acidobacteriota,Vicinamibacteria,Vicinamibacterales,Vicinamibacteraceae
-Dentiscutata,2,6,2,Chloroflexaceae FFCH7168,0.017968026922636857,0,7.497295158381949,0.3333333333333333,0,Chloroflexota,Chloroflexia,Chloroflexales,Chloroflexaceae
+Dentiscutata,2,6,2,Kribbella,0.032204604496999016,7.468259895444362e-5,7.530860101082095,0.16666666666666666,0.5,Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae
 Dentiscutata,2,6,2,[Eubacterium] brachy group,0.01719967750604676,0,7.434601333719752,0.16666666666666666,0,Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Anaerovoracaceae
-Dentiscutata,2,6,2,Pseudobdellovibrionaceae OM27 clade,0.015254167223397114,0,7.262486455572303,0.3333333333333333,0,Bdellovibrionota,Bdellovibrionia,Bdellovibrionales,Pseudobdellovibrionaceae
-Dentiscutata,2,6,2,Kribbella,0.032204604496999016,1.1952723463196159e-4,7.201196069952649,0.16666666666666666,0.5,Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae
+Dentiscutata,2,6,2,Caldimonas,0.014928090296741308,0,7.231517879370475,0.16666666666666666,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae
+Dentiscutata,2,6,2,Afipia,0.014362475453640932,0,7.17617070050313,0.3333333333333333,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae
+Dentiscutata,2,6,2,Chloroflexaceae FFCH7168,0.014294349837505691,0,7.169358816648325,0.3333333333333333,0,Chloroflexota,Chloroflexia,Chloroflexales,Chloroflexaceae
+Dentiscutata,2,6,2,Vicinamibacteraceae (family),0.014808594455971623,4.393094056143742e-6,7.157974164141525,0.5,0.5,Acidobacteriota,Vicinamibacteria,Vicinamibacterales,Vicinamibacteraceae
+Dentiscutata,2,6,2,Pseudobdellovibrionaceae OM27 clade,0.0121371979798629,0,6.935129443611382,0.3333333333333333,0,Bdellovibrionota,Bdellovibrionia,Bdellovibrionales,Pseudobdellovibrionaceae
 Dentiscutata,2,6,2,Micrococcaceae (family),0.011914359939084476,0,6.908615981205009,0.16666666666666666,0,Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae
-Dentiscutata,2,6,2,Herpetosiphon,0.011068413477944775,0,6.803280449001014,0.16666666666666666,0,Chloroflexota,Chloroflexia,Chloroflexales,Herpetosiphonaceae
-Racocetra,3,15,2,Mycoplasmataceae type III,0.0906722150503558,0,9.826106952672143,0.4666666666666667,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
-Racocetra,3,15,2,Nannocystis,0.06677470792750473,0,9.385316875279264,0.26666666666666666,0,Myxococcota,Polyangiia,Nannocystales,Nannocystaceae
-Racocetra,3,15,2,Aggregatilineales A4b (family),0.017942077558816775,0,7.495221665353925,0.5333333333333333,0,Chloroflexota,Anaerolineae,Aggregatilineales,A4b
-Racocetra,3,15,2,Pasteuria,0.016030718896768065,0,7.33366692620322,0.26666666666666666,0,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae
-Racocetra,3,15,2,Mycoplasmataceae (family),0.009940842186802606,0,6.649736471789174,0.3333333333333333,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
-Racocetra,3,15,2,Niastella,0.009741161643527441,0,6.62075671517155,0.4,0,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae
-Racocetra,3,15,2,Afipia,0.009423583918481285,0,6.573432686111271,0.4,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae
-Racocetra,3,15,2,Candidatus Solibacter,0.009172716136356828,0,6.534920085571005,0.4666666666666667,0,Acidobacteriota,Acidobacteriae,Solibacterales,Solibacteraceae
-Racocetra,3,15,2,Burkholderia-Caballeronia-Paraburkholderia,0.009047111334157646,0,6.515244305840253,0.4,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae
-Racocetra,3,15,2,Asticcacaulis,0.008857635954021186,0,6.485046129913236,0.5333333333333333,0,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae
-Racocetra,3,15,2,Lysobacteraceae (family),0.008341630836915689,0,6.399449834702242,0.3333333333333333,0,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae
-Racocetra,3,15,2,Fibrobacteraceae possible genus 04,0.008283384251353238,0,6.389460851583582,0.4,0,Fibrobacterota,Fibrobacteria,Fibrobacterales,Fibrobacteraceae
-Racocetra,3,15,2,Pedosphaeraceae (family),0.00823927168560211,0,6.381849485577449,0.4666666666666667,0,Verrucomicrobiota,Verrucomicrobiia,Pedosphaerales,Pedosphaeraceae
-Racocetra,3,15,2,Caulobacteraceae (family),0.008207998035703067,0,6.376428969967157,0.4666666666666667,0,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae
-Racocetra,3,15,2,Dongia,0.007332840466963625,0,6.215841738287711,0.4,0,Pseudomonadota,Alphaproteobacteria,Dongiales,Dongiaceae
-Rhizophagus,1,1,1,Mycoplasmataceae (family),0.366045142296369,0,11.838199940173407,1,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
-Rhizophagus,1,1,1,Mycoplasmataceae type III,0.2222767419038273,0,11.118790191002958,1,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
-Rhizophagus,1,1,1,Novosphingobium,0.1182531894013739,0,10.208882869243666,1,0,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae
-Rhizophagus,1,1,1,Nordella,0.06673209028459273,0,9.384397187350334,1,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales Incertae Sedis
-Rhizophagus,1,1,1,Xanthobacteraceae (family),0.04170755642787046,0,8.707619912840684,1,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae
-Rhizophagus,1,1,1,Baekduia,0.037782139352306184,0,8.565373997503139,1,0,Actinomycetota,Thermoleophilia,Solirubrobacterales,Solirubrobacteraceae
-Rhizophagus,1,1,1,Hyphomicrobiales A0839 (family),0.03631010794896958,0,8.508195207876906,1,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,A0839
-Rhizophagus,1,1,1,Pirellulaceae Pir4 lineage,0.029440628066732092,0,8.20655668951071,1,0,Planctomycetota,Planctomycetes,Pirellulales,Pirellulaceae
-Rhizophagus,1,1,1,Pseudolabrys,0.027968596663395486,0,8.132813125468036,1,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae
-Rhizophagus,1,1,1,Fibrobacteraceae possible genus 04,0.011285574092247301,0,6.831063227771593,1,0,Fibrobacterota,Fibrobacteria,Fibrobacterales,Fibrobacteraceae
-Rhizophagus,1,1,1,Nitrosomonadaceae Ellin6067,0.011285574092247301,0,6.831063227771593,1,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae
-Rhizophagus,1,1,1,Blastocatella,0.009322865554465163,0,6.558093954358758,1,0,Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae
-Rhizophagus,1,1,1,Bradyrhizobium,0.0068694798822374874,0,6.122979089673273,1,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae
-Rhizophagus,1,1,1,Roseateles,0.0068694798822374874,0,6.122979089673273,1,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae
+Dentiscutata,2,6,2,Hassallia,0.010615425960763236,0,6.7435453910972685,0.16666666666666666,0,Bacteroidota,Bacteroidia,Cytophagales,Microscillaceae
+Racocetra,3,15,2,Nannocystis,0.06672331639729073,0,9.384207774231445,0.26666666666666666,0,Myxococcota,Polyangiia,Nannocystales,Nannocystaceae
+Racocetra,3,15,2,Mycoplasmataceae type III,0.05920205881685818,0,9.21193838212292,0.4666666666666667,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
+Racocetra,3,15,2,Bacillota (phylum),0.05075915563181939,0,8.99036370025145,0.4,0,Bacillota,NA,NA,NA
+Racocetra,3,15,2,Aggregatilineales A4b (family),0.01650569230885448,0,7.3755340613494935,0.5333333333333333,0,Chloroflexota,Anaerolineae,Aggregatilineales,A4b
+Racocetra,3,15,2,Pasteuria,0.015616016988408131,0,7.296091822182493,0.26666666666666666,0,Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae
+Racocetra,3,15,2,Afipia,0.009372750724569364,0,6.565711515349065,0.4,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae
+Racocetra,3,15,2,Niastella,0.008799800269248995,0,6.4757010541352376,0.4,0,Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae
+Racocetra,3,15,2,Asticcacaulis,0.007913899606250626,0,6.324432531475193,0.5333333333333333,0,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae
+Racocetra,3,15,2,Acidobacteriae Subgroup 2 (order),0.00772794800371402,0,6.290562267940343,0.06666666666666667,0,Acidobacteriota,Acidobacteriae,Subgroup 2,NA
+Racocetra,3,15,2,Lysobacteraceae (family),0.007646626815332727,0,6.275496336091656,0.3333333333333333,0,Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae
+Racocetra,3,15,2,Candidatus Solibacter,0.00735514476672338,0,6.220164462447198,0.4666666666666667,0,Acidobacteriota,Acidobacteriae,Solibacterales,Solibacteraceae
+Racocetra,3,15,2,Pedosphaeraceae (family),0.007349922842291092,0,6.219153578768142,0.4666666666666667,0,Verrucomicrobiota,Verrucomicrobiia,Pedosphaerales,Pedosphaeraceae
+Racocetra,3,15,2,Fibrobacteraceae possible genus 04,0.007283320861830585,0,6.206197950914174,0.4,0,Fibrobacterota,Fibrobacteria,Fibrobacterales,Fibrobacteraceae
+Racocetra,3,15,2,Caulobacteraceae (family),0.006907488029251002,0,6.1308254696206985,0.4666666666666667,0,Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae
+Racocetra,3,15,2,Burkholderia-Caballeronia-Paraburkholderia,0.006835567429462602,0,6.115942015530409,0.4,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae
+Rhizophagus,1,1,1,Mycoplasmataceae (family),0.3211364614722342,0,11.649419937790546,1,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
+Rhizophagus,1,1,1,Mycoplasmataceae type III,0.19500645716745588,0,10.930045810273354,1,0,Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae
+Rhizophagus,1,1,1,Novosphingobium,0.1037451571244081,0,10.020218221542635,1,0,Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae
+Rhizophagus,1,1,1,Hyphomicrobiales (order),0.09771846749892381,0,9.933963052231844,1,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,NA
+Rhizophagus,1,1,1,Nordella,0.05854498493327594,0,9.195863930232331,1,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales Incertae Sedis
+Rhizophagus,1,1,1,Xanthobacteraceae (family),0.03659061558329746,0,8.51926729963565,1,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae
+Rhizophagus,1,1,1,Baekduia,0.03314679294016358,0,8.377071371517248,1,0,Actinomycetota,Thermoleophilia,Solirubrobacterales,Solirubrobacteraceae
+Rhizophagus,1,1,1,Hyphomicrobiales A0839 (family),0.031855359448988374,0,8.319914105361518,1,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,A0839
+Rhizophagus,1,1,1,Pirellulaceae Pir4 lineage,0.02582866982350409,0,8.018404385620464,1,0,Planctomycetota,Planctomycetes,Pirellulales,Pirellulaceae
+Rhizophagus,1,1,1,Pseudolabrys,0.024537236332328884,0,7.944696621405656,1,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae
+Rhizophagus,1,1,1,Babeliales (order),0.017649591046061126,0,7.471641974808026,1,0,Dependentiae,Babeliae,Babeliales,NA
+Rhizophagus,1,1,1,Fibrobacteraceae possible genus 04,0.009900990099009901,0,6.643999023797007,1,0,Fibrobacterota,Fibrobacteria,Fibrobacterales,Fibrobacteraceae
+Rhizophagus,1,1,1,Nitrosomonadaceae Ellin6067,0.009900990099009901,0,6.643999023797007,1,0,Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae
+Rhizophagus,1,1,1,Blastocatella,0.008179078777442962,0,6.37139834121656,1,0,Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae
+Rhizophagus,1,1,1,Bradyrhizobium,0.006026689625484288,0,5.937035861966196,1,0,Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae

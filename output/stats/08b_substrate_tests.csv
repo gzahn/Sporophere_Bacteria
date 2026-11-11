@@ -1,65 +1,65 @@
 set,distance,test,term,covariates,fixed,strata,df_term,df_resid,F,partial_R2,P,n_pools,nperm
-episporic,wunifrac,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,65,1.151813490482941,0.0504772220827358,0.5737,69,9999
-episporic,wunifrac,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,58,1.540090535037555,0.06413877560684607,0.1095,69,9999
-episporic,wunifrac,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,43,1.3686624424956986,0.391060747534523,4e-4,69,9999
-episporic,wunifrac,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,43,1.2069774598356287,0.10972924604469904,0.0167,69,9999
-endosporic,wunifrac,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,66,2.1501066402537754,0.08903093772140716,0.068,70,9999
-endosporic,wunifrac,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,59,2.081942056188233,0.08317358589889766,0.1843,70,9999
-endosporic,wunifrac,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,44,1.9078400319338338,0.44474267899043624,1e-4,70,9999
-endosporic,wunifrac,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,44,2.236069360163171,0.16585458440891737,1e-4,70,9999
-raw_unsterilized,wunifrac,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,66,1.6387153489879858,0.0693233673994108,0.1759,70,9999
-raw_unsterilized,wunifrac,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,59,1.8955577118942064,0.07284687556950901,0.0582,70,9999
-raw_unsterilized,wunifrac,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,44,1.6193649958477692,0.4164004357161711,1e-4,70,9999
-raw_unsterilized,wunifrac,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,44,1.2491620075239211,0.10220227285575795,0.024,70,9999
-raw_sterilized,wunifrac,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,66,2.3732445755848857,0.09737089242366227,0.0487,70,9999
-raw_sterilized,wunifrac,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,59,2.2727129830990167,0.08923066545997721,0.1412,70,9999
-raw_sterilized,wunifrac,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,44,1.9733655106610137,0.44828927644100613,1e-4,70,9999
-raw_sterilized,wunifrac,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,44,2.287576651538824,0.1653490983405667,1e-4,70,9999
-episporic,bray,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,65,1.1585398932199638,0.050757038722970396,0.1798,69,9999
-episporic,bray,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,58,1.177687857973845,0.050846967606106096,0.2061,69,9999
-episporic,bray,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,43,1.1674083040892076,0.3549553264612313,1e-4,69,9999
-episporic,bray,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,43,1.134652489831822,0.10977138631721098,0.0115,69,9999
-endosporic,bray,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,66,1.7818612860185072,0.07492522408521798,0.0344,70,9999
-endosporic,bray,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,59,1.8250628859380338,0.07450902914070634,0.0842,70,9999
-endosporic,bray,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,44,1.6365274387017505,0.4163065669527531,1e-4,70,9999
-endosporic,bray,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,44,1.7750823309230053,0.14367586836015653,1e-4,70,9999
-raw_unsterilized,bray,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,66,1.619235082476387,0.0685557799319984,0.034,70,9999
-raw_unsterilized,bray,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,59,1.5877605666588552,0.0645596294296654,0.0705,70,9999
-raw_unsterilized,bray,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,44,1.4220974539054716,0.3870738550423124,1e-4,70,9999
-raw_unsterilized,bray,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,44,1.330832856862652,0.1152559494670345,9e-4,70,9999
-raw_sterilized,bray,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,66,1.872944515378423,0.07845469226353345,0.0261,70,9999
-raw_sterilized,bray,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,59,1.922200805593916,0.07798907260878073,0.0562,70,9999
-raw_sterilized,bray,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,44,1.6207377017419011,0.4125079879145307,1e-4,70,9999
-raw_sterilized,bray,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,44,1.7359448860280446,0.14058238920445867,1e-4,70,9999
-episporic,jaccard,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,65,1.2508259664576662,0.054579529553322764,0.0269,69,9999
-episporic,jaccard,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,58,1.2445301157485622,0.05342925667690454,0.0767,69,9999
-episporic,jaccard,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,43,1.2002178857621177,0.3596816736450061,1e-4,69,9999
-episporic,jaccard,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,43,1.1505885104711506,0.10971186763163701,0.0028,69,9999
-endosporic,jaccard,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,66,1.7320919477037198,0.07298521982472407,0.0481,70,9999
-endosporic,jaccard,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,59,1.7772486909798921,0.0724312848022602,0.0871,70,9999
-endosporic,jaccard,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,44,1.546601312350986,0.4042524516626457,1e-4,70,9999
-endosporic,jaccard,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,44,1.6109456232990012,0.13397708627275262,1e-4,70,9999
-raw_unsterilized,jaccard,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,66,1.536485732580199,0.06528101731233947,0.0341,70,9999
-raw_unsterilized,jaccard,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,59,1.4487217720830479,0.06015319752222287,0.1116,70,9999
-raw_unsterilized,jaccard,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,44,1.291104505647922,0.36669145206165166,1e-4,70,9999
-raw_unsterilized,jaccard,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,44,1.2262023220920162,0.11080947135137825,0.0058,70,9999
-raw_sterilized,jaccard,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,66,1.679819770695599,0.07093887482937772,0.0468,70,9999
-raw_sterilized,jaccard,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,59,1.7106273248283443,0.06991593963462403,0.0867,70,9999
-raw_sterilized,jaccard,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,44,1.492916904985693,0.3970924866699433,1e-4,70,9999
-raw_sterilized,jaccard,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,44,1.5386725319710022,0.13021997098902377,1e-4,70,9999
-episporic,uunifrac,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,65,1.5870138307656463,0.06824785568636696,0.0156,69,9999
-episporic,uunifrac,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,58,1.566019291345821,0.06607397777820166,0.026,69,9999
-episporic,uunifrac,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,43,1.1622270177592897,0.3474451618137158,0.0154,69,9999
-episporic,uunifrac,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,43,1.0798925467170186,0.10271909971568846,0.2028,69,9999
-endosporic,uunifrac,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,66,2.341157645678277,0.09618103131154672,0.053,70,9999
-endosporic,uunifrac,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,59,2.514143562651083,0.09708444653690232,0.0542,70,9999
-endosporic,uunifrac,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,44,1.9440076858961874,0.44549381282198824,1e-4,70,9999
-endosporic,uunifrac,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,44,1.9887764073162775,0.14501235904698792,2e-4,70,9999
-raw_unsterilized,uunifrac,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,66,1.992872655183012,0.08306102749028287,0.0271,70,9999
-raw_unsterilized,uunifrac,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,59,1.89804312411339,0.07617182861731114,0.0588,70,9999
-raw_unsterilized,uunifrac,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,44,1.4225846476886337,0.3811222919031752,1e-4,70,9999
-raw_unsterilized,uunifrac,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,44,1.3158425593306162,0.11216710787248711,0.0506,70,9999
-raw_sterilized,uunifrac,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,66,2.2679930617619575,0.093456144312796,0.0616,70,9999
-raw_sterilized,uunifrac,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,59,2.396516385104244,0.09296879020846253,0.0663,70,9999
-raw_sterilized,uunifrac,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,44,1.9027458107456519,0.44197665113539064,1e-4,70,9999
-raw_sterilized,uunifrac,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,44,1.953958003850384,0.14441394667324772,2e-4,70,9999
+episporic,wunifrac,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,64,1.1934045713012176,0.05297724758699712,0.5384,68,9999
+episporic,wunifrac,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,57,1.6833015286323274,0.06980706157384631,0.0552,68,9999
+episporic,wunifrac,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,42,1.4313647128432307,0.40579343163935905,1e-4,68,9999
+episporic,wunifrac,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,42,1.2822371236540229,0.11566405458433626,0.0082,68,9999
+endosporic,wunifrac,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,67,2.269459599811067,0.09224398246077564,0.0691,71,9999
+endosporic,wunifrac,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,60,2.4252407204510917,0.09381269736520009,0.1017,71,9999
+endosporic,wunifrac,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,45,2.058185761753193,0.45528612904094684,1e-4,71,9999
+endosporic,wunifrac,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,45,2.3843316209726626,0.167819285306465,1e-4,71,9999
+raw_unsterilized,wunifrac,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,66,1.8091802745300494,0.07598666790160037,0.1508,70,9999
+raw_unsterilized,wunifrac,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,59,2.276222131857393,0.08503783593944084,0.0295,70,9999
+raw_unsterilized,wunifrac,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,44,1.7628611952398083,0.432890601731774,1e-4,70,9999
+raw_unsterilized,wunifrac,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,44,1.3191876850733606,0.10307230464351823,0.0231,70,9999
+raw_sterilized,wunifrac,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,67,2.4156512939679824,0.09760607678842745,0.0524,71,9999
+raw_sterilized,wunifrac,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,60,2.536761292315186,0.0970497695419619,0.0866,71,9999
+raw_sterilized,wunifrac,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,45,2.0685802219565836,0.4537332150802225,1e-4,71,9999
+raw_sterilized,wunifrac,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,45,2.3730590947134522,0.16561974704670546,1e-4,71,9999
+episporic,bray,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,64,1.1540543105109502,0.051320070111694906,0.2504,68,9999
+episporic,bray,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,57,1.1906319222103414,0.05199114018112531,0.1935,68,9999
+episporic,bray,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,42,1.18360576556885,0.3630692411239396,1e-4,68,9999
+episporic,bray,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,42,1.1305465539272066,0.11034335768758188,0.0166,68,9999
+endosporic,bray,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,67,1.7694878133299852,0.07341413698267205,0.044,71,9999
+endosporic,bray,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,60,1.755556954199056,0.0705520036677957,0.1477,71,9999
+endosporic,bray,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,45,1.6847284347365508,0.41849034187867834,1e-4,71,9999
+endosporic,bray,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,45,1.8490738989814994,0.14614540365084797,1e-4,71,9999
+raw_unsterilized,bray,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,66,1.609512479280278,0.06817220307673812,0.0593,70,9999
+raw_unsterilized,bray,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,59,1.5559221091256028,0.06268900332979692,0.1188,70,9999
+raw_unsterilized,bray,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,44,1.5090983318711952,0.4007353573298846,1e-4,70,9999
+raw_unsterilized,bray,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,44,1.3834577261808487,0.11689108118413304,4e-4,70,9999
+raw_sterilized,bray,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,67,1.8718831742434485,0.07733387444220986,0.0265,71,9999
+raw_sterilized,bray,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,60,1.8626883733551065,0.07437502406845041,0.0901,71,9999
+raw_sterilized,bray,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,45,1.6732498285270665,0.41515828662774446,1e-4,71,9999
+raw_sterilized,bray,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,45,1.813856195089591,0.1431960814199679,1e-4,71,9999
+episporic,jaccard,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,64,1.2516984978225976,0.055421595469964585,0.0433,68,9999
+episporic,jaccard,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,57,1.2511096016285317,0.054337347158542375,0.0876,68,9999
+episporic,jaccard,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,42,1.2151969244853522,0.3673953339972132,1e-4,68,9999
+episporic,jaccard,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,42,1.1597404366266626,0.11156375770554221,0.0021,68,9999
+endosporic,jaccard,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,67,1.7392480235838688,0.07225016701767631,0.051,71,9999
+endosporic,jaccard,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,60,1.73894615872835,0.06995250283589927,0.1254,71,9999
+endosporic,jaccard,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,45,1.5952878947030869,0.4065182039643077,1e-4,71,9999
+endosporic,jaccard,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,45,1.6932477938556503,0.1372893364768399,1e-4,71,9999
+raw_unsterilized,jaccard,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,66,1.5282740282455944,0.06495478701118952,0.0393,70,9999
+raw_unsterilized,jaccard,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,59,1.432667001240215,0.059281329010274435,0.1299,70,9999
+raw_unsterilized,jaccard,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,44,1.3174091592273018,0.37132505179735636,1e-4,70,9999
+raw_unsterilized,jaccard,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,44,1.249897273567916,0.11209422835680116,0.0035,70,9999
+raw_sterilized,jaccard,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,67,1.6801754815645527,0.06996792907341297,0.052,71,9999
+raw_sterilized,jaccard,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,60,1.6725773451331387,0.06751840984682159,0.1265,71,9999
+raw_sterilized,jaccard,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,45,1.5401717669772945,0.3994864531917904,1e-4,71,9999
+raw_sterilized,jaccard,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,45,1.6212262035334397,0.13379869341089815,1e-4,71,9999
+episporic,uunifrac,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,64,1.5958438802398445,0.06959882883608956,0.0147,68,9999
+episporic,uunifrac,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,57,1.533611343575395,0.06553590135843514,0.0355,68,9999
+episporic,uunifrac,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,42,1.199912067846656,0.35908604832469987,0.0026,68,9999
+episporic,uunifrac,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,42,1.1459358554549899,0.1091150806708539,0.1055,68,9999
+endosporic,uunifrac,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,67,2.3083124150622556,0.09367525361866502,0.043,71,9999
+endosporic,uunifrac,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,60,2.3854682556461677,0.09195762326954939,0.0647,71,9999
+endosporic,uunifrac,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,45,1.8898663579507995,0.43524599126902536,1e-4,71,9999
+endosporic,uunifrac,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,45,2.0019721470070126,0.1467023517215793,1e-4,71,9999
+raw_unsterilized,uunifrac,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,66,2.007344633120148,0.0836137716934695,0.0223,70,9999
+raw_unsterilized,uunifrac,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,59,1.8289801587035395,0.07353028163578466,0.076,70,9999
+raw_unsterilized,uunifrac,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,44,1.433934323367114,0.3826624339574434,1e-4,70,9999
+raw_unsterilized,uunifrac,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,44,1.374382350523656,0.11669963502398452,0.0214,70,9999
+raw_sterilized,uunifrac,soil (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,,none,3,67,2.2311313493531997,0.09082759906124639,0.0497,71,9999
+raw_sterilized,uunifrac,soil | phylogeny + traits (soil axes shuffled among isolates),soil_PC1+soil_PC2+soil_PC3,,phylo_PC1+phylo_PC2+phylo_PC3+trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,60,2.2776794706836476,0.08821432155788406,0.0762,71,9999
+raw_sterilized,uunifrac,isolate | soil (free permutation),isolate,soil_PC1-3,,none,22,45,1.8501531665124666,0.43179609469795116,1e-4,71,9999
+raw_sterilized,uunifrac,isolate | species + soil (pools permuted within species),isolate,soil_PC1-3 + g_spp,,species blocks,7,45,1.9601559938222841,0.14555831546459017,1e-4,71,9999

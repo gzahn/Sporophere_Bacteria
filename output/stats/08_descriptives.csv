@@ -1,2 +1,2 @@
 libraries_sequenced,reads_after_primer_trimming,reads_after_quality_filtering,spore_pools,sterilized_pools,unsterilized_pools,isolates,species,genera,families,asvs,median_reads_per_pool,min_reads_per_pool,max_reads_per_pool,bulk_soil_samples,isolates_with_soil,episporic_pools,episporic_asvs,endosporic_pools,endosporic_asvs
-255,27069786,25771628,150,75,75,28,17,10,5,9741,55960,169,327019,26,26,74,3398,75,5394
+255,27069786,25771628,151,76,75,28,17,10,5,13266,62126,169,352100,26,26,73,4681,76,7294

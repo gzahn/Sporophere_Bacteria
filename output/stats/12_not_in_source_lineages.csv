@@ -1,8 +1,11 @@
 Phylum,Class,Order,Family,Genus,asvs,reads
+Bacillota,NA,NA,NA,NA,29,517792
 Myxococcota,Polyangiia,Haliangiales,Haliangiaceae,NA,74,235596
-Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae,NA,17,201460
+Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae,NA,17,201502
 Bacillota,Bacilli,Mycoplasmatales,Mycoplasmataceae,type III,36,193500
 Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae,NA,8,188140
+Acidobacteriota,Holophagae,Subgroup 7,NA,NA,18,176099
+Chloroflexota,KD4-96,NA,NA,NA,53,120065
 Myxococcota,Polyangiia,Polyangiales,BIrii41,NA,31,116240
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,NA,46,90303
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,Ramlibacter,32,89642
@@ -10,6 +13,7 @@ Verrucomicrobiota,Verrucomicrobiia,Opitutales,Opitutaceae,Opitutus,18,74856
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae,Candidatus Glomeribacter,9,72132
 Fibrobacterota,Fibrobacteria,Fibrobacterales,Fibrobacteraceae,possible genus 04,44,70492
 Chloroflexota,Chloroflexia,Chloroflexales,Herpetosiphonaceae,Herpetosiphon,2,60192
+Acidobacteriota,Vicinamibacteria,Vicinamibacterales,NA,NA,110,58498
 Bacteroidota,Bacteroidia,Cytophagales,Microscillaceae,NA,17,56972
 Gemmatimonadota,Gemmatimonadia,Gemmatimonadales,Gemmatimonadaceae,NA,56,53028
 Acidobacteriota,Acidobacteriae,Bryobacterales,Bryobacteraceae,Bryobacter,89,49780
@@ -17,23 +21,32 @@ Chloroflexota,Anaerolineae,Aggregatilineales,A4b,NA,22,48030
 Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,Xiphinematobacteraceae,Candidatus Xiphinematobacter,17,47930
 Verrucomicrobiota,Verrucomicrobiia,Pedosphaerales,Pedosphaeraceae,NA,50,47762
 Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae,Nocardioides,30,47502
+Chloroflexota,Anaerolineae,Aggregatilineales,NA,NA,10,47046
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,NA,81,43965
+Acidobacteriota,Acidobacteriae,Terriglobales,NA,NA,142,43529
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Oxalobacteraceae,Massilia,25,43406
 Acidobacteriota,Vicinamibacteria,Vicinamibacterales,Vicinamibacteraceae,NA,50,42417
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae,MND1,26,40906
 Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,Leucobacter,7,40319
 Pseudomonadota,Gammaproteobacteria,Acidiferrobacterales,Acidiferrobacteraceae,Sulfurifustis,5,39899
 Actinomycetota,Actinobacteria,Frankiales,Acidothermaceae,Acidothermus,144,38842
+Acidobacteriota,Acidobacteriae,Subgroup 2,NA,NA,121,36716
 Chloroflexota,Chloroflexia,Chloroflexales,Chloroflexaceae,FFCH7168,8,34409
+Pseudomonadota,Alphaproteobacteria,NA,NA,NA,36,34131
+Pseudomonadota,Alphaproteobacteria,Elsterales,NA,NA,122,33493
 Bacteroidota,Bacteroidia,Cytophagales,Microscillaceae,Ohtaekwangia,7,31558
+Actinomycetota,Thermoleophilia,Gaiellales,NA,NA,113,30848
+Bacillota,Bacilli,NA,NA,NA,7,30610
 Bacillota,Bacilli,Paenibacillales,Paenibacillaceae,Paenibacillus,46,30609
 Planctomycetota,Planctomycetes,Gemmatales,Gemmataceae,NA,97,30205
 Gemmatimonadota,Gemmatimonadia,Gemmatimonadales,Gemmatimonadaceae,Gemmatimonas,23,28044
 Chloroflexota,Chloroflexia,Chloroflexales,Roseiflexaceae,NA,33,27554
 Planctomycetota,Planctomycetes,Pirellulales,Pirellulaceae,Pirellula,24,27517
+Chloroflexota,TK10,NA,NA,NA,36,26160
 Myxococcota,Myxococcia,Myxococcales,Myxococcaceae,NA,6,25540
 Bdellovibrionota,Bdellovibrionia,Bdellovibrionales,Pseudobdellovibrionaceae,OM27 clade,22,24823
 Chloroflexota,Anaerolineae,Anaerolineales,Anaerolineaceae,NA,4,24175
+Patescibacteria,Parcubacteria,Candidatus Moranbacteria,NA,NA,6,24078
 Bacteroidota,Bacteroidia,Cytophagales,Microscillaceae,Chryseotalea,11,23500
 Pseudomonadota,Alphaproteobacteria,Dongiales,Dongiaceae,Dongia,11,23241
 Actinomycetota,Acidimicrobiia,Acidimicrobiales,Acidimicrobiaceae,Acidiferrimicrobium,45,22992
@@ -42,9 +55,11 @@ Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,Niastella,8,22390
 Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,Flavisolibacter,5,22156
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,A21b,NA,19,22141
 Acidobacteriota,Acidobacteriae,Solibacterales,Solibacteraceae,Candidatus Solibacter,69,22098
+Acidobacteriota,Vicinamibacteria,Subgroup 17,NA,NA,13,22032
 Myxococcota,Polyangiia,Polyangiales,Sandaracinaceae,NA,9,21972
 Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,NA,28,21387
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales Incertae Sedis,Nordella,9,20787
+Planctomycetota,OM190,NA,NA,NA,7,20739
 Actinomycetota,Actinobacteria,Mycobacteriales,Mycobacteriaceae,Mycobacterium,57,20632
 Pseudomonadota,Gammaproteobacteria,Steroidobacterales,Steroidobacteraceae,Steroidobacter,7,20230
 Acidobacteriota,Blastocatellia,Pyrinomonadales,Pyrinomonadaceae,NA,9,19863
@@ -64,28 +79,36 @@ Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,Terrimonas,12,16351
 Pseudomonadota,Gammaproteobacteria,Gammaproteobacteria Incertae Sedis,Unknown Family,Acidibacter,48,16345
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Pleomorphomonadaceae,Prosthecomicrobium,5,16010
 Planctomycetota,Planctomycetes,Gemmatales,Gemmataceae,Gemmata,25,16000
+Pseudomonadota,Gammaproteobacteria,NA,NA,NA,26,15842
 Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Sphingomonas,29,15667
 Bacillota,Bacilli,Alicyclobacillales,Alicyclobacillaceae,Effusibacillus,12,15582
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Oxalobacteraceae,Noviherbaspirillum,14,15496
 Actinomycetota,Thermoleophilia,Solirubrobacterales,67-14,NA,56,15490
+Patescibacteria,Saccharimonadia,Saccharimonadales,NA,NA,17,15290
 Bacillota,Bacilli,Paenibacillales,Paenibacillaceae,Ammoniphilus,4,15229
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiaceae,Hyphomicrobium,14,15053
 Bacillota,Bacilli,Bacillales,Bacillaceae,NA,23,15009
 Verrucomicrobiota,Verrucomicrobiia,Pedosphaerales,Pedosphaeraceae,Ellin517,9,14983
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Pseudolabrys,13,14854
+Latescibacterota,NA,NA,NA,NA,8,14616
 Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,Pseudonocardia,27,14559
 Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,Phenylobacterium,11,14550
+Acidobacteriota,Blastocatellia,11-24,NA,NA,16,14383
 Actinomycetota,Thermoleophilia,Solirubrobacterales,Solirubrobacteraceae,NA,55,14341
+Planctomycetota,Planctomycetes,Planctomycetales,NA,NA,19,14296
+Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,NA,NA,21,14030
 Chlamydiota,Chlamydiia,Chlamydiales,Parachlamydiaceae,NA,20,13800
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,NA,15,13468
 Patescibacteria,Saccharimonadia,Saccharimonadales,LWQ8,NA,9,13448
 Actinomycetota,Acidimicrobiia,Acidimicrobiales,Acidimicrobiaceae,NA,51,13361
 Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae,Blastocatella,4,13289
 Chloroflexota,Chloroflexia,Thermomicrobiales,JG30-KF-CM45,NA,22,13175
+Actinomycetota,Acidimicrobiia,Microtrichales,NA,NA,19,13113
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales Incertae Sedis,NA,8,13098
 Pseudomonadota,Gammaproteobacteria,Pseudomonadales,Pseudomonadaceae,Pseudomonas,17,12988
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,Ideonella,4,12804
 Actinomycetota,Actinobacteria,Mycobacteriales,Corynebacteriaceae,Corynebacterium,13,12749
+Chloroflexota,AD3,NA,NA,NA,40,12674
 Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,Chthoniobacteraceae,Chthoniobacter,20,12589
 Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,Chthoniobacteraceae,Candidatus Udaeobacter,52,12554
 Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Croceibacterium,3,12220
@@ -96,6 +119,7 @@ Verrucomicrobiota,Verrucomicrobiia,Opitutales,Opitutaceae,Oleiharenicola,10,1176
 Bdellovibrionota,Bdellovibrionia,Bdellovibrionales,Pseudobdellovibrionaceae,NA,22,11570
 Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,Fuscovulum,4,11426
 Planctomycetota,Planctomycetes,Planctomycetales,Rubinisphaeraceae,SH-PL14,7,11175
+Bdellovibrionota,Oligoflexia,0319-6G20,NA,NA,26,10952
 Dependentiae,Babeliae,Babeliales,Vermiphilaceae,NA,9,10813
 Verrucomicrobiota,Verrucomicrobiia,Pedosphaerales,Pedosphaeraceae,DEV008,4,10762
 Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,Lacibacter,3,10127
@@ -104,6 +128,7 @@ Actinomycetota,Thermoleophilia,Gaiellales,Gaiellaceae,Gaiella,30,9941
 Bacillota,Bacilli,Paenibacillales,Paenibacillaceae,Cohnella,19,9857
 Chlamydiota,Chlamydiia,Chlamydiales,Parachlamydiaceae,Candidatus Protochlamydia,17,9802
 Nitrospirota,Nitrospiria,Nitrospirales,Nitrospiraceae,Nitrospira,21,9773
+Pseudomonadota,Gammaproteobacteria,R7C24,NA,NA,4,9760
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,TRA3-20,NA,18,9521
 Bacillota,Bacilli,Bacillales,Bacillaceae,Neobacillus,17,9411
 Pseudomonadota,Gammaproteobacteria,Pseudomonadales,Moraxellaceae,Acinetobacter,4,9338
@@ -116,28 +141,37 @@ Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),Gran
 Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Sphingopyxis,4,8187
 Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Parasphingorhabdus,1,8011
 Gemmatimonadota,Gemmatimonadia,Gemmatimonadales,Gemmatimonadaceae,Roseisolibacter,3,7994
+Myxococcota,Polyangiia,Blfdi19,NA,NA,6,7881
 Chloroflexota,Anaerolineae,Aggregatilineales,Aggregatilineaceae,NA,11,7876
 Myxococcota,Myxococcia,Myxococcales,Anaeromyxobacteraceae,Anaeromyxobacter,19,7767
 Bacillota,Bacilli,Lactobacillales,Streptococcaceae,Streptococcus,5,7761
 Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,NA,14,7748
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Afipia,6,7702
+Methylomirabilota,Methylomirabilia,Rokubacteriales,NA,NA,37,7696
 Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,Asticcacaulis,3,7468
 Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),NA,27,7408
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Mesorhizobium,7,7380
 Pseudomonadota,Gammaproteobacteria,Lysobacterales,Rhodanobacteraceae,Tahibacter,1,7304
 Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae,Micrococcus,3,7277
+Patescibacteria,Parcubacteria,NA,NA,NA,9,7238
+Chloroflexota,Anaerolineae,RBG-13-54-9,NA,NA,10,7113
 Pseudomonadota,Gammaproteobacteria,Rickettsiellales,Rickettsiellaceae,Rickettsiella,2,7113
 Pseudomonadota,Gammaproteobacteria,Legionellales,Legionellaceae,Legionella,13,6895
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,NA,13,6675
 Planctomycetota,Planctomycetes,Isosphaerales,Isosphaeraceae,Tautonia,8,6627
+Dependentiae,Babeliae,Babeliales,NA,NA,11,6369
 Bacillota,Bacilli,Staphylococcales,Staphylococcaceae,Staphylococcus,12,6367
 Actinomycetota,Acidimicrobiia,Microtrichales,Iamiaceae,Aquihabitans,6,6345
 Pseudomonadota,Gammaproteobacteria,Pseudomonadales,211ds20,NA,3,6330
 Actinomycetota,Acidimicrobiia,Microtrichales,Microtrichaceae,NA,2,6294
 Armatimonadota,Fimbriimonadia,Fimbriimonadales,Fimbriimonadaceae,NA,8,6186
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Devosiaceae,NA,9,6145
+Patescibacteria,ABY1,Candidatus Magasanikbacteria,NA,NA,4,6078
 Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae,Stenotrophomonas,3,6057
 Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,Lentzea,1,6018
+Actinomycetota,MB-A2-108,NA,NA,NA,32,6004
+Myxococcota,Polyangiia,mle1-27,NA,NA,10,5998
+Candidatus Eremiobacterota,Eremiobacteria,NA,NA,NA,30,5922
 Bacillota,Bacilli,Bacillales,Bacillaceae,Peribacillus,5,5921
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Neorhizobium,2,5896
 Pseudomonadota,Alphaproteobacteria,Reyranellales,Reyranellaceae,Reyranella,13,5886
@@ -168,6 +202,7 @@ Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,Caulobacter,
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Devosiaceae,Devosia,6,4795
 Pseudomonadota,Gammaproteobacteria,Rickettsiellales,Rickettsiellaceae,Aquicella,12,4786
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Pseudorhodoplanes,6,4732
+Planctomycetota,vadinHA49,NA,NA,NA,11,4687
 Pseudomonadota,Gammaproteobacteria,Lysobacterales,Rhodanobacteraceae,Rhodanobacter,8,4647
 Pseudomonadota,Alphaproteobacteria,Caulobacterales,Caulobacteraceae,Brevundimonas,5,4644
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Methylophilaceae,MM2,2,4612
@@ -179,12 +214,14 @@ Bacteroidota,Bacteroidia,Cytophagales,Cytophagaceae,Sporocytophaga,5,4489
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Lichenibacterium,8,4469
 Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Caldovatus,3,4416
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiales Incertae Sedis,Phreatobacter,5,4374
+Myxococcota,Polyangiia,NA,NA,NA,5,4347
 Bacteroidota,Bacteroidia,Sphingobacteriales,env.OPS 17,NA,8,4315
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Roseiarcus,14,4245
 Patescibacteria,Saccharimonadia,Saccharimonadales,Saccharimonadaceae,TM7a,4,4232
 Hydrogenedentes,Hydrogenedentia,Hydrogenedentiales,Hydrogenedensaceae,NA,4,4205
 Bacillota,Bacilli,Paenibacillales,Paenibacillaceae,NA,10,4186
 Myxococcota,Polyangiia,Polyangiales,Sandaracinaceae,Sandaracinus,7,4168
+Pseudomonadota,Gammaproteobacteria,Burkholderiales,NA,NA,6,4145
 Actinomycetota,Actinobacteria,Streptosporangiales,Thermomonosporaceae,Actinomadura,10,4136
 Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,Pasteuria,2,4106
 Bacillota,Bacilli,Brevibacillales,Brevibacillaceae,Brevibacillus,9,4097
@@ -199,7 +236,10 @@ Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,KF-JG30-B3,NA,4,3821
 Verrucomicrobiota,Verrucomicrobiia,Opitutales,Opitutaceae,NA,7,3795
 Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,Terrimicrobiaceae,Terrimicrobium,6,3680
 Pseudomonadota,Alphaproteobacteria,Azospirillales,Inquilinaceae,Inquilinus,3,3598
+Pseudomonadota,Alphaproteobacteria,Rhodospirillales,NA,NA,10,3540
+Myxococcota,Polyangiia,MSB-4B10,NA,NA,2,3505
 Planctomycetota,Planctomycetes,Pirellulales,Pirellulaceae,Pir4 lineage,5,3457
+Thermodesulfobacteriota,NA,NA,NA,NA,12,3415
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Microvirga,9,3386
 Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),Bryocella,7,3376
 Pseudomonadota,Alphaproteobacteria,Reyranellales,Reyranellaceae,NA,5,3349
@@ -207,12 +247,17 @@ Sumerlaeota,Sumerlaeia,Sumerlaeales,Sumerlaeaceae,Sumerlaea,7,3315
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Bosea,4,3279
 Pseudomonadota,Alphaproteobacteria,Incertae Sedis,Incertae Sedis,Hypericibacter,9,3238
 Actinomycetota,Thermoleophilia,Solirubrobacterales,Solirubrobacteraceae,Parviterribacter,3,3234
+Patescibacteria,Parcubacteria,Candidatus Adlerbacteria,NA,NA,11,3232
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae,mle1-7,5,3152
 Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Ellin6055,5,3140
 Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,NA,3,3131
 Bacteroidota,Bacteroidia,Cytophagales,Spirosomataceae,Spirosoma,7,3109
+Pseudomonadota,Gammaproteobacteria,PLTA13,NA,NA,4,3104
 Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae,Thermomonas,2,3102
 Chloroflexota,Ktedonobacteria,Ktedonobacterales,JG30-KF-AS9,NA,14,3081
+Elusimicrobiota,Lineage IIa,NA,NA,NA,11,3081
+Chlamydiota,Chlamydiia,Chlamydiales,NA,NA,7,3075
+Chloroflexota,Dehalococcoidia,S085,NA,NA,7,3067
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Rhodoplanes,6,3063
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,Azohydromonas,1,3031
 Pseudomonadota,Gammaproteobacteria,Enterobacterales,Pasteurellaceae,Haemophilus,6,3002
@@ -221,15 +266,19 @@ Bacillota,Bacilli,Bacillales,Planococcaceae,Sporosarcina,8,2964
 Verrucomicrobiota,Verrucomicrobiia,Verrucomicrobiales,Rubritaleaceae,Luteolibacter,4,2952
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Rhodocyclaceae,NA,4,2934
 Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae,Aeromicrobium,6,2923
+Pseudomonadota,Gammaproteobacteria,CCD24,NA,NA,2,2923
 Actinomycetota,Acidimicrobiia,Microtrichales,Ilumatobacteraceae,Ilumatobacter,1,2888
 Myxococcota,Polyangiia,Polyangiales,Polyangiaceae,Sorangium,2,2885
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Labraceae,Labrys,2,2876
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Chromobacteriaceae,NA,3,2874
 Bacteroidota,Bacteroidia,Sphingobacteriales,AKYH767,NA,3,2839
 Chlamydiota,Chlamydiia,Chlamydiales,Simkaniaceae,NA,10,2835
+Chloroflexota,JG30-KF-CM66,NA,NA,NA,8,2816
 Bacteroidota,Bacteroidia,Flavobacteriales,Weeksellaceae,Chryseobacterium,6,2803
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae,Cupriavidus,3,2802
+Actinomycetota,Actinobacteria,NA,NA,NA,7,2794
 Bacillota,Bacilli,Bacillales,Bacillaceae,Fictibacillus,1,2767
+Elusimicrobiota,Elusimicrobia,MVP-88,NA,NA,5,2751
 Bacteroidota,Bacteroidia,Sphingobacteriales,Sphingobacteriaceae,Pedobacter,9,2732
 Acidobacteriota,Acidobacteriae,Elev-16S-1166,Incertae Sedis,WY65,4,2725
 Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae,Luteimonas,1,2582
@@ -243,16 +292,23 @@ Gemmatimonadota,Longimicrobiia,Longimicrobiales,Longimicrobiaceae,NA,2,2495
 Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,NA,6,2485
 Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,HSB OF53-F07,14,2480
 Chloroflexota,Chloroflexia,Kallotenuales,AKIW781,NA,7,2469
+Myxococcota,bacteriap25,NA,NA,NA,7,2370
 Bacteroidota,Bacteroidia,Cytophagales,Microscillaceae,Hassallia,3,2353
+RCP2-54,NA,NA,NA,NA,12,2334
 Planctomycetota,Planctomycetes,Isosphaerales,Isosphaeraceae,Tundrisphaera,6,2331
 Acidobacteriota,Vicinamibacteria,Vicinamibacterales,Vicinamibacteraceae,Luteitalea,4,2307
+Verrucomicrobiota,Verrucomicrobiia,UA11,NA,NA,3,2274
 Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,NA,5,2271
 Pseudomonadota,Alphaproteobacteria,Azospirillales,Azospirillaceae,NA,3,2266
 Bacteroidota,Bacteroidia,Flavobacteriales,Crocinitomicaceae,Fluviicola,4,2243
 Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,Chthoniobacteraceae,LD29,4,2230
 Pseudomonadota,Alphaproteobacteria,Rickettsiales,AB1,NA,1,2188
+Pseudomonadota,Gammaproteobacteria,WD260,NA,NA,9,2182
 Acidobacteriota,Thermoanaerobaculia,Thermoanaerobaculales,Thermoanaerobaculaceae,Subgroup 10,8,2180
+Acidobacteriota,Subgroup 5,NA,NA,NA,10,2171
 Actinomycetota,Acidimicrobiia,Microtrichales,Ilumatobacteraceae,NA,4,2170
+Chloroflexota,Ktedonobacteria,C0119,NA,NA,4,2150
+Candidatus Kapabacteria,Kapabacteria,Kapabacteriales,NA,NA,3,2121
 Planctomycetota,Planctomycetes,Planctomycetales,Gimesiaceae,NA,8,2112
 Planctomycetota,Phycisphaerae,Tepidisphaerales,CPla-3 termite group,NA,4,2110
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae,Ralstonia,3,2094
@@ -261,13 +317,19 @@ Pseudomonadota,Alphaproteobacteria,Rhodospirillales,Rhodospirillaceae,NA,3,2081
 Bacillota,Clostridia,Lachnospirales,Lachnospiraceae,Lachnospiraceae NK4A136 group,4,2067
 Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae,NA,4,2041
 Cyanobacteriota,Vampirivibrionia,Obscuribacterales,Obscuribacteraceae,NA,8,2036
+Pseudomonadota,Gammaproteobacteria,JG36-TzT-191,NA,NA,11,2021
+Actinomycetota,Actinobacteria,Frankiales,NA,NA,9,1978
 Pseudomonadota,Alphaproteobacteria,Elsterales,URHD0088,NA,7,1927
+Chloroflexota,OLB14,NA,NA,NA,4,1902
+MBNT15,NA,NA,NA,NA,2,1897
 Bacteroidota,Bacteroidia,Bacteroidales,Muribaculaceae,NA,6,1860
 Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,JG30a-KF-32,6,1847
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,Hydrogenophaga,1,1836
 Actinomycetota,Rubrobacteria,Rubrobacterales,Rubrobacteriaceae,Rubrobacter,9,1814
+Cyanobacteriota,Sericytochromatia,NA,NA,NA,7,1805
 Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Roseomonas,5,1805
 Bacteroidota,Bacteroidia,Chitinophagales,37-13,NA,5,1799
+Acidobacteriota,AT-s3-28,NA,NA,NA,1,1790
 Bacteroidota,Bacteroidia,Cytophagales,Spirosomataceae,Dyadobacter,3,1766
 Myxococcota,Polyangiia,Polyangiales,Phaselicystaceae,Phaselicystis,1,1762
 Bdellovibrionota,Bdellovibrionia,Bdellovibrionales,Pseudobdellovibrionaceae,Bdellovibrio,3,1725
@@ -294,13 +356,17 @@ Planctomycetota,Planctomycetes,Isosphaerales,Isosphaeraceae,Paludisphaera,6,1532
 Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,Nemorincola,5,1524
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,Roseateles,3,1523
 Pseudomonadota,Alphaproteobacteria,Rickettsiales,Rickettsiaceae,Rickettsia,1,1515
+Bacteroidota,Bacteroidia,NA,NA,NA,1,1507
+Acidobacteriota,Subgroup 22,NA,NA,NA,5,1491
 Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Acidisphaera,3,1476
 Chlamydiota,Chlamydiia,Chlamydiales,Chlamydiaceae,NA,2,1469
 Bacillota,Bacilli,Paenibacillales,Paenibacillaceae,Gorillibacterium,4,1438
 Actinomycetota,Actinobacteria,Frankiales,Geodermatophilaceae,Modestobacter,5,1436
 Actinomycetota,Actinobacteria,Mycobacteriales,Nocardiaceae,Rhodococcus,4,1433
+Gemmatimonadota,BD2-11 terrestrial group,NA,NA,NA,2,1428
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,Delftia,2,1414
 Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),Occallatibacter,9,1395
+Thermoproteota,Nitrososphaeria,Group 1.1c,NA,NA,9,1381
 Actinomycetota,Acidimicrobiia,Microtrichales,Microtrichaceae,IMCC26207,1,1377
 Bacillota,Clostridia,Clostridiales,Caloramatoraceae,Fonticella,1,1287
 Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Family XI,Anaerococcus,1,1284
@@ -312,6 +378,7 @@ Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,Crossiella,5,
 Myxococcota,Myxococcia,Myxococcales,27F-1492R,NA,2,1221
 Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,FCPS473,8,1220
 Planctomycetota,Planctomycetes,Isosphaerales,Isosphaeraceae,Singulisphaera,6,1220
+GAL15,NA,NA,NA,NA,6,1209
 Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae,Aridibacter,1,1204
 Chlamydiota,Chlamydiia,Chlamydiales,cvE6,NA,8,1196
 Actinomycetota,Actinobacteria,Micrococcales,Dermacoccaceae,Dermacoccus,3,1178
@@ -325,6 +392,9 @@ Verrucomicrobiota,Verrucomicrobiia,Verrucomicrobiales,Verrucomicrobiaceae,Roseim
 Pseudomonadota,Alphaproteobacteria,Elsterales,Elsteraceae,NA,6,1141
 Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,Puia,8,1132
 Bacteroidota,Bacteroidia,Sphingobacteriales,Sphingobacteriaceae,Mucilaginibacter,3,1125
+Acidobacteriota,Blastocatellia,DS-100,NA,NA,2,1118
+Planctomycetota,BD7-11,NA,NA,NA,2,1100
+Thermoplasmatota,Thermoplasmata,NA,NA,NA,4,1098
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,alphaI cluster,1,1090
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Bradyrhizobium,4,1072
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Pseudaminobacter,3,1071
@@ -333,25 +403,32 @@ Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Methylocell
 Bacillota,Bacilli,Bacillales,Bacillaceae,Shouchella,2,1064
 Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,Frondihabitans,2,1058
 Bacillota,Bacilli,Bacillales,Bacillaceae,Gottfriedia,3,1046
+Acidobacteriota,Acidobacteriae,Subgroup 15,NA,NA,2,1042
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Burkholderiaceae,Lautropia,1,1030
 Thermoproteota,Nitrososphaeria,Nitrosotaleales,Nitrosotaleaceae,NA,5,1028
 Bacteroidota,Bacteroidia,Flavobacteriales,NS9 marine group,NA,1,1022
+Patescibacteria,Gracilibacteria,Candidatus Peribacteria,NA,NA,3,1022
 Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Chroococcidiopsaceae,NA,3,1021
 Actinomycetota,Actinobacteria,Streptosporangiales,Thermomonosporaceae,Actinoallomurus,8,1020
 Myxococcota,Myxococcia,Myxococcales,Myxococcaceae,Archangium,1,1017
 Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,Amycolatopsis,5,1015
+Myxococcota,Polyangiia,Polyangiales,NA,NA,3,1011
 Actinomycetota,Actinobacteria,Micrococcales,Intrasporangiaceae,Terrabacter,2,1009
 Bdellovibrionota,Oligoflexia,Oligoflexales,Oligoflexaceae,Oligoflexus,2,987
 Deinococcota,Deinococci,Deinococcales,Trueperaceae,Truepera,1,979
+Planctomycetota,Pla4 lineage,NA,NA,NA,7,974
 Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Micromonospora,3,972
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,B1-7BS,NA,4,968
 Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,Microbacterium,4,962
+Patescibacteria,Parcubacteria,Candidatus Kaiserbacteria,NA,NA,3,941
 Pseudomonadota,Alphaproteobacteria,Ferrovibrionales,Ferrovibrionaceae,Ferrovibrio,2,922
+Patescibacteria,Parcubacteria,Candidatus Nomurabacteria,NA,NA,2,917
 Actinomycetota,Actinobacteria,Micrococcales,Intrasporangiaceae,Pedococcus-Phycicoccus,1,916
 Pseudomonadota,Gammaproteobacteria,Enterobacterales,Morganellaceae,Proteus,2,913
 Dependentiae,Babeliae,Babeliales,Babeliaceae,NA,4,893
 Myxococcota,Polyangiia,Polyangiales,Polyangiaceae,Minicystis,1,886
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Kaistiaceae,Kaistia,2,879
+Bacteroidota,Bacteroidia,Chitinophagales,NA,NA,3,878
 Actinomycetota,Actinobacteria,Micrococcales,Intrasporangiaceae,Lapillicoccus,1,874
 Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Acidisoma,3,867
 Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,Cnuella,1,866
@@ -365,7 +442,9 @@ Bacillota,Bacilli,Bacillales,Bacillaceae,Parageobacillus,4,822
 Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,Saccharopolyspora,2,820
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Alcaligenaceae,Bordetella,2,800
 Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,Geothermomicrobium,2,794
+Cyanobacteriota,Vampirivibrionia,Vampirovibrionales,NA,NA,4,776
 Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Acidocella,4,766
+Pseudomonadota,Alphaproteobacteria,Defluviicoccales,NA,NA,1,762
 Dependentiae,Babeliae,Babeliales,Incertae Sedis,UBA12409,1,759
 Bacillota,Bacilli,Bacillales,Bacillaceae,Niallia,2,751
 Pseudomonadota,Alphaproteobacteria,Caulobacterales,Hyphomonadaceae,SWB02,2,741
@@ -374,14 +453,20 @@ Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,NA,4,734
 Bacillota,Bacilli,Lactobacillales,Streptococcaceae,Lactococcus,1,730
 Bacillota,Clostridia,Clostridiales,Clostridiaceae,Clostridium,3,724
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Amb-16S-1323,NA,1,723
+Chloroflexota,Anaerolineae,NA,NA,NA,2,722
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Aminobacter,1,716
+Acidobacteriota,Acidobacteriae,Subgroup 13,NA,NA,3,714
 Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae,Kribbella,3,709
+Pseudomonadota,Gammaproteobacteria,Ga0077536,NA,NA,1,709
 Bacillota,Bacilli,Alicyclobacillales,Alicyclobacillaceae,Alicyclobacillus,4,704
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Rhizobiaceae,Aureimonas,3,704
 Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,Sphaerisporangium,3,703
 Chlamydiota,Chlamydiia,Chlamydiales,Simkaniaceae,Ga0074140,2,703
 Actinomycetota,Thermoleophilia,Solirubrobacterales,Solirubrobacteraceae,Paraconexibacter,4,700
+Chloroflexota,Gitt-GS-136,NA,NA,NA,4,694
+Acidobacteriota,Subgroup 11,NA,NA,NA,4,690
 Planctomycetota,Planctomycetes,Planctomycetales,Schlesneriaceae,Planctopirus,3,679
+Verrucomicrobiota,Verrucomicrobiia,NA,NA,NA,2,667
 Actinomycetota,Thermoleophilia,Solirubrobacterales,Solirubrobacteraceae,Solirubrobacter,4,664
 Pseudomonadota,Alphaproteobacteria,Paracaedibacterales,Paracaedibacteraceae,NA,4,662
 Thermoproteota,Nitrososphaeria,Nitrososphaerales,Nitrososphaeraceae,NA,3,660
@@ -392,14 +477,18 @@ SAR324 clade(Marine group B),Incertae Sedis,Incertae Sedis,Incertae Sedis,Candid
 Bacteroidota,Bacteroidia,Sphingobacteriales,NS11-12 marine group,NA,2,633
 Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,G12-WMSP1,3,631
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Neisseriaceae,NA,2,630
+Acidobacteriota,Acidobacteriae,PAUC26f,NA,NA,2,625
 Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Acidiphilium,3,616
 Bacillota,Bacilli,Lactobacillales,Lactobacillaceae,Lactobacillus,1,613
+Actinomycetota,Thermoleophilia,Solirubrobacterales,NA,NA,2,611
 Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,Taibaiella,2,605
+Chloroflexota,NA,NA,NA,NA,2,593
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae,GOUTA6,3,587
 Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,Leifsonia,2,577
 Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,Chthoniobacteraceae,NA,3,574
 Chloroflexota,Anaerolineae,Anaerolineales,Anaerolineaceae,Anaerolinea,1,573
 Planctomycetota,Planctomycetes,Gemmatales,Gemmataceae,Telmatocola,2,571
+NB1-j,NA,NA,NA,NA,2,568
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae,IS-44,2,560
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Sutterellaceae,NA,4,553
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Alcaligenaceae,Achromobacter,1,541
@@ -411,15 +500,20 @@ Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,28-YEA-48,1
 Verrucomicrobiota,Omnitrophia,Omnitrophales,Omnitrophaceae,Candidatus Omnitrophus,1,515
 Actinomycetota,Actinobacteria,Frankiales,Cryptosporangiaceae,Cryptosporangium,2,506
 Pseudomonadota,Gammaproteobacteria,Lysobacterales,Rhodanobacteraceae,Dyella,1,506
+Acidobacteriota,Subgroup 25,NA,NA,NA,3,502
+Pseudomonadota,Alphaproteobacteria,Rickettsiales,NA,NA,1,500
 Actinomycetota,Actinobacteria,Micrococcales,Brevibacteriaceae,Sediminivirga,2,498
+Actinomycetota,NA,NA,NA,NA,4,497
 Bacteroidota,Bacteroidia,Sphingobacteriales,Sphingobacteriaceae,NA,1,486
 Actinomycetota,Actinobacteria,Propionibacteriales,Nocardioidaceae,NA,2,481
 Actinomycetota,Coriobacteriia,Coriobacteriales,Eggerthellaceae,Adlercreutzia,1,476
+Planctomycetota,Planctomycetes,NA,NA,NA,2,475
 Thermoproteota,Nitrososphaeria,Nitrosotaleales,Nitrosotaleaceae,Candidatus Nitrosotalea,1,474
 Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,Panacibacter,1,472
 Acidobacteriota,Acidobacteriae,Terriglobales,Acidobacteriaceae (Subgroup 1),Terriglobus,2,465
 Verrucomicrobiota,Verrucomicrobiia,Pedosphaerales,Pedosphaeraceae,ADurb.Bin063-1,2,457
 Verrucomicrobiota,Verrucomicrobiia,Methylacidiphilales,Methylacidiphilaceae,NA,3,456
+Bacteroidota,Bacteroidia,Flavobacteriales,NA,NA,1,454
 Spirochaetota,Spirochaetia,Spirochaetales,Spirochaetaceae,Spirochaeta,1,452
 Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,Actinomycetospora,2,451
 Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Plantactinospora,1,449
@@ -429,12 +523,16 @@ Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,Planotetr
 Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,Dictyobacter,3,441
 Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,NA,2,437
 Bdellovibrionota,Oligoflexia,Oligoflexales,Oligoflexaceae,NA,3,435
+Verrucomicrobiota,Omnitrophia,Omnitrophales,NA,NA,1,430
 Bacillota,Bacilli,Bacillales,Bacillaceae,Lederbergia,2,429
 Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,Rubellimicrobium,1,426
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Pleomorphomonadaceae,Pleomorphomonas,1,414
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Hyphomicrobiaceae,NA,3,412
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae,966-1,1,409
 Acidobacteriota,Vicinamibacteria,Vicinamibacterales,Vicinamibacteraceae,Vicinamibacter,3,407
+Actinomycetota,Actinobacteria,PeM15,NA,NA,1,405
+Elusimicrobiota,Elusimicrobia,Lineage IV,NA,NA,2,399
+Thermodesulfobacteriota,Desulfuromonadia,PB19,NA,NA,2,396
 Bacillota,Bacilli,Lactobacillales,Lactobacillaceae,Apilactobacillus,2,391
 Fibrobacterota,Fibrobacteria,Fibrobacterales,Fibrobacteraceae,NA,3,387
 Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,01D2Z36,NA,1,385
@@ -447,8 +545,10 @@ Bacillota,Bacilli,Lactobacillales,Carnobacteriaceae,Alloiococcus,1,376
 Actinomycetota,Actinobacteria,Catenulisporales,Catenulisporaceae,Catenulispora,2,375
 Actinomycetota,Actinobacteria,Frankiales,Nakamurellaceae,Nakamurella,3,366
 Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,Risungbinella,1,362
+Pseudomonadota,Alphaproteobacteria,Thalassobaculales,NA,NA,1,362
 Bacillota,Bacilli,Lactobacillales,Enterococcaceae,Enterococcus,2,359
 Actinomycetota,Actinobacteria,Catenulisporales,Actinospicaceae,Actinocrinis,3,358
+Chloroflexota,Ktedonobacteria,B12-WMSP1,NA,NA,3,355
 Bacillota,Clostridia,Oscillospirales,Oscillospiraceae,Anaerobacterium,2,351
 Acidobacteriota,Blastocatellia,Pyrinomonadales,Pyrinomonadaceae,RB41,2,345
 Bacillota,Bacilli,Bacillales,Planococcaceae,Planococcus,2,345
@@ -463,12 +563,14 @@ Actinomycetota,Actinobacteria,Micromonosporales,Micromonosporaceae,Allorhizocola
 Bacteroidota,Bacteroidia,Cytophagales,Spirosomataceae,Larkinella,1,323
 Acidobacteriota,Blastocatellia,Blastocatellales,Blastocatellaceae,JGI 0001001-H03,1,319
 Pseudomonadota,Gammaproteobacteria,Nitrosococcales,Nitrosococcaceae,wb1-P19,2,317
+Planctomycetota,Phycisphaerae,S-70,NA,NA,1,316
 Thermodesulfobacteriota,Desulfuromonadia,Geobacterales,Geobacteraceae,NA,3,313
 Bacillota,Bacilli,Paenibacillales,Paenibacillaceae,Oxalophagus,1,312
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae,NA,1,312
 Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,Staphylospora,1,310
 Bacteroidota,Bacteroidia,Flavobacteriales,Flavobacteriaceae,Capnocytophaga,1,307
 Bacillota,Bacilli,Lactobacillales,Listeriaceae,Listeria,1,306
+Patescibacteria,Berkelbacteria,NA,NA,NA,2,303
 Pseudomonadota,Alphaproteobacteria,Rhodospirillales,Magnetospirillaceae,Magnetospirillum,1,303
 Pseudomonadota,Alphaproteobacteria,Paracaedibacterales,Paracaedibacteraceae,Candidatus Captivus,2,302
 Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,1921-2,2,300
@@ -484,6 +586,7 @@ Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,Polycladomyces,2,
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,Comamonas,1,281
 Pseudomonadota,Gammaproteobacteria,Pseudomonadales,Moraxellaceae,Enhydrobacter,1,277
 Actinomycetota,Actinobacteria,Kitasatosporales,Streptomycetaceae,NA,2,274
+Verrucomicrobiota,Verrucomicrobiia,S-BQ2-57 soil group,NA,NA,2,271
 Planctomycetota,Phycisphaerae,Tepidisphaerales,Tepidisphaeraceae,NA,1,265
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Starkeya,1,265
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Enterovirga,1,264
@@ -494,14 +597,18 @@ Bacteroidota,Bacteroidia,Chitinophagales,Chitinophagaceae,Segetibacter,2,257
 Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Sphingoaurantiacus,2,257
 Pseudomonadota,Gammaproteobacteria,Enterobacterales,Enterobacteriaceae,Lelliottia,1,253
 Actinomycetota,Actinobacteria,Actinomycetales,Actinomycetaceae,Schaalia,2,252
+Actinomycetota,Thermoleophilia,NA,NA,NA,2,249
 Actinomycetota,Actinobacteria,Frankiales,Frankiaceae,Frankia,2,247
 Acidobacteriota,Blastocatellia,Pyrinomonadales,Pyrinomonadaceae,Brevitalea,1,245
 Actinomycetota,Actinobacteria,Streptosporangiales,Streptosporangiaceae,Spongiactinospora,1,244
 Dadabacteria,Dadabacteriia,Dadabacteriales,Incertae Sedis,CSP1-2,2,242
+Pseudomonadota,Gammaproteobacteria,Pseudomonadales,NA,NA,1,241
 Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Altericroceibacterium,1,240
 Verrucomicrobiota,Verrucomicrobiia,Opitutales,Opitutaceae,IMCC26134,1,238
+Pseudomonadota,NA,NA,NA,NA,1,237
 Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Acidicaldus,1,236
 Actinomycetota,Actinobacteria,Streptosporangiales,Thermomonosporaceae,Actinocorallia,2,233
+Chloroflexota,P2-11E,NA,NA,NA,2,233
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,Methylibium,2,233
 Spirochaetota,Spirochaetia,Spirochaetales,Spirochaetaceae,Salinispira,1,232
 Bacillota,Bacilli,Staphylococcales,Staphylococcaceae,Mammaliicoccus,1,228
@@ -514,12 +621,14 @@ Planctomycetota,Planctomycetes,Planctomycetales,Rubinisphaeraceae,Planctomicrobi
 Pseudomonadota,Alphaproteobacteria,Rhodobacterales,Paracoccaceae,Flavimaricola,1,217
 Pseudomonadota,Gammaproteobacteria,Lysobacterales,Lysobacteraceae,Pseudoxanthomonas,1,216
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Xanthobacter,1,215
+FCPU426,NA,NA,NA,NA,2,213
 Gemmatimonadota,Gemmatimonadia,Gemmatimonadales,Gemmatimonadaceae,Gemmatirosa,1,213
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Alcaligenaceae,Verticiella,1,212
 Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,Lihuaxuella,1,209
 Pseudomonadota,Alphaproteobacteria,Rhodospirillales,Magnetospiraceae,NA,1,209
 Pseudomonadota,Alphaproteobacteria,Rhodospirillales,Magnetospirillaceae,Telmatospirillum,1,208
 Pseudomonadota,Gammaproteobacteria,Enterobacterales,Erwiniaceae,Erwinia,1,208
+Myxococcota,Myxococcia,Myxococcales,NA,NA,1,204
 Bacillota,Bacilli,Bacillales,Planococcaceae,Lysinibacillus,1,202
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Beijerinckiaceae,Methylocystis,1,202
 Pseudomonadota,Alphaproteobacteria,Rickettsiales,SM2D12,NA,1,202
@@ -541,6 +650,7 @@ Pseudomonadota,Gammaproteobacteria,Pseudomonadales,Cellvibrionaceae,Cellvibrio,2
 Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae,Paenarthrobacter,4,169
 Acidobacteriota,Acidobacteriae,Bryobacterales,Bryobacteraceae,NA,1,168
 Bacillota,Bacilli,Bacillales,Bacillaceae,Heyndrickxia,1,168
+Thermoplasmatota,Thermoplasmata,Marine Group II,NA,NA,2,168
 Myxococcota,Polyangiia,Polyangiales,Polyangiaceae,Polyangium,1,163
 Bacillota,Clostridia,Peptococcales,Peptococcaceae,Peptococcus,1,161
 Verrucomicrobiota,Verrucomicrobiia,Verrucomicrobiales,Verrucomicrobiaceae,Brevifollis,1,161
@@ -559,19 +669,23 @@ Bacillota,Bacilli,Bacillales,Planococcaceae,Rummeliibacillus,1,141
 Bacteroidota,Bacteroidia,Sphingobacteriales,Sphingobacteriaceae,Arcticibacter,1,141
 Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Craurococcus,1,141
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Methylophilaceae,NA,1,138
+Actinomycetota,Acidimicrobiia,Actinomarinales,NA,NA,1,135
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,Xanthobacteraceae,Rhodopseudomonas,1,135
 Pseudomonadota,Gammaproteobacteria,Enterobacterales,Alteromonadaceae,Rheinheimera,1,134
 Actinomycetota,Actinobacteria,Micrococcales,Micrococcaceae,Pseudarthrobacter,1,131
+Actinomycetota,Actinobacteria,0319-7L14,NA,NA,1,130
 Pseudomonadota,Alphaproteobacteria,Sphingomonadales,Sphingomonadaceae,Polymorphobacter,1,130
 Actinomycetota,Actinobacteria,Micrococcales,Bogoriellaceae,Georgenia,1,129
 Pseudomonadota,Alphaproteobacteria,Rickettsiales,Rickettsiaceae,Candidatus Megaira,1,129
 Actinomycetota,Acidimicrobiia,Microtrichales,Ilumatobacteraceae,Desertimonas,1,128
 Bacillota,Clostridia,Peptostreptococcales-Tissierellales,Family XI,Peptoniphilus,1,127
 Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,1921-3,1,127
+Chloroflexota,Chloroflexia,Thermomicrobiales,NA,NA,1,126
 Chloroflexota,Ktedonobacteria,Ktedonobacterales,Ktedonobacteraceae,1959-1,1,126
 Pseudomonadota,Alphaproteobacteria,Hyphomicrobiales,A0839,NA,1,125
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Chromobacteriaceae,Chromobacterium,1,124
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Chitinimonadaceae,Chitinimonas,1,123
+Acidobacteriota,Acidobacteriae,Subgroup 12,NA,NA,1,122
 Actinomycetota,Coriobacteriia,Coriobacteriales,Eggerthellaceae,NA,1,121
 Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Roseicella,1,121
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Comamonadaceae,Caenimonas,1,121
@@ -582,13 +696,18 @@ Actinomycetota,Actinobacteria,Micrococcales,Microbacteriaceae,Frigoribacterium,1
 Pseudomonadota,Alphaproteobacteria,Acetobacterales,Acetobacteraceae,Rhodopila,1,118
 Rhodothermota,Rhodothermia,Rhodothermales,Rhodothermaceae,Rubrivirga,1,118
 Cyanobacteriota,Cyanobacteriia,Cyanobacteriales,Nostocaceae,Desmonostoc PCC-7422,1,117
+Bacteroidota,Bacteroidia,Sphingobacteriales,NA,NA,1,116
+Verrucomicrobiota,Verrucomicrobiia,Chthoniobacterales,NA,NA,1,115
 Pseudomonadota,Alphaproteobacteria,Paracaedibacterales,Paracaedibacteraceae,Candidatus Paracaedibacter,1,113
+Patescibacteria,ABY1,Candidatus Komeilibacteria,NA,NA,1,112
 Pseudomonadota,Gammaproteobacteria,Lysobacterales,Rhodanobacteraceae,Dokdonella,1,112
 Armatimonadota,Fimbriimonadia,Fimbriimonadales,Fimbriimonadaceae,Fimbriimonas,1,111
 Deinococcota,Deinococci,Deinococcales,Deinococcaceae,Deinococcus,1,111
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Oxalobacteraceae,Duganella,1,111
 Bacillota,Bacilli,Lactobacillales,Carnobacteriaceae,Granulicatella,1,110
 Actinomycetota,Actinobacteria,Mycobacteriales,Tsukamurellaceae,Tsukamurella,1,109
+Chloroflexota,Dehalococcoidia,SAR202 clade,NA,NA,1,109
+Nitrospirota,4-29-1,NA,NA,NA,1,109
 Verrucomicrobiota,Verrucomicrobiia,Pedosphaerales,Pedosphaeraceae,Pedosphaera,1,109
 Pseudomonadota,Gammaproteobacteria,Enterobacterales,Enterobacteriaceae,Kosakonia,1,108
 Pseudomonadota,Alphaproteobacteria,Rickettsiales,Midichloriaceae,Candidatus Jidaibacter,1,107
@@ -598,8 +717,11 @@ Bacillota,Bacilli,Thermoactinomycetales,Thermoactinomycetaceae,Marinithermofilum
 Bdellovibrionota,Bdellovibrionia,Bdellovibrionales,Pseudobdellovibrionaceae,Pseudobdellovibrio,1,105
 Chloroflexota,Chloroflexia,Thermomicrobiales,Thermomicrobiaceae,Nitrolancea,1,105
 Pseudomonadota,Alphaproteobacteria,Elsterales,Elsteraceae,Aliidongia,1,105
+Thermoproteota,Bathyarchaeia,NA,NA,NA,1,104
 Actinomycetota,Actinobacteria,Pseudonocardiales,Pseudonocardiaceae,Longimycelium,1,103
+TX1A-33,NA,NA,NA,NA,1,103
 Thermodesulfobacteriota,Desulfuromonadia,Geobacterales,Geobacteraceae,Pelotalea,1,103
+Elusimicrobiota,Elusimicrobia,FCPU453,NA,NA,1,102
 Methylomirabilota,Methylomirabilia,Rokubacteriales,WX65,NA,1,102
 Pseudomonadota,Gammaproteobacteria,Burkholderiales,Nitrosomonadaceae,Nitrosospira,1,102
 Pseudomonadota,Gammaproteobacteria,Pseudomonadales,KI89A clade,NA,1,102
@@ -613,3 +735,4 @@ Pseudomonadota,Alphaproteobacteria,Tistrellales,Geminicoccaceae,Candidatus Alysi
 Actinomycetota,Actinobacteria,Actinomycetales,Actinomycetaceae,Actinomyces,1,54
 Actinomycetota,Actinobacteria,Propionibacteriales,Propionibacteriaceae,Cutibacterium,1,45
 Bacillota,Clostridia,Oscillospirales,Ruminococcaceae,Ruminococcus,1,35
+Chloroflexota,Chloroflexia,NA,NA,NA,1,10

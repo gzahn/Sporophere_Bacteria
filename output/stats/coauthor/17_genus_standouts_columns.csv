@@ -1,0 +1,15 @@
+column,meaning
+genus_label,"Genus, or the best available name when SILVA assigns none (rank in brackets)"
+why_listed,"Stands out in at least one contrast, is in the top 50 genera by abundance, or both"
+n_contrasts_flagged,"Number of contrasts in which the genus is flagged: standout (FDR < 0.05, CI excluding 0), candidate (P < 0.01 uncorrected, CI excluding 0, at least two-fold), only in one level, or spore-enriched or spore-only vs substrate"
+flags,Plain-language list of those flags
+mean_ra_spore_pools,Mean relative abundance over isolates (average of unsterilized and sterilized pool means)
+isolates_detected_on_spores,Isolates (of 28) with the genus in any spore pool
+top50_rank,Rank among the 50 most abundant genera on spores (blank if not in the top 50)
+*_effect / *_ci_low / *_ci_high,"Effect and 95% CI. Paired contrasts (epi_vs_endo, unst_vs_ster) and spore_vs_substrate: Hodges-Lehmann log2 ratio (positive = higher in the first level). heavy_orn_*: HL shift in log2 relative abundance, heavy minus rest. wall_inv_*: Spearman rho with wall investment"
+*_FDR,Benjamini-Hochberg adjusted P within the contrast and set
+*_call,"standout: ... (FDR < 0.05) / candidate: ... (P < 0.01, uncorrected; screening only) / only in a level / not distinguishable / not tested (fewer than 3 isolates)"
+"heavy_orn_<set>, wall_inv_<set>","Set = unsterilized (whole spore), episporic or endosporic"
+spore_vs_substrate_*,"From R/15: spores vs the isolate's own bulk substrate, paired by isolate (24 isolates)"
+spore_only,On spores of 3 or more isolates and in no substrate
+"negative_controls_detected, share_of_control_reads",Detection in the 4 sequencing negative controls (contamination check)

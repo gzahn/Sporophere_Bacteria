@@ -10,12 +10,14 @@ library(Biostrings)
 source("./R/functions.R")
 
 # get taxonomy database files
-genus_db <- "./taxonomy/silva_nr99_v138.2_toGenus_trainset.fa.gz"
-species_db <- "./taxonomy/silva_nr99_v138.2_toSpecies_trainset.fa.gz"
-assign_species_db <- "./taxonomy/silva_v138.2_assignSpecies.fa.gz"
+genus_db <- "./data/taxonomy/silva_nr99_v138.2_toGenus_trainset.fa.gz"
+species_db <- "./data/taxonomy/silva_nr99_v138.2_toSpecies_trainset.fa.gz"
+assign_species_db <- "./data/taxonomy/silva_v138.2_assignSpecies.fa.gz"
 
 # get possible asv table files
 asv_tables <- list.files("./data/ASV_Tables",full.names = TRUE,pattern = "_ASV_Table.RDS")
+# hard stops (2026-11-11): one ASV table, and all three SILVA 138.2 files present (Zenodo 14169026)
+stopifnot(length(asv_tables) == 1, file.exists(genus_db), file.exists(species_db), file.exists(assign_species_db))
 asv <- readRDS(asv_tables)
 
 # remove ASVs that don't have at least 100 observations

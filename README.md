@@ -8,7 +8,7 @@ ___
 
 ## Study design
 
-We sequenced the bacterial 16S rRNA gene (V3–V4) from spores of 28 AMF isolates cultured at INVAM, covering 17 species, 10 genera and 5 families. For each isolate, spores were split into six pools under a dissecting scope. Three pools were surface-sterilized (10% bleach, then 70% ethanol) and three were left untreated. After quality control the data set holds 150 spore pools (75 sterilized, 75 unsterilized) and 9,741 ASVs.
+We sequenced the bacterial 16S rRNA gene (V3–V4) from spores of 28 AMF isolates cultured at INVAM, covering 17 species, 10 genera and 5 families. For each isolate, spores were split into six pools under a dissecting scope. Three pools were surface-sterilized (10% bleach, then 70% ethanol) and three were left untreated. After quality control the data set holds 151 spore pools (76 sterilized, 75 unsterilized) and 13,266 ASVs.
 
 Each isolate's bulk culture substrate was sequenced as well, giving the background community the spores grew in (26 usable libraries; the libraries for VA103A-24 and NC302C-12 failed). We also sequenced 44 NEON soils spanning a range of *Acaulospora* abundances. These are reserved for a follow-up comparison with particular spore isolates and play no part in the analyses here.
 
@@ -33,7 +33,7 @@ A supplementary analysis removes ASVs found in *any* of the 26 bulk soils instea
 
 ## Statistical framework
 
-Analyses run at the spore-pool level. Isolate-level predictors (traits, AMF phylogeny axes, host labels) are tested by permuting their values among isolates, so all pools of an isolate move together. Each trait is tested given the other traits and AMF phylogeny (PCoA axes 1–3 of the TraitAM tree pruned to the 17 species), both unrestricted and within AMF family. Normalized weighted UniFrac is the primary distance. Bray-Curtis, Jaccard and unweighted UniFrac are reported in the Supplement. Differences between compartments are tested against a label-swap null in which sterilized and unsterilized labels are shuffled within isolate and the compartments rebuilt. Primary tests use 9,999 permutations, and every script sets `set.seed(666)`. Every effect size (adjusted and partial R², paired differences, standardized coefficients) is reported with a 95% confidence interval from a leave-one-isolate-out jackknife. Matched-soil composition enters the variance partition as its own component, so the host signal is measured beyond the substrate rather than argued around it.
+Analyses run at the spore-pool level. Isolate-level predictors (traits, AMF phylogeny axes, host labels) are tested by permuting their values among isolates, so all pools of an isolate move together. Each trait is tested given the other traits and AMF phylogeny (PCoA axes 1–3 of the TraitAM tree pruned to the 17 species), both unrestricted and within AMF family. Normalized weighted UniFrac is the primary distance, on a minimum-evolution tree of all spore-pool ASVs built in `R/06` (DECIPHER structure-aware RNA alignment, Treeline balanced minimum evolution on TN93+F-corrected distances, 10 search rounds, midpoint root). Bray-Curtis, Jaccard and unweighted UniFrac are reported in the Supplement. Differences between compartments are tested against a label-swap null in which sterilized and unsterilized labels are shuffled within isolate and the compartments rebuilt. Primary tests use 9,999 permutations, and every script sets `set.seed(666)`. Every effect size (adjusted and partial R², paired differences, standardized coefficients) is reported with a 95% confidence interval from a leave-one-isolate-out jackknife. Matched-soil composition enters the variance partition as its own component, so the host signal is measured beyond the substrate rather than argued around it.
 
 ## Repository layout
 
@@ -61,10 +61,10 @@ bash run_pipeline.sh
 
 `run_pipeline.sh` lists every command in the order used for the paper, with its arguments. Nothing runs that is not written there. It has two parts.
 
-1. **Primary analysis** (`R/05` to `R/13`, including `08b`, `08c` and `10b`). Weighted UniFrac is the primary distance; Bray-Curtis, Jaccard and unweighted UniFrac are computed alongside it for the Supplement. Statistics go to `output/stats/` and figures to `output/figs/`.
+1. **Primary analysis** (`R/05` to `R/13`, including `06`, `08b`, `08c` and `10b`). `R/06` builds the bacterial tree only if `data/phylogeny/bacterial_ASV_tree_ME.rds` is missing; delete that file to rebuild it after a change to the ASV set (about three hours, mostly on one core). Weighted UniFrac is the primary distance; Bray-Curtis, Jaccard and unweighted UniFrac are computed alongside it for the Supplement. Statistics go to `output/stats/` and figures to `output/figs/`.
 2. **Supplementary soil-rule sensitivity.** `R/07`, `R/09` and `R/10` run a second time with `--soil_rule=any`. `R/14` then compares the two soil rules and collects the exploratory low-vs-smooth ornamentation results. Outputs go to `data/physeq/compartments/supplement/any_soil/` and `output/stats/supplement/`; nothing from part 1 is overwritten.
 
-A third part runs `R/15` and `R/16`, which build genus-level tables and Venn diagrams for co-authors exploring the taxa.
+A third part runs `R/15`, `R/16` and `R/17`, which build genus-level tables, Venn diagrams, genus contrasts between factor levels (compartment, treatment, ornamentation, wall investment) and top-50 stacked bar charts by isolate for co-authors exploring the taxa.
 
 `--soil_rule` is the only command-line argument in the pipeline:
 
@@ -74,23 +74,22 @@ A third part runs `R/15` and `R/16`, which build genus-level tables and Venn dia
 | `R/09_Assembly_Drivers.R` | `--soil_rule=paired\|any` | `paired` | reads the matching compartments; the label-swap null rebuilds compartments with the same rule |
 | `R/10_Trait_Tests.R` | `--soil_rule=paired\|any` | `paired` | reads the matching compartments |
 
-A full run takes about three hours on a 20-core workstation. `R/08` to `R/12` are independent of one another and can run in parallel once `R/07` has finished.
+Without the tree, a full run takes about two hours on 8 cores of a 20-core workstation. `R/08` to `R/12` are independent of one another and can run in parallel once `R/07` has finished.
 
-**Fixed inputs.** `R/00` to `R/04` (read download, primer trimming, DADA2, SILVA taxonomy) and `R/06` (bacterial ASV tree, built on the MAFFT web server) cannot be rerun from this repository, and their products are inputs:
+**Fixed inputs.** `R/00` to `R/04` (read download, primer trimming, DADA2, SILVA taxonomy) cannot be rerun from this repository, and their products are inputs:
 
 - `data/physeq_objects/16S_V3V4_physeq_object_species.RDS`
-- `data/phylogeny/bacterial_ASV_tree.nwk` (identical `.rds` copy alongside; to be deposited on Zenodo)
 - `data/metadata/sporosphere_metadata.csv`, `data/FinalTree_Oct2023.tre` (TraitAM AMF phylogeny), `output/QC_Stats.RDS`, `output/lost_samples_metadata.RDS`
 
 `R/11b` downloads 144 MB of reads from Lastovetsky et al. (2024) into `data/raw/` (gitignored). `run_pipeline.sh` calls it only when that folder is missing.
 
 **Known issue.** The `sra_run` column of `data/metadata/sporosphere_metadata.csv` does not yet match the SRA records, so `R/00_Setup.R` should not be used to re-download reads until it is corrected. Nothing downstream of the input phyloseq object is affected.
 
-**Software.** R with tidyverse, phyloseq, vegan, permute, ape, patchwork, withr, microbiome, Fidelity and rbiom (2.2.1; UniFrac). `R/11c` needs Python 3 (standard library only).
+**Software.** R with tidyverse, phyloseq, vegan, permute, ape, patchwork, withr, microbiome, Fidelity, rbiom (2.2.1; UniFrac) and DECIPHER (3.4.0; alignment and tree). `R/11c` needs Python 3 (standard library only).
 
 ## Project records
 
-`AGENTS.md` records the analysis decisions and the conventions followed by the AI coding assistant (Claude) used in this project. `PROMPT_ACTION_LOG.md` is a dated log of every assisted action. Pre-rebuild scripts, earlier exploratory sandboxes and archived outputs were removed from this branch on 2026-11-03 and are preserved at the git tag `pre-tidy-2026-11-03`.
+`AGENTS.md` records the analysis decisions and the conventions followed by the AI coding assistant (Claude) used in this project. `PROMPT_ACTION_LOG.md` is a dated log of every assisted action. Pre-rebuild scripts, earlier exploratory sandboxes and archived outputs were removed from this branch on 2026-11-03 and are preserved at the git tag `pre-tidy-2026-11-03`. Outputs from before the 2026-11-04 taxonomy-filter fix in `R/05` (9,741 ASVs, an earlier neighbour-joining tree) are at the tag `pre-r05-fix-2026-11-04`.
 
 ## Taxonomic database
 

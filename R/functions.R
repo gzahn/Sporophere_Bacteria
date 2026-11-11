@@ -125,10 +125,18 @@ remove_primers <- function(metadata, # metadata object for multi-seq-run samples
                   multithread = ifelse(multithread>1,TRUE,FALSE)) # on Windows, set multithread = FALSE
   }
   
-  # rebuild fnFs.filtN and fnRs.filtN
-  # make output file paths
-  fnFs.filtN <- list.files(unique(filtN_paths),pattern="_filtN_fwd.fastq.gz",full.names = TRUE)
-  fnRs.filtN <- list.files(unique(filtN_paths),pattern="_filtN_rev.fastq.gz",full.names = TRUE)
+  # rebuild fnFs.filtN and fnRs.filtN BY SAMPLE NAME (bug fixed 2026-11-11). These were previously
+  # re-listed with list.files(), which sorts alphabetically (SB1, SB10, SB100, ...), and then paired by
+  # position with cutadapt output names in metadata order (SB1, SB2, SB3, ...), so every cutadapt file
+  # except the first carried another sample's name. Samples whose filtN files are missing (no reads
+  # passed the N filter) are dropped here together with their names.
+  fnFs.filtN <- file.path(filtN_paths, paste0(sample_names,"_filtN_fwd.fastq.gz"))
+  fnRs.filtN <- file.path(filtN_paths, paste0(sample_names,"_filtN_rev.fastq.gz"))
+  has_filtN <- file.exists(fnFs.filtN) & file.exists(fnRs.filtN)
+  if(any(!has_filtN)){message("No N-filtered reads for: ", paste(sample_names[!has_filtN], collapse = ", "))}
+  sample_names <- sample_names[has_filtN]
+  fnFs.filtN <- fnFs.filtN[has_filtN]
+  fnRs.filtN <- fnRs.filtN[has_filtN]
   
   # build cutadapt file structure
   path.cut <- file.path(dir.name,"cutadapt")
@@ -142,6 +150,9 @@ remove_primers <- function(metadata, # metadata object for multi-seq-run samples
   fnRs.cut <- file.path(path.cut, paste0(sample_names,"_cutadapt_rev.fastq.gz"))
   file.exists(fnFs.cut)
   file.info(fnFs.cut)
+  # every cutadapt input must be the N-filtered file of the sample named in its output
+  stopifnot(identical(sub("_filtN_fwd.fastq.gz$", "", basename(fnFs.filtN)), sub("_cutadapt_fwd.fastq.gz$", "", basename(fnFs.cut))),
+            identical(sub("_filtN_rev.fastq.gz$", "", basename(fnRs.filtN)), sub("_cutadapt_rev.fastq.gz$", "", basename(fnRs.cut))))
   FWD.RC <- dada2:::rc(FWD)
   REV.RC <- dada2:::rc(REV)
   # Trim FWD and the reverse-complement of REV off of R1 (forward reads)
@@ -302,6 +313,10 @@ build_asv_table <- function(metadata, # metadata object for multi-seq-run sample
                             asv.table.dir = "./ASV_Tables", # path to directory where final ASV table will be saved
                             control.col = "treatment", # col containing negative control designation
                             control.indicator = "negative_ctl", # string indicating neg control
+                            decontam.controls = NULL, # sample IDs used as negatives by decontam (default: all rows matching control.indicator)
+                            decontam.exclude = NULL, # sample IDs left out of decontam scoring altogether (e.g., environmental swabs)
+                            decontam.threshold = 0.1, # decontam prevalence threshold
+                            qc.out = "./output/QC_Stats.RDS", # where filterAndTrim read counts are saved
                             random.seed = 666){
   
   # tests
@@ -352,60 +367,45 @@ build_asv_table <- function(metadata, # metadata object for multi-seq-run sample
   
   fns %>% length; filts_f %>% length;rns %>% length; filts_r %>% length
   
-  # # filter and trim
-  # if(paired){
-  #   out <- filterAndTrim(fns, filts_f, rns, filts_r, 
-  #                      maxN=0, 
-  #                      maxEE=maxEE, 
-  #                      truncQ=truncQ,
-  #                      trimRight = ifelse(any(is.na(trim.right)),0,trim.right),
-  #                      rm.phix=rm.phix, 
-  #                      compress=compress,
-  #                      multithread=multithread)
-  # } else {
-  #   out <- filterAndTrim(fns, filts_f,
-  #                        maxN=0,
-  #                        maxEE=maxEE[1],
-  #                        truncQ=truncQ,
-  #                        trimRight = ifelse(any(is.na(trim.right)),0,trim.right[1]),
-  #                        rm.phix=rm.phix,
-  #                        compress=compress,
-  #                        multithread=multithread)
-  #   }
-  #   saveRDS(out,"./output/QC_Stats.RDS")
-    out <- readRDS("./output/QC_Stats.RDS")
-  # In case some samples may have had zero reads pass QC, reassign filts
-  # for each unique filtered path, go in, find all files, stick them together in one big vector,
-  # then sort them to match the metadata sheet by finding any missing and removing those from the filts_f filts_r and samplenames
-
+  # FILTER AND TRIM ####
+  # (re-enabled 2026-11-11: this step had been commented out and stale counts were read back from
+  # ./output/QC_Stats.RDS)
   if(paired){
-    new_filts_f <- c()
-    new_filts_r <- c()
-    for(i in unique(filtered_paths)){
-      x <- list.files(i,full.names = TRUE,pattern = "_filtered_fwd.fastq.gz")  
-      y <- list.files(i,full.names = TRUE,pattern = "_filtered_rev.fastq.gz")  
-      new_filts_f <- c(new_filts_f,x)
-      new_filts_r <- c(new_filts_r,y)
-    }
+    out <- filterAndTrim(fns, filts_f, rns, filts_r,
+                         maxN=0,
+                         maxEE=maxEE,
+                         truncQ=truncQ,
+                         trimRight = ifelse(any(is.na(trim.right)),0,trim.right),
+                         rm.phix=rm.phix,
+                         compress=compress,
+                         multithread=multithread)
   } else {
-    new_filts_f <- c()
-    # new_filts_r <- c()
-    for(i in unique(filtered_paths)){
-      x <- list.files(i,full.names = TRUE,pattern = "_filtered_fwd.fastq.gz")  
-      # y <- list.files(i,full.names = TRUE,pattern = "_filtered_rev.fastq.gz")  
-      new_filts_f <- c(new_filts_f,x)
-      # new_filts_r <- c(new_filts_r,x)
-    }
+    out <- filterAndTrim(fns, filts_f,
+                         maxN=0,
+                         maxEE=maxEE[1],
+                         truncQ=truncQ,
+                         trimRight = ifelse(any(is.na(trim.right)),0,trim.right[1]),
+                         rm.phix=rm.phix,
+                         compress=compress,
+                         multithread=multithread)
   }
-  
-  
-  # find any missing and pull them out
-  filts_f <- filts_f[which((filts_f %in% new_filts_f))]
-  if(paired){filts_r <- filts_r[which((filts_r %in% new_filts_r))]}
-  
-  # make metadata match files that made it through all previous steps!
-  metadata <- meta[which((filts_f %in% new_filts_f)),]
-  
+  # rows of `out` follow the input files, which are named by sample
+  stopifnot(identical(sub("_cutadapt_fwd.fastq.gz$", "", rownames(out)), sample_names))
+  saveRDS(out, qc.out)
+
+  # Keep samples whose filtered files exist (samples with no reads passing the filter get none),
+  # BY NAME (bug fixed 2026-11-11). Metadata was previously reset to the first n rows of the global
+  # `meta`, which shifted every row after the first dropped sample, so decontam used the wrong
+  # samples as negative controls and the true controls were never removed.
+  keep <- file.exists(filts_f)
+  if(paired){keep <- keep & file.exists(filts_r)}
+  if(any(!keep)){message("No reads passed filtering for: ", paste(sample_names[!keep], collapse = ", "))}
+  filts_f <- filts_f[keep]
+  if(paired){filts_r <- filts_r[keep]}
+  sample_names <- sample_names[keep]
+  metadata <- metadata[keep, ]
+  stopifnot(identical(names(filts_f), sample_names), identical(as.character(metadata[[sampleid.colname]]), sample_names))
+
   
   # learn errors
   errF <- learnErrors(filts_f, multithread=ifelse(multithread>1,TRUE,FALSE),
@@ -414,8 +414,7 @@ build_asv_table <- function(metadata, # metadata object for multi-seq-run sample
   errF_out <- paste0(amplicon,"_err_Fwd.RDS")
   if(!dir.exists(asv.table.dir)){dir.create(asv.table.dir)}
   saveRDS(errF,file.path(asv.table.dir,errF_out))
-  errF <- readRDS("./data/ASV_Tables/16S_V3V4_err_Fwd.RDS")
-  
+
   if(paired){
   errR <- learnErrors(filts_r, multithread=ifelse(multithread>1,TRUE,FALSE),
                       MAX_CONSIST = 10,verbose = 1,
@@ -423,8 +422,7 @@ build_asv_table <- function(metadata, # metadata object for multi-seq-run sample
   errR_out <- paste0(amplicon,"_err_Rev.RDS")
   saveRDS(errR,file.path(asv.table.dir,errR_out))
   }
-  errR <- readRDS("./data/ASV_Tables/16S_V3V4_err_Rev.RDS")  
-  
+
   # dereplication
   
   derepF <- derepFastq(filts_f, verbose=TRUE)
@@ -461,16 +459,20 @@ build_asv_table <- function(metadata, # metadata object for multi-seq-run sample
   
   # REMOVE CHIMERAS ####
   seqtab.nochim <- removeBimeraDenovo(seqtab, method="consensus", multithread=ifelse(multithread>1,TRUE,FALSE), verbose=TRUE)
-  saveRDS(seqtab.nochim,"./data/ASV_Tables/16S_V3V4_seqtab_nochim.RDS")
+  stopifnot(identical(rownames(seqtab.nochim), sample_names))
+  saveRDS(seqtab.nochim, file.path(asv.table.dir, paste0(amplicon, "_seqtab_nochim.RDS")))
   # TRACK READS ####
+  # every column indexed by sample name (out still holds all input files, including dropped ones)
   getN <- function(x) sum(getUniques(x))
-  if(nrow(out) > 1){
+  out_kept <- out[keep, , drop = FALSE]
+  if(nrow(out_kept) > 1){
     if(paired){
-      track <- cbind(out, sapply(dadaFs, getN), sapply(dadaRs, getN), sapply(mergers, getN), rowSums(seqtab.nochim))
+      track <- cbind(out_kept, sapply(dadaFs, getN)[sample_names], sapply(dadaRs, getN)[sample_names],
+                     sapply(mergers, getN)[sample_names], rowSums(seqtab.nochim)[sample_names])
       colnames(track) <- c("input", "filtered", "denoisedF", "denoisedR", "merged", "nonchim")
       rownames(track) <- sample_names
     } else {
-      track <- cbind(out, sapply(dadaFs, getN), rowSums(seqtab.nochim))
+      track <- cbind(out_kept, sapply(dadaFs, getN)[sample_names], rowSums(seqtab.nochim)[sample_names])
       colnames(track) <- c("input", "filtered", "denoisedF", "nonchim")
       rownames(track) <- sample_names
     }
@@ -489,20 +491,29 @@ build_asv_table <- function(metadata, # metadata object for multi-seq-run sample
   
   # REMOVE CONTAMINANTS ####
   
-  # find negative control samples, if any
-  metadata[["control"]] <- metadata[[control.col]] == control.indicator
-  
-  
-  # only run if there are negative control(s) that have at least some reads
-  if(any(metadata[["control"]]) & sum(seqtab.nochim[metadata[["control"]],]) > 0){
-    # Find and remove contaminants
-    contams = decontam::isContaminant(seqtab.nochim, neg = metadata$control, normalize = TRUE)
-
-    # remove contaminant sequences and control samples from both tables, respectively ####
-    seqtab.nochim = seqtab.nochim[,(which(contams$contaminant != TRUE))]
-    seqtab.nochim = seqtab.nochim[!metadata$control,]
-    print(paste0(sum(contams$contaminant)," likely contaminants were removed from the ASV table of Run ",as.character(run.id),"."))
+  # Controls are matched to sequence-table rows BY NAME (bug fixed 2026-11-11; see above).
+  # decontam.controls: sample IDs used as negatives. decontam.exclude: samples left out of the scoring
+  # altogether (e.g., environmental swabs, which pick up sample material). All control samples stay in
+  # the saved table so they can be reported; downstream scripts drop them (R/05). Scores are saved.
+  stopifnot(identical(rownames(seqtab.nochim), sample_names))
+  if(is.null(decontam.controls)){
+    decontam.controls <- as.character(metadata[[sampleid.colname]][metadata[[control.col]] %in% control.indicator])
   }
+  no_reads <- setdiff(decontam.controls, rownames(seqtab.nochim))
+  if(length(no_reads)){message("Negative controls with no reads after filtering (not used): ", paste(no_reads, collapse = ", "))}
+  scored <- !(rownames(seqtab.nochim) %in% decontam.exclude)
+  st <- seqtab.nochim[scored, , drop = FALSE]
+  neg <- rownames(st) %in% decontam.controls
+  if(!any(neg) || sum(st[neg, ]) == 0){stop("No negative controls with reads; decontam not run.")}
+  contams <- decontam::isContaminant(st, neg = neg, method = "prevalence", threshold = decontam.threshold)
+  stopifnot(identical(rownames(contams), colnames(seqtab.nochim)))
+  saveRDS(list(scores = contams, negatives = rownames(st)[neg], excluded = intersect(decontam.exclude, rownames(seqtab.nochim)),
+               threshold = decontam.threshold),
+          file.path(asv.table.dir, paste0(amplicon, "_decontam.RDS")))
+  seqtab.nochim <- seqtab.nochim[, !(contams$contaminant %in% TRUE), drop = FALSE]
+  message(sum(contams$contaminant %in% TRUE), " contaminant ASVs removed (decontam prevalence, threshold ", decontam.threshold,
+          "; negatives: ", paste(rownames(st)[neg], collapse = ", "), "; excluded from scoring: ",
+          paste(intersect(decontam.exclude, sample_names), collapse = ", "), ")")
   
   # make output name for ASV table
   asv_out <- paste0(asv.table.dir,"/",amplicon,"_ASV_Table.RDS")
@@ -716,10 +727,15 @@ googlemap_json_to_string <-
   }
 
 # load_bacterial_tree() ####
-# Fixed input (decision 2026-11-02): NJ tree of all 9,741 spore-pool ASVs, built from the DECIPHER
-# alignment on the MAFFT web server (R/06, not re-runnable). Rooted, binary, no negative branches.
-# The .nwk copy is the deposited version; the .rds is identical (exact round-trip checked).
-load_bacterial_tree <- function(path = "./data/phylogeny/bacterial_ASV_tree.rds") readRDS(path)
+# Minimum-evolution tree (DECIPHER Treeline, TN93+F distances, midpoint-rooted) of every spore-pool ASV, built in R by R/06
+# (DECIPHER RNA alignment + Treeline, 10 search rounds; built 2026-11-09 after the R/05 filter fix). The .nwk copy is
+# the deposited version. The earlier NJ tree (9,741 ASVs, MAFFT web server) stays on disk as
+# data/phylogeny/bacterial_ASV_tree.{nwk,rds} but is no longer used.
+load_bacterial_tree <- function(path = "./data/phylogeny/bacterial_ASV_tree_ME.rds") {
+  tree <- readRDS(path)
+  stopifnot(ape::is.rooted(tree))
+  tree
+}
 
 # unifrac_dist() ####
 # UniFrac distances for a pools x ASVs count matrix via rbiom (taxa as rows internally).

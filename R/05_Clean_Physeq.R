@@ -36,10 +36,19 @@ summary(sample_sums(ps))
 ps <- 
   ps %>% 
   subset_taxa(!is.na(Phylum))
-# remove chloroplasts
-ps <- subset_taxa(ps,Class != "Chloroplast")
-# remove mitochondria
-ps <- subset_taxa(ps,Family != "Mitochondria")
+
+# remove chloroplasts (SILVA 138.2 puts "Chloroplast" at Order) and mitochondria (Family).
+# subset_taxa() drops rows where the test is NA, so `Order != "Chloroplast"` would also remove
+# every ASV unclassified at that rank (~4,100 ASVs before the 2026-11-04 fix). %in% never
+# returns NA, so unclassified ASVs are kept.
+n_before <- ntaxa(ps)
+n_chloro <- sum(tax_table(ps)[, "Order"] %in% "Chloroplast")
+n_mito <- sum(tax_table(ps)[, "Family"] %in% "Mitochondria")
+ps <- subset_taxa(ps, !(Order %in% "Chloroplast"))
+ps <- subset_taxa(ps, !(Family %in% "Mitochondria"))
+# fail loudly if anything other than chloroplasts and mitochondria was removed
+stopifnot(ntaxa(ps) == n_before - n_chloro - n_mito)
+message("Removed ", n_chloro, " chloroplast and ", n_mito, " mitochondrial ASVs; ", ntaxa(ps), " remain")
 
 
 ## remove bad samples ####
@@ -48,7 +57,8 @@ ps <-
   ps %>% 
   subset_samples(sample_sums(ps) > 100)
 
-# remove negative control samples still remaining (N=4)
+# remove negative control samples (all controls are kept in the ASV table by R/02 for reporting;
+# decontam used the extraction blanks and spore-extraction controls, 2026-11-11)
 ps <- 
   ps %>% 
   subset_samples(treatment != "negative_ctl")

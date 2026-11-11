@@ -23,6 +23,18 @@ meta$cutadapt_rev_paths <- paste0(cutadapt_dir,"/",meta$sample_id,"_cutadapt_rev
 meta <- meta[file.exists(meta$cutadapt_fwd_paths),]
 
 
+# negative controls for decontam (decision 2026-11-11, Geoff): spore-extraction controls and DNA-extraction
+# blanks are the negatives; counter swabs are left out of the scoring and reported separately, because
+# they sample the spore-processing bench and so pick up spore and soil material. SB177 and SB244 have
+# no control type in the metadata and are left out of the scoring until they are classified.
+decontam_negatives <- c("SB137", "SB223",   # spore-extraction controls (SpExNegCon1, spExNegCon2)
+                        "SB208", "SB251")   # DNA-extraction blanks (dnaExNegCon1, dnaExNegCon2)
+swab_controls <- c("SB199", "SB243")        # counter swabs (cntrSwbNegCon1, cntrSwbNegCon2)
+unclassified_controls <- c("SB177", "SB244")
+all_controls <- read_csv("./data/metadata/sporosphere_metadata.csv", show_col_types = FALSE) %>%
+  dplyr::filter(treatment == "negative_ctl") %>% dplyr::pull(sample_id)
+stopifnot(setequal(c(decontam_negatives, swab_controls, unclassified_controls), all_controls))  # every control classified once
+
 # list of sequencing runs
 # just one run for this project...
 meta$run_id <- "run1"
@@ -56,7 +68,11 @@ for(seqrun in all_runs){
                     asv.table.dir = "./data/ASV_Tables", # path to directory where final ASV table will be saved
                     random.seed = 666, # random seed
                     control.col = "treatment", # column name where negative controls are indicated
-                    control.indicator = "negative_ctl" # rows matching this in control.col will be considered negative controls
+                    control.indicator = "negative_ctl", # rows matching this in control.col will be considered negative controls
+                    decontam.controls = decontam_negatives, # negatives used by decontam (matched to table rows by name)
+                    decontam.exclude = c(swab_controls, unclassified_controls), # left out of decontam scoring
+                    decontam.threshold = 0.1, # decontam default (decision 2026-11-11)
+                    qc.out = "./output/QC_Stats.RDS" # filterAndTrim read counts (R/08 descriptives)
     )
   } else {break}
 }

@@ -5,8 +5,9 @@ data/clean
 # big ASV table stuff
 data/ASV_Tables
 
-# taxonomy database
+# taxonomy database (SILVA 138.2 DADA2 files, Zenodo 14169026)
 taxonomy/
+data/taxonomy/
 
 # History files
 .Rhistory
@@ -62,3 +63,4 @@ rsconnect/
 output/sandbox_*/**/*.RDS
 output/sandbox_*/**/07_compartment_ASV_classification.csv
 output/sandbox_*/logs/
+logs/

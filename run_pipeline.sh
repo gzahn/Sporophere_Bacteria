@@ -4,12 +4,10 @@
 # Every command is listed explicitly, in order; nothing is run that is not written here.
 #
 # Fixed inputs (not regenerated here; see README):
-#   data/physeq_objects/16S_V3V4_physeq_object_species.RDS   product of R/00-04 (raw reads, cutadapt,
-#                                                           DADA2, SILVA taxonomy; not re-runnable)
+#   data/physeq_objects/16S_V3V4_physeq_object_species.RDS   product of R/01-04 (raw reads, cutadapt,
+#                                                           DADA2, SILVA taxonomy); rebuilt by FROM_RAW=1
 #   data/metadata/sporosphere_metadata.csv
-#   data/phylogeny/bacterial_ASV_tree.{nwk,rds}              NJ tree of all ASVs (R/06, MAFFT web
-#                                                           server; not re-runnable)
-#   data/FinalTree_Oct2023.tre                               TraitAM AMF phylogeny
+#   data/FinalTree_Oct2023.tre                              TraitAM AMF phylogeny
 #   output/QC_Stats.RDS, output/lost_samples_metadata.RDS
 #
 # Seeds are fixed (set.seed(666)) in every script. Approximate run times on a 20-core workstation
@@ -17,8 +15,33 @@
 # 10b needs 09 and 10, and 13 needs everything before it.
 set -euo pipefail
 
+# 0. FROM RAW READS (optional; run with FROM_RAW=1 bash run_pipeline.sh) --------------------------
+# Rebuilds the ASV table and phyloseq objects from the raw reads (SRA PRJNA1276452, linked into
+# data/raw/ at the metadata fwd_fp_raw / rev_fp_raw paths). Added 2026-11-11 after three positional
+# pairing bugs were fixed in R/01, R/02 and R/04 (sample labels had been scrambled at primer trimming).
+# Starts clean: stale intermediate folders would be reused by the scripts, so they must not exist.
+if [ "${FROM_RAW:-0}" = "1" ]; then
+  for d in data/raw/filtN data/raw/cutadapt data/ASV_Tables data/clean; do
+    [ ! -e "$d" ] || { echo "$d exists; move it aside before FROM_RAW=1"; exit 1; }
+  done
+  Rscript R/01_Trim_Adaptors.R                 # N filter, cutadapt primer removal (341F / 806R)
+  Rscript R/02_Build_ASV_Table.R               # DADA2 (filter, errors, pseudo-pooled inference, merge, chimeras); decontam
+  Rscript R/03_Assign_Taxonomy.R               # SILVA 138.2 (data/taxonomy/), ASVs with >= 100 reads
+  Rscript R/04_Build_Physeq.R                  # phyloseq objects -> data/physeq_objects/
+  # the ASV set changes, so the bacterial tree must be rebuilt: move the old one aside
+  if [ -f data/phylogeny/bacterial_ASV_tree_ME.rds ]; then
+    old=data/phylogeny/superseded_$(date +%Y%m%d_%H%M%S); mkdir -p "$old"
+    mv data/phylogeny/bacterial_ASV_tree_ME* data/phylogeny/bacterial_ASV_alignment_RNA.rds "$old"/ 2>/dev/null || true
+  fi
+fi
+
 # 1. PRIMARY ANALYSIS (paired soil rule; weighted UniFrac primary distance) ----------------------
 Rscript R/05_Clean_Physeq.R                    # spore, bulk-soil and NEON objects -> data/physeq/
+# ME tree of all spore-pool ASVs. Built only if missing; delete
+# data/phylogeny/bacterial_ASV_tree_ME.rds to force a rebuild after R/05 changes the ASV set.
+if [ ! -f data/phylogeny/bacterial_ASV_tree_ME.rds ]; then
+  Rscript R/06_Add_Phylogeny.R                 # DECIPHER RNA alignment + Treeline ME (TN93+F, 10 rounds), midpoint root (~3 h)
+fi
 Rscript R/06b_AMF_Phylogeny.R                  # AMF tree pruned to the 17 study species
 Rscript R/07_Define_Compartments.R             # endemic endosporic / episporic compartments
 Rscript R/08_Host_and_Compartment_Structure.R  # descriptives, sterilized vs unsterilized, substrate
@@ -49,3 +72,4 @@ Rscript R/14_Supplement_Soil_Rule.R            # paired vs any comparison; explo
 # Tables and plots for exploring taxa; outputs under output/stats/coauthor/ and output/figs/coauthor/.
 Rscript R/15_Genus_Tables.R                    # genus-level tables; top-50 genus heatmap and dot plot
 Rscript R/16_Venn_Overlaps.R                   # sterilized / unsterilized / soil ASV overlaps, overall and by isolate
+Rscript R/17_Genus_Contrasts.R                 # genus contrasts between factor levels (needs R/15); top-50 stacked bars by isolate

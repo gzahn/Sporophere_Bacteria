@@ -1,7 +1,7 @@
 # ALPHA DIVERSITY ####
 # Decision 2026-11-03. Richness (observed ASVs), Shannon H and its effective number exp(H), per sample,
-# from 100 repeated rarefactions (without replacement) at 1,000 reads (primary; keeps 132 of 150 spore
-# pools, 25 of 26 soils) and 5,000 reads (sensitivity). Samples below a depth are excluded at it.
+# from 100 repeated rarefactions (without replacement) at 1,000 reads (primary; keeps 136 of 151 spore
+# pools, 24 of 26 soils) and 5,000 reads (sensitivity). Samples below a depth are excluded at it.
 # Sets: bulk soil, unsterilized pools (whole spore), sterilized pools, endemic episporic and endemic
 # endosporic compartment pools (R/07).
 # Tests (primary depth unless noted), every one with an effect size and 95% CI:
