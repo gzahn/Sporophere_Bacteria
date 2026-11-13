@@ -1,6 +1,6 @@
 # SUPPLEMENT: SOIL-RULE SENSITIVITY AND EXPLORATORY RESULTS ####
 # Compares the primary compartments (paired soil rule: ASVs with > 1 read in the isolate's matched
-# bulk soil removed) with the supplementary any-soil rule (ASVs with > 1 read in ANY of the 26 INVAM
+# bulk soil removed) with the supplementary any-soil rule (ASVs with > 1 read in ANY of the INVAM
 # bulk soils removed) across all four distances. Decision 2026-11-03: paired rule for all main
 # reporting; any-soil results kept for the Supplement and Discussion only.
 # Also collects every "three-class: low (<= 1 um) vs smooth" result (exploratory; decision 2026-11-03).
@@ -117,7 +117,7 @@ ord <- function(df) df %>% mutate(o1 = match(set, set_levels), o2 = match(distan
 
 md <- c("# Soil-rule comparison (supplementary; R/14)", "",
         "Paired = ASVs with > 1 read in the isolate's matched bulk soil removed (locked rule, R/07).",
-        "Any = ASVs with > 1 read in any of the 26 INVAM bulk soils removed, for every isolate.",
+        "Any = ASVs with > 1 read in any of the 28 INVAM bulk soils removed, for every isolate.",
         "Raw sterilized and unsterilized pools do not depend on the soil rule (validated identical) and are not repeated here.",
         "Full results in 14_soil_rule_comparison.csv.", "")
 

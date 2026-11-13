@@ -49,12 +49,14 @@ iso <- pool_metadata(ps, amf_tree) %>%
   distinct(isolate, g_spp, family, orn_high, trait_orn_height_mean, trait_investment_mean)
 stopifnot(nrow(iso) == 28, !anyDuplicated(iso$isolate))
 
-# isolate x genus matrix of mean relative abundance for one set (zeros filled)
+# isolate x genus matrix of mean relative abundance for one set (zeros filled). Only isolates that HAVE the
+# set get a row (2026-11-12: under the corrected labels SC707-24 has an empty endosporic community; an
+# empty community has no relative abundances, so it is left out of that set's tests rather than set to 0)
 ra_matrix <- function(s) {
   x <- by_iso %>% filter(set == s) %>% select(isolate, genus_label, mean_rel_abund) %>%
     pivot_wider(names_from = genus_label, values_from = mean_rel_abund, values_fill = 0)
   M <- as.matrix(x[, -1]); rownames(M) <- x$isolate
-  M[iso$isolate, , drop = FALSE]
+  M[intersect(iso$isolate, rownames(M)), , drop = FALSE]
 }
 sets <- c("unsterilized", "sterilized", "episporic", "endosporic")
 mats <- setNames(lapply(sets, ra_matrix), sets)
@@ -65,7 +67,8 @@ mats <- lapply(mats, function(M) { out <- matrix(0, nrow(M), length(all_genera),
 # CONTRASTS ####
 ## paired: level a vs level b within isolate ####
 paired_contrast <- function(a, b, name) {
-  A <- mats[[a]]; B <- mats[[b]]
+  k <- intersect(rownames(mats[[a]]), rownames(mats[[b]]))  # isolates with both sets
+  A <- mats[[a]][k, , drop = FALSE]; B <- mats[[b]][k, , drop = FALSE]
   map_dfr(all_genera, function(g) {
     x <- A[, g]; y <- B[, g]
     n_a <- sum(x > 0); n_b <- sum(y > 0)
@@ -84,9 +87,10 @@ paired_contrast <- function(a, b, name) {
 ## isolate-level trait: heavy ornamentation (rank-sum) and wall investment (Spearman) ####
 trait_contrast <- function(s) {
   M <- mats[[s]]
+  im <- iso[match(rownames(M), iso$isolate), ]  # trait values matched to the isolates present in this set
   map_dfr(all_genera, function(g) {
     v <- M[, g]; l <- log2(v + eps); n_det <- sum(v > 0)
-    heavy <- iso$orn_high == 1
+    heavy <- im$orn_high == 1
     b1 <- tibble(contrast = "heavy ornamentation vs rest", set = s, genus_label = g,
                  level_1 = "heavy (>= 2 um)", level_2 = "rest", isolates_level_1 = sum(v[heavy] > 0),
                  isolates_level_2 = sum(v[!heavy] > 0), mean_ra_level_1 = mean(v[heavy]), mean_ra_level_2 = mean(v[!heavy]))
@@ -94,7 +98,7 @@ trait_contrast <- function(s) {
                  isolates_level_1 = n_det, isolates_level_2 = NA_integer_, mean_ra_level_1 = mean(v), mean_ra_level_2 = NA_real_)
     if (n_det < min_isolates) return(bind_rows(b1, b2) %>% mutate(tested = FALSE))
     w <- suppressWarnings(wilcox.test(l[heavy], l[!heavy], conf.int = TRUE, exact = FALSE))
-    ct <- suppressWarnings(cor.test(l, iso$trait_investment_mean, method = "spearman", exact = FALSE))
+    ct <- suppressWarnings(cor.test(l, im$trait_investment_mean, method = "spearman", exact = FALSE))
     r <- unname(ct$estimate); z <- atanh(r); se <- 1 / sqrt(length(v) - 3)
     bind_rows(
       b1 %>% mutate(tested = TRUE, effect = unname(w$estimate), ci_low = w$conf.int[1], ci_high = w$conf.int[2],

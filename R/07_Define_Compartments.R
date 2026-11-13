@@ -35,8 +35,9 @@ meta$isolate <- as.character(meta$isolate)
 
 ## soil taxa per isolate ####
 # Implementation decisions (Geoff, 2026-10-16): soil taxon = > 1 read in the matched bulk soil;
-# detected in a pool = >= 1 read; < 100-read ASV filter applied after assignment; the two isolates
-# whose soil libraries failed (NC302C-12, VA103A-24: 7 and 23 reads) are kept with no soil exclusion.
+# detected in a pool = >= 1 read; < 100-read ASV filter applied after assignment; isolates whose soil
+# library failed are kept with no soil exclusion (since the 2026-11-12 rebuild, in effect WV222-21 only:
+# 629 reads; NC302C-12 and VA103A-24 were exceptions only under the scrambled labels).
 soil_taxa <- soil_taxa_for_rule(invam, meta$isolate, rule$rule)
 
 ## derive compartments (shared function in functions.R; also used by the label-swap null) ####

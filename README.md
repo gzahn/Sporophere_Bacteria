@@ -8,9 +8,9 @@ ___
 
 ## Study design
 
-We sequenced the bacterial 16S rRNA gene (V3–V4) from spores of 28 AMF isolates cultured at INVAM, covering 17 species, 10 genera and 5 families. For each isolate, spores were split into six pools under a dissecting scope. Three pools were surface-sterilized (10% bleach, then 70% ethanol) and three were left untreated. After quality control the data set holds 151 spore pools (76 sterilized, 75 unsterilized) and 13,266 ASVs.
+We sequenced the bacterial 16S rRNA gene (V3–V4) from spores of 28 AMF isolates cultured at INVAM, covering 17 species, 10 genera and 5 families. For each isolate, spores were split into six pools under a dissecting scope. Three pools were surface-sterilized (10% bleach, then 70% ethanol) and three were left untreated. After quality control the data set holds 149 spore pools (74 sterilized, 75 unsterilized) and 3,261 ASVs.
 
-Each isolate's bulk culture substrate was sequenced as well, giving the background community the spores grew in (26 usable libraries; the libraries for VA103A-24 and NC302C-12 failed). We also sequenced 44 NEON soils spanning a range of *Acaulospora* abundances. These are reserved for a follow-up comparison with particular spore isolates and play no part in the analyses here.
+Each isolate's bulk culture substrate was sequenced as well, giving the background community the spores grew in (28 libraries; the WV222-21 library is shallow, 629 reads with one taxon above one read, so that isolate in effect has no soil exclusion). We also sequenced 44 NEON soils spanning a range of *Acaulospora* abundances. These are reserved for a follow-up comparison with particular spore isolates and play no part in the analyses here.
 
 Spore traits (ornamentation height, volume, shape, wall investment) are species-level TraitAM values applied to each isolate.
 
@@ -27,9 +27,9 @@ episporic  <- (unsterile_taxa minus matched_soil_taxa) minus endosporic
 - **Endemic episporic community.** ASVs detected in unsterilized pools, excluding matched-soil ASVs and everything in the endosporic community. This is the conservative "only on the spore surface" fraction.
 - **Whole-spore community.** The unsterilized pools as sequenced, with nothing removed (`raw_unsterilized` in the statistics tables). The sterilized pools without subtraction appear as `raw_sterilized`.
 
-"Endemic" means not detected in the matched bulk soil. These are operational sequencing categories, and an ASV's compartment is not proof of where it lives. ASVs with fewer than 100 reads are dropped within each compartment after assignment. No soil exclusion was possible for VA103A-24 and NC302C-12.
+"Endemic" means not detected in the matched bulk soil. These are operational sequencing categories, and an ASV's compartment is not proof of where it lives. ASVs with fewer than 100 reads are dropped within each compartment after assignment. Matched-soil removal takes out about two-thirds of spore-pool reads, so the endemic compartments are the part of the spore community the substrate does not account for.
 
-A supplementary analysis removes ASVs found in *any* of the 26 bulk soils instead of the matched one. That rule strips more than half of all spore-pool reads, so it serves as a sensitivity check and the matched-soil rule is used everywhere else.
+A supplementary analysis removes ASVs found in *any* of the 28 bulk soils instead of the matched one. That rule strips about four-fifths of all spore-pool reads, so it serves as a sensitivity check and the matched-soil rule is used everywhere else.
 
 ## Statistical framework
 
@@ -41,7 +41,7 @@ Analyses run at the spore-pool level. Isolate-level predictors (traits, AMF phyl
 R/                      pipeline scripts, numbered in run order; shared code in R/functions.R
 run_pipeline.sh         every command used for the paper, in order
 data/
-  physeq_objects/       input phyloseq objects (products of R/00-04)
+  physeq_objects/       phyloseq objects built from the raw reads by R/01-04
   physeq/               cleaned spore, bulk-soil and NEON objects; compartments/ (and supplement/any_soil/)
   phylogeny/            AMF study-species tree; bacterial ASV tree
   metadata/             sample metadata, TraitAM trait records, sequencing manifest
@@ -53,15 +53,18 @@ output/
 
 ## Reproducing the analysis
 
-Everything in the paper, from the cleaned phyloseq object to the last supplementary table, comes from one script run at the repository root:
+Everything in the paper, from the raw reads to the last supplementary table, comes from one script run at the repository root:
 
 ```bash
-bash run_pipeline.sh
+FROM_RAW=1 bash run_pipeline.sh   # from raw reads
+bash run_pipeline.sh              # from the phyloseq objects in data/physeq_objects/
 ```
 
-`run_pipeline.sh` lists every command in the order used for the paper, with its arguments. Nothing runs that is not written there. It has two parts.
+`run_pipeline.sh` lists every command in the order used for the paper, with its arguments. Nothing runs that is not written there.
 
-1. **Primary analysis** (`R/05` to `R/13`, including `06`, `08b`, `08c` and `10b`). `R/06` builds the bacterial tree only if `data/phylogeny/bacterial_ASV_tree_ME.rds` is missing; delete that file to rebuild it after a change to the ASV set (about three hours, mostly on one core). Weighted UniFrac is the primary distance; Bray-Curtis, Jaccard and unweighted UniFrac are computed alongside it for the Supplement. Statistics go to `output/stats/` and figures to `output/figs/`.
+0. **From raw reads** (optional, `FROM_RAW=1`). `R/01` to `R/04`: N filtering and cutadapt primer removal, DADA2 (pseudo-pooled inference, merging, chimera removal), decontam (prevalence method, threshold 0.1, against two spore-extraction controls and two DNA-extraction blanks), SILVA 138.2 taxonomy to genus for ASVs with at least 100 reads, and phyloseq objects. The raw reads (SRA PRJNA1276452) must be linked into `data/raw/` at the metadata `fwd_fp_raw` / `rev_fp_raw` paths and the SILVA 138.2 DADA2 files (Zenodo 14169026) placed in `data/taxonomy/`. The step refuses to start if intermediate folders from an earlier run exist, and it moves the old bacterial tree aside so `R/06` rebuilds it. It takes about seven hours with 8 worker threads (`SPORO_THREADS`, default 8).
+
+1. **Primary analysis** (`R/05` to `R/13`, including `06`, `08b`, `08c` and `10b`). `R/06` builds the bacterial tree only if `data/phylogeny/bacterial_ASV_tree_ME.rds` is missing; delete that file to rebuild it after a change to the ASV set (minutes for the current 3,261 ASVs; hours for larger sets, mostly on one core). Weighted UniFrac is the primary distance; Bray-Curtis, Jaccard and unweighted UniFrac are computed alongside it for the Supplement. Statistics go to `output/stats/` and figures to `output/figs/`.
 2. **Supplementary soil-rule sensitivity.** `R/07`, `R/09` and `R/10` run a second time with `--soil_rule=any`. `R/14` then compares the two soil rules and collects the exploratory low-vs-smooth ornamentation results. Outputs go to `data/physeq/compartments/supplement/any_soil/` and `output/stats/supplement/`; nothing from part 1 is overwritten.
 
 A third part runs `R/15`, `R/16` and `R/17`, which build genus-level tables, Venn diagrams, genus contrasts between factor levels (compartment, treatment, ornamentation, wall investment) and top-50 stacked bar charts by isolate for co-authors exploring the taxa.
@@ -74,18 +77,15 @@ A third part runs `R/15`, `R/16` and `R/17`, which build genus-level tables, Ven
 | `R/09_Assembly_Drivers.R` | `--soil_rule=paired\|any` | `paired` | reads the matching compartments; the label-swap null rebuilds compartments with the same rule |
 | `R/10_Trait_Tests.R` | `--soil_rule=paired\|any` | `paired` | reads the matching compartments |
 
-Without the tree, a full run takes about two hours on 8 cores of a 20-core workstation. `R/08` to `R/12` are independent of one another and can run in parallel once `R/07` has finished.
+From the phyloseq objects, a full run takes about an hour and a half on 16 cores of a 20-core workstation, tree included. `R/08` to `R/12` are independent of one another and can run in parallel once `R/07` has finished.
 
-**Fixed inputs.** `R/00` to `R/04` (read download, primer trimming, DADA2, SILVA taxonomy) cannot be rerun from this repository, and their products are inputs:
-
-- `data/physeq_objects/16S_V3V4_physeq_object_species.RDS`
-- `data/metadata/sporosphere_metadata.csv`, `data/FinalTree_Oct2023.tre` (TraitAM AMF phylogeny), `output/QC_Stats.RDS`, `output/lost_samples_metadata.RDS`
+**Fixed inputs.** `data/metadata/sporosphere_metadata.csv` and `data/FinalTree_Oct2023.tre` (TraitAM AMF phylogeny). Without `FROM_RAW=1`, `data/physeq_objects/16S_V3V4_physeq_object_species.RDS` is the input.
 
 `R/11b` downloads 144 MB of reads from Lastovetsky et al. (2024) into `data/raw/` (gitignored). `run_pipeline.sh` calls it only when that folder is missing.
 
-**Known issue.** The `sra_run` column of `data/metadata/sporosphere_metadata.csv` does not yet match the SRA records, so `R/00_Setup.R` should not be used to re-download reads until it is corrected. Nothing downstream of the input phyloseq object is affected.
+**Sample-label fix (2026-11-11).** Until 2026-11-11, `R/01` paired primer-trimmed files with sample names by position after an alphabetical file listing, so nearly every library carried another sample's name; `R/02` and `R/04` had similar positional pairings. All three now pair by sample name and stop on any mismatch. The metadata and the SRA submission were correct throughout. Results computed before the fix are preserved at the git tag `pre-rebuild-2026-11-11` and must not be used.
 
-**Software.** R with tidyverse, phyloseq, vegan, permute, ape, patchwork, withr, microbiome, Fidelity, rbiom (2.2.1; UniFrac) and DECIPHER (3.4.0; alignment and tree). `R/11c` needs Python 3 (standard library only).
+**Software.** cutadapt 4.4; R with dada2, ShortRead, decontam, tidyverse, phyloseq, vegan, permute, ape, patchwork, withr, microbiome, Fidelity, rbiom (2.2.1; UniFrac) and DECIPHER (3.4.0; alignment and tree). `R/11c` needs Python 3 (standard library only).
 
 ## Project records
 

@@ -1,16 +1,16 @@
 # SUBSTRATE CONTROL: IS THE HOST SIGNAL A BACKGROUND-SOIL ARTIFACT? ####
-# Decisions 2026-11-03. Two analyses, both restricted to the 26 isolates with a bulk-substrate
-# library (VA103A-24 and NC302C-12 failed).
+# Decisions 2026-11-03. Two analyses, over the isolates with a bulk-substrate library (all 28 since the
+# 2026-11-12 rebuild on corrected labels; WV222-21's library is shallow, 629 reads).
 #
 # 1. Spore-vs-soil scale bar. How different are spores from the substrate they grew in, compared with
-#    how different sterilized and unsterilized pools are from each other? PERMANOVA on the 140 pools
-#    + 26 soils with sample type tested given isolate (permutations within isolate). Comparisons:
+#    how different sterilized and unsterilized pools are from each other? PERMANOVA on the spore pools
+#    + matched soils with sample type tested given isolate (permutations within isolate). Comparisons:
 #    spores vs soil, soil vs unsterilized, soil vs sterilized, unsterilized vs sterilized.
 #    Distances: Bray-Curtis and Jaccard are primary HERE because the bacterial tree covers only the
-#    spore-pool ASVs (79% of soil reads); UniFrac versions use tree-covered ASVs only and are labelled.
+#    spore-pool ASVs (88% of soil reads since the 2026-11-12 rebuild); UniFrac versions use tree-covered ASVs only and are labelled.
 #
 # 2. Substrate as a component of the variance partition. Each isolate's soil community is summarized
-#    as PCoA axes 1-3 of Bray-Curtis among the 26 soils and entered as an isolate-level predictor,
+#    as PCoA axes 1-3 of Bray-Curtis among the soils and entered as an isolate-level predictor,
 #    alongside AMF phylogeny, traits, species and isolate (partition_fractions()):
 #      soil_total                      = adj(Soil)
 #      soil_unique                     = adj(Soil + P + T) - adj(P + T)

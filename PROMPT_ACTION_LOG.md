@@ -677,3 +677,85 @@
 - Dry run `R/sandbox_2026-11-11/rebuild/dry_run.sh` + `check_mini.R`: static checks all OK (255 raw links follow SRA sample names; SILVA md5; cutadapt 4.4; packages; all scripts parse; bug patterns absent). Mini-run of R/01-R/04 on 15 libraries (SB1, SB2, SB10, SB100, spore pools, 2 bulk soils, 2 NEON soils, 5 controls) in a scratch copy: PASSED (38 min). Every cutadapt file holds its own sample's reads (kept/SRA 0.874-0.939); QC rows named by sample; decontam negatives exactly SB137, SB208, SB223, SB251, swab SB199 excluded, controls kept; genus/species/assigned_species objects have 6/7/8 ranks; each sample's final ASV profile matches its own SRA run best (cosine 0.986-1.000); soils far more diverse than spores (median exp(H) 188 vs 6), controls 169-4,995 reads. SB223, previously "zero reads", has 5,842 reads under correct labels. Timings: R/01 1 min, R/02 28 min (error learning 14), R/03 8 min for 6,001 ASVs.
 
 **Files modified:** `R/functions.R`, `R/02_Build_ASV_Table.R`, `R/03_Assign_Taxonomy.R`, `R/04_Build_Physeq.R`, `R/05_Clean_Physeq.R`, `run_pipeline.sh`, new `R/sandbox_2026-11-11/rebuild/{dry_run.sh,check_mini.R}`, `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (p)
+
+**Prompt summary:** Geoff: leave the unlabelled controls (SB177, SB244) out of decontam; keep old results recoverable with a tag; use 16 cores; start the full run now; afterwards rebuild report.md / report.pdf and Lily's zip for collaborators tomorrow.
+
+**Actions taken:** Committed the full pre-rebuild state (541464e; message records that its results used scrambled labels) and tagged it `pre-rebuild-2026-11-11`. Wrote `logs/run_2026-11-11.sh` (status markers in `logs/status_2026-11-11.txt`; runs `FROM_RAW=1 bash run_pipeline.sh` to `logs/pipeline_2026-11-11.log`, then the report sandbox stats). Launched 14:26 as systemd user unit `sporo-rebuild-2026-11-11` under `systemd-inhibit --what=sleep:idle` and `taskset -c 0-15`. Unlabelled controls stay excluded from decontam scoring (already in R/02).
+
+**Pending after the run:** rebuild report.md/pdf from the new tables, regenerate Lily's zip (R/17 outputs), update AGENTS.md (pipeline from raw, bugs fixed, controls, known issue resolved), README and the results list.
+
+**Files modified:** commit 541464e (all prior uncommitted work), tag, `logs/run_2026-11-11.sh` (gitignored), `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (q)
+
+**Prompt summary:** Continue after the session restarted.
+
+**Actions taken:** The first launch (unit `sporo-rebuild-2026-11-11`, started 14:26) was stopped by systemd at 14:28:01: it had been started with `systemd-run --wait` from a background shell, and the session restart ended that client, which stops the unit. Only a partial `data/raw/filtN/` (250 files, all written after 14:26) existed; removed it, kept the attempt's logs as `logs/*_attempt1_stopped.*`, and relaunched fully detached (no `--wait`) as unit `sporo-rebuild-2026-11-11b`, same wrapper, `systemd-inhibit` and `taskset -c 0-15`.
+
+**Files modified:** `data/raw/filtN/` (partial, removed; gitignored), `logs/` (gitignored), `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (r)
+
+**Prompt summary:** Geoff's desktop froze and logged him out; is memory OK, what happened?
+
+**Findings:** Global OOM at 14:27:32 (kernel log) killed GNOME Shell; the logout then stopped the first run (user units stop on logout; Linger=no), and the second run (14:30) had available memory down to ~1 GB of 30 within seconds. Cause: `remove_primers()` called `filterAndTrim(multithread = TRUE)`, which forks one R worker per core (21 R processes; `detectCores()` ignores `taskset`), each holding reads in memory. A further risk for R/02: `derepFastq()` on all 255 libraries at once (6.3 GB peak in the 15-sample dry run).
+
+**Actions taken:** Stopped run 2 (memory back to 26 GB available). Worker cap `sporo_threads <- as.integer(Sys.getenv("SPORO_THREADS", "8"))` in R/01, R/02, R/03; functions now pass integer thread counts (filterAndTrim in `remove_primers()`, learnErrors, dada, removeBimeraDenovo) instead of TRUE. `build_asv_table()` no longer dereplicates all samples up front: `dada()` gets the filtered file paths (same pseudo-pooled algorithm, one sample in memory at a time; derep RDS files no longer written). Tested on three dry-run libraries: file-based learnErrors/dada(pool = "pseudo")/mergePairs work; peak RSS 3.0 GB with 4 threads. Removed the partial `data/raw/filtN/` (163 files, all from run 2); kept logs as `*_attempt2_stopped_oom.*`. Relaunched as `sporo-rebuild-2026-11-11c` with `MemoryMax=20G`, `MemoryHigh=18G`, `MemorySwapMax=2G` (the job, not the desktop, is killed if it runs away), `systemd-inhibit`, `taskset -c 0-15`. Still at risk: a logout stops user units (Linger=no).
+
+**Files modified:** `R/01_Trim_Adaptors.R`, `R/02_Build_ASV_Table.R`, `R/03_Assign_Taxonomy.R`, `R/functions.R`, `logs/` (gitignored), `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-11 (s)
+
+**Prompt summary:** Geoff: if the rebuild fails, relaunch it without asking, as long as the fix does not change any system settings.
+
+**Actions taken:** Background watch armed on `logs/status_2026-11-11.txt` / unit `sporo-rebuild-2026-11-11c` (wakes the session on ALL DONE, FAILED or the unit stopping). Standing permission for this run: fix within the repository (code, launch options, cleanup of partial intermediates) and relaunch; no system settings (no linger, sudo, or systemd/system configuration changes).
+
+**Files modified:** `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-12 (a)
+
+**Prompt summary:** Check the overnight rebuild; drop the addSpecies() step (bacterial species assignments not trustworthy) and restart from the last checkpoint.
+
+**Findings:** The run was not stopped by a logout. systemd-oomd killed unit `sporo-rebuild-2026-11-11c` at 21:29:15 (peak 18.7 GB + 2 GB swap) during `addSpecies()` in R/03, on 16,195 ASVs with >= 100 reads (78,347 after chimera removal; 247 samples). R/01, R/02 and the genus and species `assignTaxonomy()` tables (21:06, 21:24) had completed.
+
+**Actions taken:** Removed the addSpecies block and the assignSpecies database path from R/03; dropped `assigned_species` from R/04 (no downstream script used it). Wrote `logs/resume_2026-11-12.sh` (R/04, old ME tree moved to `data/phylogeny/superseded_20261112_092437/`, then `run_pipeline.sh` without FROM_RAW, then the report stats; log `logs/pipeline_2026-11-12_resume.log`, status markers still in `logs/status_2026-11-11.txt`). Launched 09:24 as unit `sporo-rebuild-2026-11-12` with the same MemoryMax=20G / MemoryHigh=18G / MemorySwapMax=2G, systemd-inhibit and taskset -c 0-15. R/04 completed; R/05 under way. A memory test of addSpecies was started and stopped partway (scratchpad only; nothing in the repo).
+
+**Pending:** `run_pipeline.sh` still lists R/03 as "SILVA 138.2" with no mention of the removed step; README and AGENTS.md updates are already pending from 2026-11-11 (p).
+
+**Files modified:** `R/03_Assign_Taxonomy.R`, `R/04_Build_Physeq.R`, `logs/resume_2026-11-12.sh` (gitignored), `data/physeq_objects/*` (rebuilt), `data/phylogeny/` (old tree moved aside), `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-12 (b)
+
+**Prompt summary:** (Standing permission from 2026-11-11 (s): fix and relaunch on failure.) Resume run `sporo-rebuild-2026-11-12` failed at 10:57.
+
+**Findings:** R/04 through R/16 all completed. R/17 stopped with `subscript out of bounds`: under the corrected labels SC707-24 has an empty endosporic community (no sterilized-pool ASV survives the matched-soil and 100-read filters), so R/15's by-isolate table has 27 isolates for `endosporic`, and `ra_matrix()` indexed all 28.
+
+**Actions taken:** R/17: `ra_matrix()` keeps only isolates present in the set; `paired_contrast()` uses isolates with both sets; `trait_contrast()` matches ornamentation and wall investment to the isolates present. SC707-24 drops out of the endosporic tests instead of being scored as zero for every genus. Reran R/17 (11 s, OK) and `R/sandbox_2026-11-11/report_extra_stats.R` (OK, 33 rows); status file marked PIPELINE DONE / ALL DONE 10:58. New object sizes: 149 spore pools / 3,261 ASVs (was 151 / 13,266 under scrambled labels), 28 bulk soils / 3,707 ASVs, 51 NEON samples / 12,317 ASVs; new ME tree has 3,261 tips (built in ~6 min).
+
+**Pending:** rebuild report.md/pdf, Lily's zip, AGENTS.md / README / run_pipeline.sh comments (from 2026-11-11 (p) and 2026-11-12 (a)); AGENTS.md counts (151 pools, 13,266 ASVs, R/06 ~3 h) are now stale.
+
+**Files modified:** `R/17_Genus_Contrasts.R`, all pipeline outputs under `data/physeq/`, `data/phylogeny/`, `output/stats/`, `output/figs/`, `logs/`, `PROMPT_ACTION_LOG.md`.
+
+## 2026-11-12 (c)
+
+**Prompt summary:** Rebuild report.md/pdf, the results list, Lily's zip, the README and related docs from the corrected-label run, to send to collaborators tomorrow.
+
+**Actions taken:**
+- New read-only `R/sandbox_2026-11-12/report_numbers.R` (dump in `output/sandbox_2026-11-12/report_numbers.txt`); numbers also from `report_extra_stats.R` (rerun on new data 10:58) and direct table reads.
+- `report.md` rewritten from the new tables (same structure: Methods, nine Results sections, 12 figures) with a note that it replaces all earlier drafts. Main changes: own soil is the closest of 28 for 44% of pools and holds about half of pool reads, while soil axes still don't predict spore composition; sterilization shifts composition slightly (P = 0.019) and cuts richness; phylogeny and traits structure the endosporic set (phylogeny | traits P = 0.0001; traits | phylogeny P = 0.0066; volume, wall investment, shape, heavy ornamentation significant), not the episporic; surface-vs-interior contrasts significant only in derived compartments; CaGg only in Gigasporaceae (5 isolates) and always with Mycoplasmatales; spore-enriched genera include human skin/gut taxa (flagged for a handling check). Checked drop-one: removing SC707-24 makes whole-spore heavy ornamentation (within family) and wall investment significant. `report.pdf` rendered (18 pages, pandoc/pdflatex, same header plus ∞) and checked page by page.
+- New `results_list_2026-11-12.md` (verdicts vs the 2026-11-11 list; seven decisions for Geoff). Old list moved to `output/sandbox_2026-11-11/results_list_2026-11-11_SCRAMBLED_LABELS.md`.
+- New `lily_genus_files_2026-11-12.zip` (same five R/17 files); old zip moved to `output/sandbox_2026-11-11/lily_genus_files_2026-11-11_SCRAMBLED_LABELS.zip`.
+- README: counts, soils (28; WV222-21 shallow), FROM_RAW stage 0 documented, run times, fixed inputs, known issue replaced by the label-fix note, software list. AGENTS.md: 2026-11-11 surface-trait decision marked SUPERSEDED (new framing pending Geoff), soil caveat, WV222-21 footnote, script rows 00-04/05/06, inputs list, known issues (sra_run resolved; drop-one not run for endosporic). Stale comments fixed in R/07, R/08b, R/08c, R/14 (26 → 28 soils in its output text; R/14 rerun) and run_pipeline.sh.
+- Project memory: new note on the label fix and reversed results; pointers added to the four older notes; wrong instructions (sra_run, CaGg host-range) replaced.
+
+**Files modified:** `report.md`, `report.pdf`, new `results_list_2026-11-12.md`, new `lily_genus_files_2026-11-12.zip`, `README.md`, `AGENTS.md`, `run_pipeline.sh`, `R/07_Define_Compartments.R`, `R/08b_Substrate_Control.R`, `R/08c_Alpha_Diversity.R`, `R/14_Supplement_Soil_Rule.R` and its outputs, new `R/sandbox_2026-11-12/report_numbers.R`, `output/sandbox_2026-11-12/`, moved files in `output/sandbox_2026-11-11/`, `PROMPT_ACTION_LOG.md`. Nothing committed.
+
+## 2026-11-13 — Commit corrected-label rebuild
+
+**Prompt:** Clean commit of the rebuilt state to a reasonable branch, not the final publication branch.
+
+**Actions:** Created branch `corrected-labels` from `publication` (541464e) and committed the from-raw rebuild on corrected sample labels: pipeline fixes (R/01, R/02, R/04 name pairing; addSpecies removed from R/03; R/17 empty-compartment fix), rebuilt objects, ME tree, stats, figures, `report.md`/`report.pdf`, `results_list_2026-11-12.md`, `lily_genus_files_2026-11-12.zip`, README and AGENTS.md updates, and the 2026-11-12 sandbox. Added `data/phylogeny/superseded_*/` to `.gitignore`; the superseded scrambled-label tree is preserved at tag `pre-rebuild-2026-11-11`. Not pushed.
+
+**Files modified:** `.gitignore`, `PROMPT_ACTION_LOG.md` (plus everything in the commit).

@@ -64,3 +64,6 @@ output/sandbox_*/**/*.RDS
 output/sandbox_*/**/07_compartment_ASV_classification.csv
 output/sandbox_*/logs/
 logs/
+
+# Trees superseded by a rebuild (the matching tracked versions live at git tags)
+data/phylogeny/superseded_*/

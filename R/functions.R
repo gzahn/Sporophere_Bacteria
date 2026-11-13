@@ -122,7 +122,7 @@ remove_primers <- function(metadata, # metadata object for multi-seq-run samples
   if(all(length(fnFs) > 0 & length(fnRs) > 0 & length(fnFs.filtN) > 0 & length(fnRs.filtN) > 0)){
     filterAndTrim(fnFs, fnFs.filtN, fnRs, fnRs.filtN, 
                   maxN = 0, 
-                  multithread = ifelse(multithread>1,TRUE,FALSE)) # on Windows, set multithread = FALSE
+                  multithread = multithread) # worker count (TRUE would fork one process per core; 2026-11-11)
   }
   
   # rebuild fnFs.filtN and fnRs.filtN BY SAMPLE NAME (bug fixed 2026-11-11). These were previously
@@ -408,7 +408,7 @@ build_asv_table <- function(metadata, # metadata object for multi-seq-run sample
 
   
   # learn errors
-  errF <- learnErrors(filts_f, multithread=ifelse(multithread>1,TRUE,FALSE),
+  errF <- learnErrors(filts_f, multithread=multithread,
                       MAX_CONSIST = 10,verbose = 1,
                       randomize = TRUE) # set multithread = FALSE on Windows
   errF_out <- paste0(amplicon,"_err_Fwd.RDS")
@@ -416,29 +416,23 @@ build_asv_table <- function(metadata, # metadata object for multi-seq-run sample
   saveRDS(errF,file.path(asv.table.dir,errF_out))
 
   if(paired){
-  errR <- learnErrors(filts_r, multithread=ifelse(multithread>1,TRUE,FALSE),
+  errR <- learnErrors(filts_r, multithread=multithread,
                       MAX_CONSIST = 10,verbose = 1,
                       randomize = TRUE) # set multithread = FALSE on Windows
   errR_out <- paste0(amplicon,"_err_Rev.RDS")
   saveRDS(errR,file.path(asv.table.dir,errR_out))
   }
 
-  # dereplication
-  
-  derepF <- derepFastq(filts_f, verbose=TRUE)
-  saveRDS(derepF,file.path(asv.table.dir,paste0(amplicon,"_derep_Fwd.RDS")))
-  if(paired){
-    derepR <- derepFastq(filts_r, verbose=TRUE)
-    saveRDS(derepR,file.path(asv.table.dir,paste0(amplicon,"_derep_Rev.RDS")))
-    }
+  # dereplication: none up front (2026-11-11). dada() is given the filtered files and dereplicates
+  # each sample as it goes; the earlier derepFastq() on all samples held every library in memory at once.
   
   # SAMPLE INFERRENCE ####
-  dadaFs <- dada(derepF, err=errF, multithread=ifelse(multithread>1,TRUE,FALSE), 
+  dadaFs <- dada(filts_f, err=errF, multithread=multithread, 
                  selfConsist = FALSE, verbose=TRUE, pool = "pseudo") # set multithread = FALSE on Windows
   saveRDS(dadaFs,file.path(asv.table.dir,paste0(amplicon,"_dada_Fwd.RDS")))
   
   if(paired){
-    dadaRs <- dada(derepR, err=errR, multithread=ifelse(multithread>1,TRUE,FALSE), 
+    dadaRs <- dada(filts_r, err=errR, multithread=multithread, 
                    selfConsist = FALSE, verbose=TRUE, pool = "pseudo") # set multithread = FALSE on Windows
     saveRDS(dadaRs,file.path(asv.table.dir,paste0(amplicon,"_dada_Rev.RDS")))
   }
@@ -458,7 +452,7 @@ build_asv_table <- function(metadata, # metadata object for multi-seq-run sample
   
   
   # REMOVE CHIMERAS ####
-  seqtab.nochim <- removeBimeraDenovo(seqtab, method="consensus", multithread=ifelse(multithread>1,TRUE,FALSE), verbose=TRUE)
+  seqtab.nochim <- removeBimeraDenovo(seqtab, method="consensus", multithread=multithread, verbose=TRUE)
   stopifnot(identical(rownames(seqtab.nochim), sample_names))
   saveRDS(seqtab.nochim, file.path(asv.table.dir, paste0(amplicon, "_seqtab_nochim.RDS")))
   # TRACK READS ####

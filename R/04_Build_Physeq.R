@@ -18,8 +18,8 @@ stopifnot(length(asv_tables) == 1)
 # taxonomy tables and output paths, paired BY NAME (bug fixed 2026-11-11: tables were listed with
 # list.files(), alphabetically assign_species / genus / species, and paired by position with outputs
 # named genus / species / assigned_species, so objects could be saved under another table's name)
-tax_suffix <- c(genus = "_genus_Taxonomy_Table.RDS", species = "_species_Taxonomy_Table.RDS",
-                assigned_species = "_assign_species_Taxonomy_Table.RDS")
+# (assigned_species dropped 2026-11-12 with the addSpecies() step in R/03)
+tax_suffix <- c(genus = "_genus_Taxonomy_Table.RDS", species = "_species_Taxonomy_Table.RDS")
 tax_tables <- setNames(str_replace(asv_tables, "_ASV_Table.RDS", tax_suffix), names(tax_suffix))
 stopifnot(all(file.exists(tax_tables)))
 dir.create("./data/physeq_objects", showWarnings = FALSE)

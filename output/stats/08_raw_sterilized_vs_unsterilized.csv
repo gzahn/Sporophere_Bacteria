@@ -1,13 +1,13 @@
 distance,test,df_term,df_resid,F,R2,P,note
-bray,treatment (permutations within isolate),1,122,0.8798064462447285,0.004891965557922169,0.8353,
-bray,dispersion by treatment,1,149,1.1201693681707257e-4,NA,0.9878,"mean distance to centroid: sterilized 0.682, unsterilized 0.682"
-bray,isolate (free permutation),27,123,2.1119682912111006,0.31675451633146795,1e-4,
-jaccard,treatment (permutations within isolate),1,122,0.8782628340849266,0.00510785728565982,0.9275,
-jaccard,dispersion by treatment,1,149,0.002531992186297087,NA,0.9432,"mean distance to centroid: sterilized 0.685, unsterilized 0.685"
-jaccard,isolate (free permutation),27,123,1.819031179347122,0.2853567227170051,1e-4,
-wunifrac,treatment (permutations within isolate),1,122,0.7960509801163199,0.003958724665527511,0.7123,
-wunifrac,dispersion by treatment,1,149,0.7366680570232289,NA,0.2911,"mean distance to centroid: sterilized 0.322, unsterilized 0.312"
-wunifrac,isolate (free permutation),27,123,2.904508063808857,0.38934092415371624,1e-4,
-uunifrac,treatment (permutations within isolate),1,122,0.7851935007668229,0.004182790897308747,0.868,
-uunifrac,dispersion by treatment,1,149,0.5447610653316329,NA,0.4051,"mean distance to centroid: sterilized 0.624, unsterilized 0.620"
-uunifrac,isolate (free permutation),27,123,2.409200189447547,0.34591309123454034,1e-4,
+bray,treatment (permutations within isolate),1,120,1.7384698007843513,0.009032558178464033,1e-4,
+bray,dispersion by treatment,1,147,5.485312247806822,NA,0.0043,"mean distance to centroid: sterilized 0.691, unsterilized 0.683"
+bray,isolate (free permutation),27,121,2.603686493704653,0.3674840882846185,1e-4,
+jaccard,treatment (permutations within isolate),1,120,1.6008018088981157,0.009546163276356621,1e-4,
+jaccard,dispersion by treatment,1,147,5.7670109829127005,NA,0.0091,"mean distance to centroid: sterilized 0.692, unsterilized 0.686"
+jaccard,isolate (free permutation),27,121,1.6985953700918663,0.2748502018481261,1e-4,
+wunifrac,treatment (permutations within isolate),1,120,1.824543016260529,0.007703199340376621,0.0193,
+wunifrac,dispersion by treatment,1,147,5.249999418293485,NA,0.0057,"mean distance to centroid: sterilized 0.389, unsterilized 0.357"
+wunifrac,isolate (free permutation),27,121,4.231560080215105,0.4856581998664475,1e-4,
+uunifrac,treatment (permutations within isolate),1,120,3.3704628372045846,0.019484492845037633,3e-4,
+uunifrac,dispersion by treatment,1,147,0.008087919128702293,NA,0.9252,"mean distance to centroid: sterilized 0.603, unsterilized 0.603"
+uunifrac,isolate (free permutation),27,121,1.8021520548278727,0.2868009479569926,1e-4,

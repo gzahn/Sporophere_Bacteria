@@ -26,7 +26,7 @@ if [ "${FROM_RAW:-0}" = "1" ]; then
   done
   Rscript R/01_Trim_Adaptors.R                 # N filter, cutadapt primer removal (341F / 806R)
   Rscript R/02_Build_ASV_Table.R               # DADA2 (filter, errors, pseudo-pooled inference, merge, chimeras); decontam
-  Rscript R/03_Assign_Taxonomy.R               # SILVA 138.2 (data/taxonomy/), ASVs with >= 100 reads
+  Rscript R/03_Assign_Taxonomy.R               # SILVA 138.2 to genus (data/taxonomy/), ASVs with >= 100 reads; no addSpecies
   Rscript R/04_Build_Physeq.R                  # phyloseq objects -> data/physeq_objects/
   # the ASV set changes, so the bacterial tree must be rebuilt: move the old one aside
   if [ -f data/phylogeny/bacterial_ASV_tree_ME.rds ]; then
@@ -40,7 +40,7 @@ Rscript R/05_Clean_Physeq.R                    # spore, bulk-soil and NEON objec
 # ME tree of all spore-pool ASVs. Built only if missing; delete
 # data/phylogeny/bacterial_ASV_tree_ME.rds to force a rebuild after R/05 changes the ASV set.
 if [ ! -f data/phylogeny/bacterial_ASV_tree_ME.rds ]; then
-  Rscript R/06_Add_Phylogeny.R                 # DECIPHER RNA alignment + Treeline ME (TN93+F, 10 rounds), midpoint root (~3 h)
+  Rscript R/06_Add_Phylogeny.R                 # DECIPHER RNA alignment + Treeline ME (TN93+F, 10 rounds), midpoint root (~6 min for 3,261 ASVs)
 fi
 Rscript R/06b_AMF_Phylogeny.R                  # AMF tree pruned to the 17 study species
 Rscript R/07_Define_Compartments.R             # endemic endosporic / episporic compartments

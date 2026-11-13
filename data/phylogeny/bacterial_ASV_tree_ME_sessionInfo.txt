@@ -1,7 +1,7 @@
-Built 2026-11-09 19:00:16 with R/06_Add_Phylogeny.R
-ASVs: 13266 | alignment columns: 754
+Built 2026-11-12 09:30:28 with R/06_Add_Phylogeny.R
+ASVs: 3261 | alignment columns: 608
 Method: Treeline ME, TN93+F distances, maxIterations = 10 | processors: 8
-Alignment minutes: 14.4 | tree minutes: 159.4
+Alignment minutes: 2.9 | tree minutes: 2.8
 
 R version 4.5.3 (2026-03-11)
 Platform: x86_64-pc-linux-gnu

@@ -1,3 +1,3 @@
 metric,isolates,mean_unsterilized,mean_sterilized,isolates_unsterilized_higher,V,P
-share of ASVs detected in matched soil,26,0.05644124978866498,0.0242155668448182,18,225,0.008516072958688172
-share of reads from taxa detected in matched soil,26,0.06908139447155742,0.038164035328366555,18,234,0.003676897841216424
+share of ASVs detected in matched soil,28,0.48802105741131246,0.41573746259462335,18,260,0.09031043595586549
+share of reads from taxa detected in matched soil,28,0.5641911849330248,0.5172016306477735,16,226,0.38053418590589455

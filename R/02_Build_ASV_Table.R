@@ -23,6 +23,10 @@ meta$cutadapt_rev_paths <- paste0(cutadapt_dir,"/",meta$sample_id,"_cutadapt_rev
 meta <- meta[file.exists(meta$cutadapt_fwd_paths),]
 
 
+# worker cap (2026-11-11): filterAndTrim forks one R process per worker, each holding reads in memory;
+# using every core exhausted the 30 GB workstation and crashed the desktop. Override with SPORO_THREADS.
+sporo_threads <- as.integer(Sys.getenv("SPORO_THREADS", "8"))
+
 # negative controls for decontam (decision 2026-11-11, Geoff): spore-extraction controls and DNA-extraction
 # blanks are the negatives; counter swabs are left out of the scoring and reported separately, because
 # they sample the spore-processing bench and so pick up spore and soil material. SB177 and SB244 have
@@ -62,7 +66,7 @@ for(seqrun in all_runs){
                     truncQ = 2, # special value denoting "end of good quality sequence"
                     rm.phix = TRUE, # remove phiX sequences?
                     compress = TRUE, # gzip compression of output?
-                    multithread = (parallel::detectCores() -2), # how many cores to use? Set to FALSE on windows
+                    multithread = sporo_threads, # worker cap (see top)
                     single.end = FALSE, # use only forward reads and skip rev reads and merging (e.g., for ITS data)?
                     filtered.dir = "filtered", # name of output directory for all QC filtered reads. will be created if not extant. subdirectory of trimmed filepath
                     asv.table.dir = "./data/ASV_Tables", # path to directory where final ASV table will be saved

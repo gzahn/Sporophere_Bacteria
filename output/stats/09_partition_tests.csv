@@ -1,65 +1,65 @@
 set,distance,test,term,covariates,fixed,strata,df_term,df_resid,F,partial_R2,P,n_pools,nperm
-episporic,bray,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,65,1.2110677313302889,0.06615340151435299,0.0905,73,9999
-episporic,bray,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,65,1.1206677429031144,0.04591154229604026,0.5128,73,9999
-episporic,bray,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,45,1.1539644083877068,0.16415435758548938,0.0029,73,9999
-episporic,bray,isolate (total identity; free permutation),isolate,,,none,27,45,1.1973063327513895,0.4180578284064395,1e-4,73,9999
-endosporic,bray,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,68,1.2138743712041045,0.06298121007863071,0.9485,76,9999
-endosporic,bray,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,68,1.4442806169364728,0.05620178440966256,0.5234,76,9999
-endosporic,bray,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,48,1.8680591861762066,0.21514596682201326,1e-4,76,9999
-endosporic,bray,isolate (total identity; free permutation),isolate,,,none,27,48,1.759639916662449,0.49743628506977894,1e-4,76,9999
-raw_unsterilized,bray,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,67,1.5573323748493753,0.08020212715909755,0.0699,75,9999
-raw_unsterilized,bray,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,67,1.6225933271368218,0.06267228424653916,0.0606,75,9999
-raw_unsterilized,bray,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,47,1.380103750001374,0.17160315989218047,1e-4,75,9999
-raw_unsterilized,bray,isolate (total identity; free permutation),isolate,,,none,27,47,1.535798520509317,0.4687258103915967,1e-4,75,9999
-raw_sterilized,bray,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,68,1.2682232805984064,0.0657108813836984,0.8643,76,9999
-raw_sterilized,bray,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,68,1.460047688277776,0.05673745817871356,0.4905,76,9999
-raw_sterilized,bray,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,48,1.8860820096364266,0.2170759750818959,1e-4,76,9999
-raw_sterilized,bray,isolate (total identity; free permutation),isolate,,,none,27,48,1.762014137996571,0.4977733663226136,1e-4,76,9999
-episporic,jaccard,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,65,1.2161063751353158,0.06620269719722952,0.1406,73,9999
-episporic,jaccard,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,65,1.191285427302565,0.048638616262336704,0.3093,73,9999
-episporic,jaccard,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,45,1.1755812940658508,0.16476129928391262,3e-4,73,9999
-episporic,jaccard,isolate (total identity; free permutation),isolate,,,none,27,45,1.240208487229242,0.4266466296521424,1e-4,73,9999
-endosporic,jaccard,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,68,1.2202389272646057,0.06346863707827692,0.8486,76,9999
-endosporic,jaccard,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,68,1.4462449139906948,0.05641796343410367,0.3909,76,9999
-endosporic,jaccard,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,48,1.691623311397194,0.2022163588379241,1e-4,76,9999
-endosporic,jaccard,isolate (total identity; free permutation),isolate,,,none,27,48,1.6303533524966036,0.47837166182198726,1e-4,76,9999
-raw_unsterilized,jaccard,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,67,1.3453904713276439,0.07059382178625709,0.178,75,9999
-raw_unsterilized,jaccard,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,67,1.4187397829012993,0.055831893526256865,0.1278,75,9999
-raw_unsterilized,jaccard,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,47,1.2412552513319874,0.16325695620070368,8e-4,75,9999
-raw_unsterilized,jaccard,isolate (total identity; free permutation),isolate,,,none,27,47,1.3568092543376018,0.43802658762357954,1e-4,75,9999
-raw_sterilized,jaccard,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,68,1.2244084897943386,0.06369955239482436,0.8005,76,9999
-raw_sterilized,jaccard,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,68,1.4508020434639193,0.056608216264698766,0.3173,76,9999
-raw_sterilized,jaccard,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,48,1.6172814586208275,0.19683709058437224,1e-4,76,9999
-raw_sterilized,jaccard,isolate (total identity; free permutation),isolate,,,none,27,48,1.5696220651514892,0.4689078505117969,1e-4,76,9999
-episporic,wunifrac,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,65,1.7582850405176507,0.09372743352930231,0.0434,73,9999
-episporic,wunifrac,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,65,1.098163673412534,0.043904170967253284,0.7185,73,9999
-episporic,wunifrac,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,45,1.298846677893691,0.16970191680517804,0.0056,73,9999
-episporic,wunifrac,isolate (total identity; free permutation),isolate,,,none,27,45,1.4515052881491477,0.46549879518587545,1e-4,73,9999
-endosporic,wunifrac,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,68,1.2528799396674857,0.06431682001257688,0.8806,76,9999
-endosporic,wunifrac,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,68,1.753303864071961,0.06750463002233092,0.3863,76,9999
-endosporic,wunifrac,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,48,2.273816481746501,0.23071653233312223,1e-4,76,9999
-endosporic,wunifrac,isolate (total identity; free permutation),isolate,,,none,27,48,2.237407733120189,0.5572364532217614,1e-4,76,9999
-raw_unsterilized,wunifrac,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,67,2.566402715957492,0.12679476690388358,0.0087,75,9999
-raw_unsterilized,wunifrac,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,67,1.675344078888359,0.06207858395886965,0.2327,75,9999
-raw_unsterilized,wunifrac,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,47,1.303692145694216,0.14792586367078087,0.0401,75,9999
-raw_unsterilized,wunifrac,isolate (total identity; free permutation),isolate,,,none,27,47,1.8497999798242277,0.5151870216175026,1e-4,75,9999
-raw_sterilized,wunifrac,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,68,1.374650192257147,0.07016912596780217,0.7713,76,9999
-raw_sterilized,wunifrac,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,68,1.7892950158418917,0.06850102742539235,0.3718,76,9999
-raw_sterilized,wunifrac,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,48,2.319043657004079,0.2330334704763076,1e-4,76,9999
-raw_sterilized,wunifrac,isolate (total identity; free permutation),isolate,,,none,27,48,2.2765564001989502,0.5615117798047523,1e-4,76,9999
-episporic,uunifrac,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,65,1.2878258970883023,0.06988826602583975,0.2516,73,9999
-episporic,uunifrac,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,65,1.160214137552517,0.04722223388786852,0.5187,73,9999
-episporic,uunifrac,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,45,1.1525339264573404,0.15882915108343598,0.0996,73,9999
-episporic,uunifrac,isolate (total identity; free permutation),isolate,,,none,27,45,1.2896600260347286,0.4362373174854634,1e-4,73,9999
-endosporic,uunifrac,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,68,1.3675195550859232,0.07066877918868325,0.7344,76,9999
-endosporic,uunifrac,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,68,1.4924991927899045,0.05784547769479468,0.5785,76,9999
-endosporic,uunifrac,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,48,2.077613176419006,0.2232607520093867,1e-4,76,9999
-endosporic,uunifrac,isolate (total identity; free permutation),isolate,,,none,27,48,2.013461793809568,0.5310827120762921,1e-4,76,9999
-raw_unsterilized,uunifrac,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,67,1.5318531424418693,0.07968691702624553,0.221,75,9999
-raw_unsterilized,uunifrac,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,67,1.4181881364986666,0.05533055220650674,0.354,75,9999
-raw_unsterilized,uunifrac,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,47,1.3527671955334595,0.16746922355315141,0.0165,75,9999
-raw_unsterilized,uunifrac,isolate (total identity; free permutation),isolate,,,none,27,47,1.5501766246410797,0.47104696123575385,1e-4,75,9999
-raw_sterilized,uunifrac,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,68,1.3791688035697474,0.0712583469133721,0.7015,76,9999
-raw_sterilized,uunifrac,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,68,1.48672785172281,0.05761174887527758,0.5605,76,9999
-raw_sterilized,uunifrac,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,48,2.0174297033439323,0.21947752698729162,1e-4,76,9999
-raw_sterilized,uunifrac,isolate (total identity; free permutation),isolate,,,none,27,48,1.9670967720144559,0.5252770809434967,1e-4,76,9999
+episporic,bray,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,64,1.3805837349428878,0.07516972770819318,0.2099,72,9999
+episporic,bray,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,64,1.2477238250931617,0.05095184982993344,0.4951,72,9999
+episporic,bray,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,44,1.4138060608965946,0.18751098886461073,1e-4,72,9999
+episporic,bray,isolate (total identity; free permutation),isolate,,,none,27,44,1.4421640040898782,0.46948596684980476,1e-4,72,9999
+endosporic,bray,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,60,1.4706402345009442,0.08385508755455413,0.2769,68,9999
+endosporic,bray,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,60,1.4069105157493993,0.06016594084937283,0.4076,68,9999
+endosporic,bray,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,41,1.6299528779169932,0.21215328023344254,1e-4,68,9999
+endosporic,bray,isolate (total identity; free permutation),isolate,,,none,26,41,1.6735354952503145,0.5148613520495723,1e-4,68,9999
+raw_unsterilized,bray,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,67,1.8436427350376414,0.09107102065928308,0.1353,75,9999
+raw_unsterilized,bray,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,67,2.171076401389309,0.08043402609119285,0.033,75,9999
+raw_unsterilized,bray,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,47,1.7428873668920148,0.1781144623772347,1e-4,75,9999
+raw_unsterilized,bray,isolate (total identity; free permutation),isolate,,,none,27,47,2.245826178484086,0.5633484208314202,1e-4,75,9999
+raw_sterilized,bray,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,66,1.665956535112022,0.08488386633586222,0.0689,74,9999
+raw_sterilized,bray,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,66,1.8906305337532712,0.07224859688798302,0.0216,74,9999
+raw_sterilized,bray,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,46,1.31996547762836,0.15457062185070103,0.0184,74,9999
+raw_sterilized,bray,isolate (total identity; free permutation),isolate,,,none,27,46,1.7753772928602722,0.5103006496869942,1e-4,74,9999
+episporic,jaccard,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,64,1.192920402014413,0.0661172268871553,0.1679,72,9999
+episporic,jaccard,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,64,1.1225570278386672,0.046663019748456235,0.505,72,9999
+episporic,jaccard,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,44,1.1789511465938287,0.16952137590963104,7e-4,72,9999
+episporic,jaccard,isolate (total identity; free permutation),isolate,,,none,27,44,1.2037206043245177,0.42484003209325716,1e-4,72,9999
+endosporic,jaccard,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,60,1.4553118095450763,0.08288796582044404,0.02,68,9999
+endosporic,jaccard,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,60,1.4965036084531969,0.06392554801696489,0.0287,68,9999
+endosporic,jaccard,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,41,1.242855743807183,0.17584999105989618,0.0012,68,9999
+endosporic,jaccard,isolate (total identity; free permutation),isolate,,,none,26,41,1.413259525584551,0.4726331844748755,1e-4,68,9999
+raw_unsterilized,jaccard,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,67,1.478896353400993,0.07674153740501866,0.0298,75,9999
+raw_unsterilized,jaccard,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,67,1.428394111773749,0.05559069094279773,0.1018,75,9999
+raw_unsterilized,jaccard,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,47,1.300323946896595,0.1647797426541072,1e-4,75,9999
+raw_unsterilized,jaccard,isolate (total identity; free permutation),isolate,,,none,27,47,1.4742273097127887,0.45855115403240865,1e-4,75,9999
+raw_sterilized,jaccard,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,66,1.3571000810052778,0.07171084238929866,0.049,74,9999
+raw_sterilized,jaccard,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,66,1.4324812392824728,0.0567705568367436,0.0237,74,9999
+raw_sterilized,jaccard,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,46,1.1643211033029,0.15500045633372267,0.0222,74,9999
+raw_sterilized,jaccard,isolate (total identity; free permutation),isolate,,,none,27,46,1.3566294934132397,0.4432947022537557,1e-4,74,9999
+episporic,wunifrac,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,64,1.4096902760920262,0.0764044211542424,0.3123,72,9999
+episporic,wunifrac,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,64,1.1580133781471857,0.04707275598765745,0.7356,72,9999
+episporic,wunifrac,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,44,1.4338038419491212,0.18337462488915088,0.003,72,9999
+episporic,wunifrac,isolate (total identity; free permutation),isolate,,,none,27,44,1.5558836677111716,0.48842479138605077,1e-4,72,9999
+endosporic,wunifrac,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,60,2.986702067821381,0.13275779461642415,0.0066,68,9999
+endosporic,wunifrac,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,60,7.211118110123332,0.24039863583970889,1e-4,68,9999
+endosporic,wunifrac,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,41,1.692428641785794,0.1604745857600285,7e-4,68,9999
+endosporic,wunifrac,isolate (total identity; free permutation),isolate,,,none,26,41,2.8850139887050434,0.6465832991974106,1e-4,68,9999
+raw_unsterilized,wunifrac,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,67,1.6354298385300088,0.07382277460766364,0.6485,75,9999
+raw_unsterilized,wunifrac,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,67,4.577382893756112,0.15496618887169647,0.0039,75,9999
+raw_unsterilized,wunifrac,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,47,1.773560114651098,0.1489616643020907,2e-4,75,9999
+raw_unsterilized,wunifrac,isolate (total identity; free permutation),isolate,,,none,27,47,3.1099134968881468,0.6411327925134374,1e-4,75,9999
+raw_sterilized,wunifrac,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,66,2.268468383130349,0.10013696939766391,0.1449,74,9999
+raw_sterilized,wunifrac,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,66,5.453741193895149,0.18055831825686836,0.0022,74,9999
+raw_sterilized,wunifrac,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,46,1.5730773069117183,0.13551751317401833,0.0082,74,9999
+raw_sterilized,wunifrac,isolate (total identity; free permutation),isolate,,,none,27,46,3.025451460451132,0.6397445961136742,1e-4,74,9999
+episporic,uunifrac,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,64,1.4581222600632489,0.07939179028641251,0.0701,72,9999
+episporic,uunifrac,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,64,1.0807618011740332,0.04413396082334639,0.7579,72,9999
+episporic,uunifrac,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,44,1.2031934845558732,0.16501473411396247,0.0124,72,9999
+episporic,uunifrac,isolate (total identity; free permutation),isolate,,,none,27,44,1.3409532142869491,0.45141081220241713,1e-4,72,9999
+endosporic,uunifrac,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,60,1.7355263079024408,0.09310499716889185,0.0115,68,9999
+endosporic,uunifrac,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,60,2.803017207001174,0.11277915001946039,1e-4,68,9999
+endosporic,uunifrac,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,41,1.2428233961280741,0.16533092150707823,0.0442,68,9999
+endosporic,uunifrac,isolate (total identity; free permutation),isolate,,,none,26,41,1.6034251215194406,0.5041665319239796,1e-4,68,9999
+raw_unsterilized,uunifrac,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,67,1.5358383784147691,0.07903745099240816,0.1299,75,9999
+raw_unsterilized,uunifrac,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,67,1.532314576069688,0.05914208157244342,0.1249,75,9999
+raw_unsterilized,uunifrac,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,47,1.2315735334719695,0.15472405220296448,0.02,75,9999
+raw_unsterilized,uunifrac,isolate (total identity; free permutation),isolate,,,none,27,47,1.5021434337585464,0.46321217562156153,1e-4,75,9999
+raw_sterilized,uunifrac,traits | phylogeny (traits shuffled among isolates),trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,,phylo_PC1+phylo_PC2+phylo_PC3,none,4,66,1.4464577231806188,0.07387241556415183,0.2074,74,9999
+raw_sterilized,uunifrac,phylogeny | traits (phylogeny shuffled among isolates),phylo_PC1+phylo_PC2+phylo_PC3,,trait_orn_height_mean+trait_vol_mean+trait_shape_median+trait_investment_mean,none,3,66,2.0919997357331828,0.08013079367696113,0.0075,74,9999
+raw_sterilized,uunifrac,isolate | species (pools permuted within species),isolate,g_spp,,species blocks,11,46,1.2509890656414073,0.1565500370733744,0.0667,74,9999
+raw_sterilized,uunifrac,isolate (total identity; free permutation),isolate,,,none,27,46,1.5518829538012322,0.4766830427393959,1e-4,74,9999
