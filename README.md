@@ -88,7 +88,7 @@ From the phyloseq objects, a full run takes about an hour and three-quarters on 
 
 ## Project records
 
-`AGENTS.md` records the analysis decisions and the conventions followed by the AI coding assistant (Claude) used in this project. Earlier states of the analysis (pre-rebuild scripts, exploratory sandboxes, outputs from before the 2026-11-04 taxonomy-filter fix in `R/05` and from before the sample-label fix) are in the git history only. They are superseded and are not part of the current pipeline.
+`AGENTS.md` records the analysis decisions and the conventions followed by the AI coding assistant (Claude) used in this project. `PROMPT_ACTION_LOG_PUBLIC.md` records which models were used, what the assistant did, and the corrections made along the way. Earlier states of the analysis (pre-rebuild scripts, exploratory sandboxes, outputs from before the 2026-11-04 taxonomy-filter fix in `R/05` and from before the sample-label fix) are in the git history only. They are superseded and are not part of the current pipeline.
 
 ## Taxonomic database
 
