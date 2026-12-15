@@ -67,3 +67,28 @@ logs/
 
 # Trees superseded by a rebuild (the matching tracked versions live at git tags)
 data/phylogeny/superseded_*/
+
+# Local only, not in the public repository (decision 2026-12-15)
+# exploratory sandboxes
+R/sandbox_*/
+output/sandbox_*/
+# superseded neighbour-joining tree (replaced by bacterial_ASV_tree_ME)
+data/phylogeny/bacterial_ASV_tree.nwk
+data/phylogeny/bacterial_ASV_tree.rds
+# co-author resources and collaborator documents
+lily_genus_files_*
+output/stats/coauthor/
+output/figs/coauthor/
+report.md
+report.pdf
+results_list_*.md
+sra_corrections.md
+data/metadata/SeqCoast_Manifest.xlsx
+data/metadata/high_priority_cultures.csv
+# agent action log (kept locally until cleaned up)
+PROMPT_ACTION_LOG.md
+# figures from before the 2026-11-11 sample-label fix (voided; kept locally)
+output/figs/Fig1_ordination_family_treatment.png
+output/figs/Fig2_variation_partition.png
+output/figs/Fig3_trait_effects_and_contrasts.png
+output/figs/glomeribacter_sra_map.png

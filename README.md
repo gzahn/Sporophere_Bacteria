@@ -44,11 +44,10 @@ data/
   physeq_objects/       phyloseq objects built from the raw reads by R/01-04
   physeq/               cleaned spore, bulk-soil and NEON objects; compartments/ (and supplement/any_soil/)
   phylogeny/            AMF study-species tree; bacterial ASV tree
-  metadata/             sample metadata, TraitAM trait records, sequencing manifest
+  metadata/             sample metadata, TraitAM trait records, isolate origins (INVAM accession records)
 output/
-  stats/                statistics, NN_*.csv named by producing script; supplement/ for R/14 and the any-soil runs;
-                        coauthor/ for genus tables and Venn region counts (exploration, not in the paper)
-  figs/                 figures; Figures 1-3 as _wunifrac (main text) and _bray versions; coauthor/ as above
+  stats/                statistics, NN_*.csv named by producing script; supplement/ for R/14 and the any-soil runs
+  figs/                 figures; Figures 1-3 as _wunifrac (main text) and _bray versions
 ```
 
 ## Reproducing the analysis
@@ -64,10 +63,10 @@ bash run_pipeline.sh              # from the phyloseq objects in data/physeq_obj
 
 0. **From raw reads** (optional, `FROM_RAW=1`). `R/01` to `R/04`: N filtering and cutadapt primer removal, DADA2 (pseudo-pooled inference, merging, chimera removal), decontam (prevalence method, threshold 0.1, against two spore-extraction controls and two DNA-extraction blanks), SILVA 138.2 taxonomy to genus for ASVs with at least 100 reads, and phyloseq objects. The raw reads (SRA PRJNA1276452) must be linked into `data/raw/` at the metadata `fwd_fp_raw` / `rev_fp_raw` paths and the SILVA 138.2 DADA2 files (Zenodo 14169026) placed in `data/taxonomy/`. The step refuses to start if intermediate folders from an earlier run exist, and it moves the old bacterial tree aside so `R/06` rebuilds it. It takes about seven hours with 8 worker threads (`SPORO_THREADS`, default 8).
 
-1. **Primary analysis** (`R/05` to `R/13`, including `06`, `08b`, `08c` and `10b`). `R/06` builds the bacterial tree only if `data/phylogeny/bacterial_ASV_tree_ME.rds` is missing; delete that file to rebuild it after a change to the ASV set (minutes for the current 3,261 ASVs; hours for larger sets, mostly on one core). Weighted UniFrac is the primary distance; Bray-Curtis, Jaccard and unweighted UniFrac are computed alongside it for the Supplement. Statistics go to `output/stats/` and figures to `output/figs/`.
+1. **Primary analysis** (`R/05` to `R/13`, including `06`, `08b`, `08c` and `10b`, plus `R/18`, which runs before `R/13`). `R/18` asks whether anything of an isolate's field origin survives 4 to 29 pot-culture cycles at INVAM. It tests region of origin within species, geographic distance and habitat given AMF phylogeny and traits, same-site isolate pairs against matched reference pairs, and the number of pot-culture cycles, using the origins in `data/metadata/isolate_origins.csv`. The number after the dash in an INVAM isolate code counts pot-culture cycles. `R/06` builds the bacterial tree only if `data/phylogeny/bacterial_ASV_tree_ME.rds` is missing; delete that file to rebuild it after a change to the ASV set (minutes for the current 3,261 ASVs; hours for larger sets, mostly on one core). Weighted UniFrac is the primary distance; Bray-Curtis, Jaccard and unweighted UniFrac are computed alongside it for the Supplement. Statistics go to `output/stats/` and figures to `output/figs/`.
 2. **Supplementary soil-rule sensitivity.** `R/07`, `R/09` and `R/10` run a second time with `--soil_rule=any`. `R/14` then compares the two soil rules and collects the exploratory low-vs-smooth ornamentation results. Outputs go to `data/physeq/compartments/supplement/any_soil/` and `output/stats/supplement/`; nothing from part 1 is overwritten.
 
-A third part runs `R/15`, `R/16` and `R/17`, which build genus-level tables, Venn diagrams, genus contrasts between factor levels (compartment, treatment, ornamentation, wall investment) and top-50 stacked bar charts by isolate for co-authors exploring the taxa.
+A third part runs `R/15`, `R/16` and `R/17`, which build genus-level tables, Venn diagrams, genus contrasts between factor levels (compartment, treatment, ornamentation, wall investment) and top-50 stacked bar charts by isolate for co-authors exploring the taxa. Their outputs (`output/stats/coauthor/`, `output/figs/coauthor/`) are not part of the paper and are not tracked.
 
 `--soil_rule` is the only command-line argument in the pipeline:
 
@@ -77,19 +76,19 @@ A third part runs `R/15`, `R/16` and `R/17`, which build genus-level tables, Ven
 | `R/09_Assembly_Drivers.R` | `--soil_rule=paired\|any` | `paired` | reads the matching compartments; the label-swap null rebuilds compartments with the same rule |
 | `R/10_Trait_Tests.R` | `--soil_rule=paired\|any` | `paired` | reads the matching compartments |
 
-From the phyloseq objects, a full run takes about an hour and a half on 16 cores of a 20-core workstation, tree included. `R/08` to `R/12` are independent of one another and can run in parallel once `R/07` has finished.
+From the phyloseq objects, a full run takes about an hour and three-quarters on 16 cores of a 20-core workstation, tree included. `R/08` to `R/12` are independent of one another and can run in parallel once `R/07` has finished.
 
-**Fixed inputs.** `data/metadata/sporosphere_metadata.csv` and `data/FinalTree_Oct2023.tre` (TraitAM AMF phylogeny). Without `FROM_RAW=1`, `data/physeq_objects/16S_V3V4_physeq_object_species.RDS` is the input.
+**Fixed inputs.** `data/metadata/sporosphere_metadata.csv`, `data/metadata/isolate_origins.csv` (origin, habitat, climate, accession year and pot-culture cycles from each INVAM accession record; coordinates are approximate, with their precision recorded) and `data/FinalTree_Oct2023.tre` (TraitAM AMF phylogeny). Without `FROM_RAW=1`, `data/physeq_objects/16S_V3V4_physeq_object_species.RDS` is the input.
 
 `R/11b` downloads 144 MB of reads from Lastovetsky et al. (2024) into `data/raw/` (gitignored). `run_pipeline.sh` calls it only when that folder is missing.
 
-**Sample-label fix (2026-11-11).** Until 2026-11-11, `R/01` paired primer-trimmed files with sample names by position after an alphabetical file listing, so nearly every library carried another sample's name; `R/02` and `R/04` had similar positional pairings. All three now pair by sample name and stop on any mismatch. The metadata and the SRA submission were correct throughout. Results computed before the fix are preserved at the git tag `pre-rebuild-2026-11-11` and must not be used.
+**Sample-label fix (2026-11-11).** Until 2026-11-11, `R/01` paired primer-trimmed files with sample names by position after an alphabetical file listing, so nearly every library carried another sample's name; `R/02` and `R/04` had similar positional pairings. All three now pair by sample name and stop on any mismatch. The metadata and the SRA submission were correct throughout. Results computed before the fix remain in the git history for transparency and must not be used.
 
 **Software.** cutadapt 4.4; R with dada2, ShortRead, decontam, tidyverse, phyloseq, vegan, permute, ape, patchwork, withr, microbiome, Fidelity, rbiom (2.2.1; UniFrac) and DECIPHER (3.4.0; alignment and tree). `R/11c` needs Python 3 (standard library only).
 
 ## Project records
 
-`AGENTS.md` records the analysis decisions and the conventions followed by the AI coding assistant (Claude) used in this project. `PROMPT_ACTION_LOG.md` is a dated log of every assisted action. Pre-rebuild scripts, earlier exploratory sandboxes and archived outputs were removed from this branch on 2026-11-03 and are preserved at the git tag `pre-tidy-2026-11-03`. Outputs from before the 2026-11-04 taxonomy-filter fix in `R/05` (9,741 ASVs, an earlier neighbour-joining tree) are at the tag `pre-r05-fix-2026-11-04`.
+`AGENTS.md` records the analysis decisions and the conventions followed by the AI coding assistant (Claude) used in this project. Earlier states of the analysis (pre-rebuild scripts, exploratory sandboxes, outputs from before the 2026-11-04 taxonomy-filter fix in `R/05` and from before the sample-label fix) are in the git history only. They are superseded and are not part of the current pipeline.
 
 ## Taxonomic database
 

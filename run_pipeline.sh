@@ -7,12 +7,13 @@
 #   data/physeq_objects/16S_V3V4_physeq_object_species.RDS   product of R/01-04 (raw reads, cutadapt,
 #                                                           DADA2, SILVA taxonomy); rebuilt by FROM_RAW=1
 #   data/metadata/sporosphere_metadata.csv
+#   data/metadata/isolate_origins.csv                      isolate origins from INVAM accession records (R/18)
 #   data/FinalTree_Oct2023.tre                              TraitAM AMF phylogeny
 #   output/QC_Stats.RDS, output/lost_samples_metadata.RDS
 #
 # Seeds are fixed (set.seed(666)) in every script. Approximate run times on a 20-core workstation
 # are noted; 08-12 (and 08b, 08c) are independent of one another and may be run in parallel after 07;
-# 10b needs 09 and 10, and 13 needs everything before it.
+# 10b needs 09 and 10, 18 needs 07 and 08, and 13 needs everything before it (Figure S4 reads the R/18 tables).
 set -euo pipefail
 
 # 0. FROM RAW READS (optional; run with FROM_RAW=1 bash run_pipeline.sh) --------------------------
@@ -57,6 +58,7 @@ fi
 python3 -I R/11c_compare_cagg_v4.py output/stats/11_cagg_v4.tsv data/raw/lastovetsky2024_sra \
   > output/stats/11_lastovetsky2024_comparison.txt
 Rscript R/12_Neutral_Model.R                   # neutral model (Supplement)
+Rscript R/18_Origin_Signal.R                   # remnant field-origin signal: region, geography, pairs, habitat, pot generations (~13 min; needs 07, 08)
 Rscript R/13_Figures.R                         # figures -> output/figs/ (needs 08c and 10b)
 
 # 2. SUPPLEMENTARY SOIL-RULE SENSITIVITY ---------------------------------------------------------

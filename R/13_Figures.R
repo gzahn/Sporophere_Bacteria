@@ -242,3 +242,33 @@ figS3 <- ggplot(figS3_data, aes(x = set, y = value, group = isolate, color = fam
   theme_pub() +
   theme(legend.text = element_text(face = "italic"), strip.text = element_text(size = 9))
 ggsave("./output/figs/FigS3_alpha_paired_contrasts.png", figS3, width = 15, height = 5, dpi = 300)
+
+# FIGURE S4: same-origin isolate pairs against matched reference pairs ####
+# Mean between-isolate community distance of each focal pair (large point) against its matched
+# reference pairs (grey points; same-site pairs never enter a reference set), with the focal pair's
+# percentile among its references (lower = more similar), from output/stats/18_focal_pairs.csv and
+# 18_focal_pair_references.csv. Drawn for weighted UniFrac (primary) and Bray-Curtis. SC705 / SC707
+# is absent from the endosporic panel (SC707-24 has no endosporic community).
+for (dn in names(fig_distances)) {
+  pair_levels <- c("Same accession (MN408A-28 / -29)", "Same site and species (VA103A / VA105B)",
+                   "Same site, different family (SC705 / SC707)", "Same field station (MN408A-28 / MN410A)",
+                   "Same field station (MN408A-29 / MN410A)")
+  fp <- read_csv("./output/stats/18_focal_pairs.csv", show_col_types = FALSE) %>%
+    filter(distance == dn) %>%
+    mutate(set = factor(set_labels[set], levels = set_labels), pair = factor(pair, levels = rev(pair_levels)),
+           label = sprintf("%.0f%%", 100 * percentile_in_reference))
+  rp <- read_csv("./output/stats/18_focal_pair_references.csv", show_col_types = FALSE) %>%
+    filter(distance == dn) %>%
+    mutate(set = factor(set_labels[set], levels = set_labels), pair = factor(pair, levels = rev(pair_levels)))
+  figS4 <- ggplot(rp, aes(x = community_distance, y = pair)) +
+    geom_boxplot(outlier.shape = NA, fill = NA, color = "grey60", width = 0.5) +
+    geom_point(color = "grey55", alpha = 0.5, size = 1.2, position = position_jitter(height = 0.12, seed = 666)) +
+    geom_point(data = fp, color = pal$pal.earthtones[1], size = 4) +
+    geom_text(data = fp, aes(label = label), nudge_y = 0.38, size = 3.5, fontface = "bold") +
+    facet_wrap(~ set, nrow = 1) +
+    labs(x = paste0("Mean between-isolate distance (", fig_distances[[dn]], ")"), y = NULL,
+         caption = paste0(fig_distances[[dn]], ". Label: focal-pair percentile among matched reference pairs (lower = more similar).")) +
+    theme_pub() +
+    theme(axis.text.y = element_text(size = 10))
+  ggsave(paste0("./output/figs/FigS4_origin_pairs_", dn, ".png"), figS4, width = 16, height = 5, dpi = 300)
+}
